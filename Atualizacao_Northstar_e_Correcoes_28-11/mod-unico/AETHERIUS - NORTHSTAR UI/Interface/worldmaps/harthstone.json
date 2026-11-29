@@ -1,0 +1,10 @@
+{
+	"worldName":"HARTHSTONE ISLES",
+	"worldID":"0x5900",
+	"mapRegion":"seaofghosts",
+	"plugin":"HSI.esm",
+	"description":"The Harthstone Isles lie some distance from the icy shores of Winterhold, in the Sea of Ghosts. Legend holds that this small archipelago was discovered by chance when an East Empire Company captain took a wrong turn while sailing to the island of Roscrea.",
+	"symbol":34,
+	"priority": 120,
+	"clouds":"hsi/HSIworldmapcloudbank_low.nif"
+}

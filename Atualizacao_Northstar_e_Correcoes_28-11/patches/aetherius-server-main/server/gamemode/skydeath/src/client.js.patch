@@ -1,0 +1,13 @@
+diff --git a/server/gamemode/skydeath/src/client.js b/server/gamemode/skydeath/src/client.js
+--- a/server/gamemode/skydeath/src/client.js
++++ b/server/gamemode/skydeath/src/client.js
+@@ -130,7 +130,7 @@ function input(ctx) {
+   ctx.sp.storage.skyDeathLootKey = 'H';
+   let aidAt=-Infinity,giveUpAt=-Infinity;
+   // Aetherius (06/11): digitando num painel (F7, UI CORE), as letras chegavam aqui pelo teclado físico ("helmet" disparou atalhos). Ignora as teclas de ação enquanto outro painel tem o teclado.
+-  const sp=ctx.sp;const uiTyping=()=>{try{if(false)return false;return sp.browser?.isFocused?.()===true||sp.Ui?.isMenuOpen?.('MeridianUI_FocusMenu')===true;}catch{return false;}};
++  const sp=ctx.sp;const uiTyping=()=>{try{if(false)return false;return sp.browser?.isFocused?.()===true||sp.storage?.aetheriusUiFocused===true;}catch{return false;}};
+   // Aetherius (06/11): saqueando o caído (ContainerMenu), o E é "pegar item" e também levantava a pessoa.
+   const inMenu=()=>{try{return sp.Utility?.isInMenuMode?.()===true||['ContainerMenu','InventoryMenu','BarterMenu','GiftMenu','Dialogue Menu'].some(n=>sp.Ui?.isMenuOpen?.(n)===true);}catch{return false;}};
+   const sendAid=action=>{
+

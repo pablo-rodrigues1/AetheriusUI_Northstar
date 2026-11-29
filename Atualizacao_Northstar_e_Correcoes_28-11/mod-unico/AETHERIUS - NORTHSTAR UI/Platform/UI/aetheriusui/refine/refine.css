@@ -1,0 +1,78 @@
+/* Aetherius: tela de refino (refine/refine.js). Regras presas a #aetherius-refine.
+   (18/11) Mesma paleta do inventário e do baú (modules/inventory/inventory-module.css,
+   container/container.css): fonte Futura, branco/cinza com verde de destaque, vermelho-salmão nos
+   avisos, painel escuro em gradiente e contornos claros. A etiqueta do nível (SEM REFINO / TIER I-III)
+   e o contorno dos botões no hover são verdes. */
+#aetherius-refine{--rf-white:#f3f3f1;--rf-dim:#aaaead;--rf-green:#e6e6e6;--rf-red:#ec9180;--rf-line:#b9bcb92a;--rf-control:#ffffff36;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--rf-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
+#aetherius-refine.is-open{opacity:1;pointer-events:auto}
+#aetherius-refine *{box-sizing:border-box}
+#aetherius-refine button{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0;cursor:pointer}
+#aetherius-refine :focus-visible{outline:1px solid var(--rf-green);outline-offset:3px}
+/* Botão com foco: só a própria borda verde (sem o contorno de foco por fora, que dava borda dupla). */
+#aetherius-refine button:focus,#aetherius-refine button:focus-visible{outline:none}
+#aetherius-refine .refine-go:focus-visible:not(:disabled){border-color:var(--rf-green)}
+
+/* Painel: o mesmo gradiente escuro das colunas do inventário/baú. */
+#aetherius-refine .refine-panel{width:min(760px,92vw);max-height:88vh;display:flex;flex-direction:column;gap:14px;padding:clamp(16px,2.4vh,34px) clamp(18px,1.6vw,40px);border:1px solid var(--rf-line);background:linear-gradient(100deg,rgba(0,0,0,.76),rgba(20,22,21,.69))}
+/* Estação em cima do título, como o tipo (.ct-kind) sobre o nome no baú. */
+#aetherius-refine .refine-head{display:flex;flex-direction:column-reverse;align-items:flex-start;gap:2px;border-bottom:1px solid var(--rf-line);padding-bottom:12px}
+#aetherius-refine .refine-head h2{font:400 clamp(24px,2.9vh,38px)/1.25 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:-.03em;margin:0}
+#aetherius-refine .refine-station{color:var(--rf-green);font-size:clamp(11px,1.3vh,14px);letter-spacing:.12em}
+#aetherius-refine .refine-body{overflow:auto;display:flex;flex-direction:column;gap:12px;padding-right:6px;scrollbar-width:thin;scrollbar-color:#b5b7b4 #77797740}
+#aetherius-refine .refine-body::-webkit-scrollbar{width:10px}
+#aetherius-refine .refine-body::-webkit-scrollbar-track{background:#77797740}
+#aetherius-refine .refine-body::-webkit-scrollbar-thumb{background:#b5b7b4}
+
+/* Itens: linhas como as do inventário (contorno claro ao passar o mouse). */
+#aetherius-refine .refine-list{display:flex;flex-direction:column;gap:6px}
+#aetherius-refine .refine-item{border:1px solid var(--rf-line);background:#ffffff05;padding:10px 14px;display:grid;grid-template-columns:1fr auto;gap:6px 16px;align-items:center;transition:background .15s,border-color .15s}
+#aetherius-refine .refine-item:hover{background:#ffffff09;border-color:var(--rf-green)}
+#aetherius-refine .refine-item.is-blocked h3{color:var(--rf-dim)}
+#aetherius-refine .refine-item header{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+#aetherius-refine .refine-item h3,#aetherius-refine .refine-status h3{font:400 clamp(15px,1.8vh,23px)/1.35 AetheriusFutura,'Segoe UI',sans-serif;color:#eee;margin:0}
+#aetherius-refine .refine-tier{display:inline-block;padding:0 5px;border:1px solid var(--rf-green);color:var(--rf-green);font-size:.72em;letter-spacing:.08em;line-height:1.35;white-space:nowrap}
+#aetherius-refine .refine-cost{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.85em;color:var(--rf-dim)}
+#aetherius-refine .refine-cost li{display:flex;gap:6px}
+#aetherius-refine .refine-cost li b{font-weight:500;color:var(--rf-white)}
+#aetherius-refine .refine-cost li.ok b{color:var(--rf-green)}
+#aetherius-refine .refine-cost li.missing b{color:var(--rf-red)}
+
+/* Botão: contorno claro, como os controles do inventário/baú. */
+#aetherius-refine .refine-go{border:1px solid var(--rf-control);background:transparent;color:var(--rf-white);padding:7px 16px;font-size:clamp(12px,1.4vh,16px);white-space:nowrap;transition:border-color .15s,color .15s,background .15s}
+#aetherius-refine .refine-go:hover:not(:disabled){border-color:var(--rf-green);color:#fff;background:#ffffff09}
+#aetherius-refine .refine-go:disabled{opacity:.35;cursor:default}
+
+#aetherius-refine .refine-note,#aetherius-refine .refine-empty,#aetherius-refine .refine-rules,#aetherius-refine .refine-hint{color:var(--rf-dim);font-size:.85em;margin:0}
+#aetherius-refine .refine-rules{font-size:.78em;line-height:1.5}
+#aetherius-refine .refine-status{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;font-size:.85em;color:var(--rf-dim)}
+#aetherius-refine .refine-status .bad,#aetherius-refine .bad{color:var(--rf-red)}
+
+/* Desafio: molde em cinza tracejado, peça em verde. */
+#aetherius-refine .refine-stage{display:flex;flex-direction:column;align-items:center;gap:12px}
+#aetherius-refine .refine-board{width:min(400px,60vh,80vw);height:min(400px,60vh,80vw);touch-action:none;cursor:grab}
+#aetherius-refine .refine-board rect{fill:rgba(0,0,0,.45);stroke:var(--rf-line)}
+#aetherius-refine .refine-board .mold{fill:none;stroke:var(--rf-dim);stroke-width:2;stroke-dasharray:5 4}
+#aetherius-refine .refine-board .piece{fill:rgba(230, 230, 230,.22);stroke:var(--rf-green);stroke-width:2}
+#aetherius-refine .refine-keys{display:flex;gap:10px}
+#aetherius-refine .refine-keys kbd{min-width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--rf-control);font:400 24px AetheriusFutura,'Segoe UI',sans-serif;color:var(--rf-white);background:rgba(0,0,0,.45);transition:border-color .12s,color .12s}
+#aetherius-refine .refine-keys kbd.ok{border-color:var(--rf-green);color:var(--rf-green)}
+#aetherius-refine .refine-keys kbd.bad{border-color:var(--rf-red);color:var(--rf-red)}
+/* Prazo: a barra de carga do inventário (.inv-charge). */
+#aetherius-refine .refine-timer{height:10px;border:1px solid #d7d8d199;padding:1px;background:#202320}
+#aetherius-refine .refine-timer i{display:block;height:100%;width:100%;background:#deded6}
+
+#aetherius-refine .refine-result{text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center;padding:24px 0}
+#aetherius-refine .refine-result h3{font:400 clamp(22px,2.6vh,32px)/1.25 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:-.02em;margin:0}
+#aetherius-refine .refine-result p{margin:0;color:var(--rf-dim)}
+#aetherius-refine .refine-result.good h3{color:var(--rf-green)}
+#aetherius-refine .refine-result.bad h3{color:var(--rf-red)}
+#aetherius-refine .refine-toast{min-height:18px;font-size:.85em;color:var(--rf-dim);opacity:0;transition:opacity .2s}
+#aetherius-refine .refine-toast.visible{opacity:1}
+#aetherius-refine .refine-toast.bad{color:var(--rf-red)}
+/* Rodapé de atalhos: o mesmo do baú (.ct-hints). */
+#aetherius-refine .refine-hints{position:fixed;bottom:2.4vh;left:0;right:0;text-align:center;color:#e0ded5;font-size:13px;margin:0;text-shadow:0 1px 3px #000}
+#aetherius-refine .refine-hints kbd{font:inherit;color:#fff;border:0;padding:0 3px;background:none}
+
+/* Aetherius (23/11): fundição do Minerador no mesmo painel. */
+#aetherius-refine.is-smelter .refine-hint-fail{display:none}
+#aetherius-refine .smelter-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}

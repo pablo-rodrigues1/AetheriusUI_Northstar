@@ -1,0 +1,216 @@
+diff --git a/server/cpp/server_guest_lib/ActionListener.cpp b/server/cpp/server_guest_lib/ActionListener.cpp
+--- a/server/cpp/server_guest_lib/ActionListener.cpp
++++ b/server/cpp/server_guest_lib/ActionListener.cpp
+@@ -33,6 +33,8 @@
+ #include <fmt/ranges.h>
+ #include <spdlog/spdlog.h>
+ #include <chrono>
++#include <deque>
++#include <unordered_map>
+ #include <unordered_set>
+ 
+ #include "CustomPacketMessage.h"
+@@ -166,6 +168,83 @@ bool SkySocialInventoryLocked(MpActor* actor)
+   return locked.is_boolean() && locked.get<bool>();
+ }
+ 
++// Northstar (27/11): guarda das ações de item que vêm dos menus nativos (largar, guardar, pegar).
++// O menu do jogo já moveu o item no cliente antes de o servidor responder; toda recusa reenvia o
++// inventário real ao jogador (senão o item fica "fantasma" na tela) e vai ao log de segurança.
++namespace {
++constexpr size_t kItemActionsPerSecond = 20;
++constexpr auto kItemActionWindow = std::chrono::seconds(1);
++struct ItemActionWindow
++{
++  std::deque<std::chrono::steady_clock::time_point> accepted;
++  std::chrono::steady_clock::time_point lastOverflowReport =
++    std::chrono::steady_clock::time_point::min();
++};
++std::unordered_map<uint32_t, ItemActionWindow> g_itemActionTimes;
++
++// A janela móvel conta apenas as ações admitidas pelo limitador.
++bool ItemActionRateLimited(uint32_t actorId, bool& firstOverflow)
++{
++  const auto now = std::chrono::steady_clock::now();
++  auto& window = g_itemActionTimes[actorId];
++  while (!window.accepted.empty() &&
++         now - window.accepted.front() >= kItemActionWindow) {
++    window.accepted.pop_front();
++  }
++  firstOverflow = false;
++  if (window.accepted.size() >= kItemActionsPerSecond) {
++    firstOverflow = window.lastOverflowReport <= now - kItemActionWindow;
++    if (firstOverflow) window.lastOverflowReport = now;
++    return true;
++  }
++  window.accepted.push_back(now);
++  if (g_itemActionTimes.size() > 4096) {
++    std::erase_if(g_itemActionTimes, [&](const auto& kv) {
++      const auto& old = kv.second;
++      return old.lastOverflowReport <= now - kItemActionWindow &&
++             (old.accepted.empty() || now - old.accepted.back() >= kItemActionWindow);
++    });
++  }
++  return false;
++}
++
++// report=false (flood além da 1ª recusa da janela): nem log nem reenvio, para o flood não virar
++// tráfego de inventário multiplicado; o inventário já foi reenviado na 1ª recusa.
++void RejectItemAction(MpActor* actor, const char* action, const char* reason,
++                      uint32_t baseId, uint32_t count, uint32_t target, bool report,
++                      bool resync = true)
++{
++  if (!actor) return;
++  if (report) {
++    aetherius::security::Report(actor->GetParent(), actor->GetFormId(),
++                                "item.rejected",
++                                { { "action", action },
++                                  { "reason", reason },
++                                  { "baseId", baseId },
++                                  { "count", count },
++                                  { "target", target } });
++  }
++  if (resync) actor->SendInventoryUpdate();
++}
++
++// Ferido/espírito/morto (SkyDeath), inventário travado (SkySocial, profissão) ou flood.
++// Devolve o motivo da recusa, ou nullptr se a ação pode seguir. O limite de frequência vale só
++// para largar (cada item largado cria um objeto no mundo): o "pegar tudo" do baú nativo manda um
++// TakeItem por tipo de item de uma vez, e pegar/guardar já exigem ocupar o baú e ter a quantidade.
++const char* ItemActionBlockReason(MpActor* actor, bool& report, bool rateLimited)
++{
++  report = true;
++  if (SkyDeathBlocksActions(actor)) return "skydeath";
++  if (SkySocialInventoryLocked(actor)) return "inventory_locked";
++  bool firstOverflow = false;
++  if (rateLimited && ItemActionRateLimited(actor->GetFormId(), firstOverflow)) {
++    report = firstOverflow;
++    return "rate_limited";
++  }
++  return nullptr;
++}
++}
++
+ // Aetherius SkySocial: golpe em alguém do mesmo grupo é recusado antes dos scripts,
+ // dos efeitos e do golpe final do SkyDeath.
+ bool SkySocialAllowsHit(WorldState& worldState, MpActor* aggressor,
+@@ -959,14 +1038,18 @@ void ActionListener::OnPutItem(const RawMessageData& rawMsgData,
+     return;
+   }
+ 
+-  auto& ref = partOne.worldState.GetFormAt<MpObjectReference>(msg.target);
+-
+   auto worldState = actor->GetParent();
+   if (!worldState) {
+     return spdlog::error("No WorldState attached");
+   }
+ 
++  bool report = true;
++  if (const char* reason = ItemActionBlockReason(actor, report, false)) {
++    return RejectItemAction(actor, "put", reason, msg.baseId, msg.count, msg.target, report, report);
++  }
++
+   if (worldState->HasKeyword(msg.baseId, "SweetCantDrop")) {
++    RejectItemAction(actor, "put", "sweet_cant_drop", msg.baseId, msg.count, msg.target, true);
+     return spdlog::error("Attempt to put SweetCantDrop item {:x}",
+                          actor->GetFormId());
+   }
+@@ -978,7 +1061,18 @@ void ActionListener::OnPutItem(const RawMessageData& rawMsgData,
+     static_cast<const Inventory::ExtraData&>(msg);
+   entry.SetWorn(Inventory::Worn::None);
+ 
+-  ref.PutItem(*actor, entry);
++  // Northstar: recusa (sem ocupar o baú, sem o item, ou veto do gamemode) reenvia o inventário.
++  const auto before = actor->GetInventory().GetItemCount(msg.baseId);
++  try {
++    auto& ref = partOne.worldState.GetFormAt<MpObjectReference>(msg.target);
++    ref.PutItem(*actor, entry);
++  } catch (const std::exception&) {
++    RejectItemAction(actor, "put", "invalid", msg.baseId, msg.count, msg.target, true);
++    throw;
++  }
++  if (msg.count && actor->GetInventory().GetItemCount(msg.baseId) == before) {
++    RejectItemAction(actor, "put", "vetoed", msg.baseId, msg.count, msg.target, false);
++  }
+ }
+ 
+ void ActionListener::OnTakeItem(const RawMessageData& rawMsgData,
+@@ -989,14 +1083,18 @@ void ActionListener::OnTakeItem(const RawMessageData& rawMsgData,
+     return;
+   }
+ 
+-  auto& ref = partOne.worldState.GetFormAt<MpObjectReference>(msg.target);
+-
+   auto worldState = actor->GetParent();
+   if (!worldState) {
+     return spdlog::error("No WorldState attached");
+   }
+ 
++  bool report = true;
++  if (const char* reason = ItemActionBlockReason(actor, report, false)) {
++    return RejectItemAction(actor, "take", reason, msg.baseId, msg.count, msg.target, report, report);
++  }
++
+   if (worldState->HasKeyword(msg.baseId, "SweetCantDrop")) {
++    RejectItemAction(actor, "take", "sweet_cant_drop", msg.baseId, msg.count, msg.target, true);
+     return spdlog::error("Attempt to take SweetCantDrop item {:x}",
+                          actor->GetFormId());
+   }
+@@ -1007,7 +1105,17 @@ void ActionListener::OnTakeItem(const RawMessageData& rawMsgData,
+   static_cast<Inventory::ExtraData&>(entry) =
+     static_cast<const Inventory::ExtraData&>(msg);
+ 
+-  ref.TakeItem(*actor, entry);
++  const auto before = actor->GetInventory().GetItemCount(msg.baseId);
++  try {
++    auto& ref = partOne.worldState.GetFormAt<MpObjectReference>(msg.target);
++    ref.TakeItem(*actor, entry);
++  } catch (const std::exception&) {
++    RejectItemAction(actor, "take", "invalid", msg.baseId, msg.count, msg.target, true);
++    throw;
++  }
++  if (msg.count && actor->GetInventory().GetItemCount(msg.baseId) == before) {
++    RejectItemAction(actor, "take", "vetoed", msg.baseId, msg.count, msg.target, false);
++  }
+ }
+ 
+ void ActionListener::OnDropItem(const RawMessageData& rawMsgData,
+@@ -1025,7 +1133,18 @@ void ActionListener::OnDropItem(const RawMessageData& rawMsgData,
+     return spdlog::error("No WorldState attached");
+   }
+ 
++  bool report = true;
++  if (const char* reason = ItemActionBlockReason(ac, report, true)) {
++    return RejectItemAction(ac, "drop", reason, baseId, msg.count, 0, report, report);
++  }
++
++  const auto before = ac->GetInventory().GetItemCount(baseId);
++  if (before < msg.count || !worldState->GetEspm().GetBrowser().LookupById(baseId).rec) {
++    return RejectItemAction(ac, "drop", "invalid", baseId, msg.count, 0, true);
++  }
++
+   if (worldState->HasKeyword(baseId, "SweetCantDrop")) {
++    RejectItemAction(ac, "drop", "sweet_cant_drop", baseId, msg.count, 0, true);
+     return spdlog::error("Attempt to drop SweetCantDrop item {:x}",
+                          ac->GetFormId());
+   }
+@@ -1034,7 +1153,17 @@ void ActionListener::OnDropItem(const RawMessageData& rawMsgData,
+   entry.baseId = baseId;
+   entry.count = msg.count;
+ 
+-  ac->DropItem(baseId, entry);
++  // Northstar: DropItem recusa em silêncio (ouro, veto do gamemode, item que não existe); quantidade
++  // igual depois da chamada = recusa, e o cliente recebe o inventário real de volta.
++  try {
++    ac->DropItem(baseId, entry);
++  } catch (const std::exception&) {
++    RejectItemAction(ac, "drop", "invalid", baseId, msg.count, 0, true);
++    throw;
++  }
++  if (msg.count && ac->GetInventory().GetItemCount(baseId) == before) {
++    RejectItemAction(ac, "drop", "vetoed", baseId, msg.count, 0, false);
++  }
+ }
+ 
+ void ActionListener::OnPlayerBowShot(const RawMessageData& rawMsgData,
+

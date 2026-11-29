@@ -1,0 +1,13 @@
+diff --git a/server/gamemode/sky-houses/src/core-bridge.js b/server/gamemode/sky-houses/src/core-bridge.js
+--- a/server/gamemode/sky-houses/src/core-bridge.js
++++ b/server/gamemode/sky-houses/src/core-bridge.js
+@@ -2,7 +2,7 @@
+ 
+ const { randomUUID } = require('node:crypto');
+ const actions = new Set([
+-  'accept', 'decline', 'invite', 'remove', 'leave', 'hand', 'commander',
++  'war-declare', 'accept', 'decline', 'invite', 'remove', 'leave', 'hand', 'commander',
+   'role-create', 'role-delete', 'role-set', 'tax-collector', 'collector-withdraw', 'collector-bank-fee',
+   'guard-invite', 'guard-remove', 'guard-leave', 'guard-role-create',
+   'guard-role-delete', 'guard-role-set', 'guard-salary', 'guard-pay', 'fee',
+

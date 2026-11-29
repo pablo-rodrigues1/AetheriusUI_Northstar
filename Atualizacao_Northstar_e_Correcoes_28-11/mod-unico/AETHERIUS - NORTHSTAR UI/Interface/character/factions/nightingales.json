@@ -1,0 +1,14 @@
+{
+  "id": "nightingales",
+  "name": "$NIGHTINGALES",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "TG08A", "stage": 200 }
+      ],
+      "maleTitle": "$AGENT",
+      "femaleTitle": "$AGENT"
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+{
+  "papyrus_event": "AetheriusTween_party",
+  "menuName": "GRUPO",
+  "icon": "squad",
+  "priority": 61,
+  "category": "right"
+}

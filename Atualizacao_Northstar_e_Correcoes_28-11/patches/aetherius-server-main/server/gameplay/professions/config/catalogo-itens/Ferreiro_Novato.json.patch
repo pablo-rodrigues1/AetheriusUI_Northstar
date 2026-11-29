@@ -1,0 +1,146 @@
+diff --git a/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json b/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json
+--- a/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json
++++ b/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json
+@@ -17,11 +17,11 @@
+     "masterGloballyBlocked": false
+   },
+   "counts": {
+-    "total": 108,
+-    "enabled": 108,
++    "total": 106,
++    "enabled": 106,
+     "disabled": 0,
+     "withVanillaRecipe": 43,
+-    "withoutVanillaRecipe": 65
++    "withoutVanillaRecipe": 63
+   },
+   "recipes": [
+     {
+@@ -4712,126 +4712,6 @@
+         "status": "ready_for_owner_integration"
+       }
+     },
+-    {
+-      "recipeId": "blacksmith.tool.dlc2-ancient-nord-pickaxe",
+-      "profession": "blacksmith",
+-      "displayName": "Picareta Nórdica Ancestral",
+-      "itemKind": "tool",
+-      "slot": "pickaxe",
+-      "family": null,
+-      "theme": null,
+-      "output": {
+-        "stableFormKey": "Dragonborn.esm|0398E6",
+-        "editorId": "DLC2AncientNordPickaxe",
+-        "type": "Weapon",
+-        "count": 1
+-      },
+-      "requiredRank": "novice",
+-      "catalogTag": "blacksmith.tool",
+-      "station": {
+-        "stableFormKey": "Skyrim.esm|088105",
+-        "editorId": "CraftingSmithingForge"
+-      },
+-      "vanillaStation": null,
+-      "recipeStatus": "no-vanilla-recipe",
+-      "inputs": [
+-        {
+-          "itemKey": "Skyrim.esm|05ACE4",
+-          "editorId": "IngotIron",
+-          "name": "Lingote de Ferro",
+-          "count": 2,
+-          "preservationEligible": true
+-        },
+-        {
+-          "itemKey": "Skyrim.esm|06F993",
+-          "editorId": "Firewood01",
+-          "name": "Lenha",
+-          "count": 1,
+-          "preservationEligible": true
+-        }
+-      ],
+-      "inputsSource": "suggested-from-reference:weapPickaxe",
+-      "requiredMemberships": [],
+-      "enabled": true,
+-      "disabledReason": null,
+-      "classification": {
+-        "rule": "R-DOC-PICKAXE",
+-        "criterion": 1,
+-        "rationale": "Docs: Ferreiro Novato = Picaretas. Pré-requisito do Minerador: não pode ser acima de Novato (critério 5).",
+-        "confidence": "alta"
+-      },
+-      "source": {
+-        "plugin": "weapons armor clothing & clutter fixes.esp",
+-        "recipeFormKey": null,
+-        "recipeEditorId": null,
+-        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
+-        "alternateRecipes": []
+-      },
+-      "stats": {
+-        "value": 500,
+-        "damage": 5
+-      }
+-    },
+-    {
+-      "recipeId": "blacksmith.tool.dlc2-rr03-nord-pickaxe",
+-      "profession": "blacksmith",
+-      "displayName": "Picareta Nórdica Ancestral",
+-      "itemKind": "tool",
+-      "slot": "pickaxe",
+-      "family": null,
+-      "theme": null,
+-      "output": {
+-        "stableFormKey": "Dragonborn.esm|0206F2",
+-        "editorId": "DLC2RR03NordPickaxe",
+-        "type": "Weapon",
+-        "count": 1
+-      },
+-      "requiredRank": "novice",
+-      "catalogTag": "blacksmith.tool",
+-      "station": {
+-        "stableFormKey": "Skyrim.esm|088105",
+-        "editorId": "CraftingSmithingForge"
+-      },
+-      "vanillaStation": null,
+-      "recipeStatus": "no-vanilla-recipe",
+-      "inputs": [
+-        {
+-          "itemKey": "Skyrim.esm|05ACE4",
+-          "editorId": "IngotIron",
+-          "name": "Lingote de Ferro",
+-          "count": 2,
+-          "preservationEligible": true
+-        },
+-        {
+-          "itemKey": "Skyrim.esm|06F993",
+-          "editorId": "Firewood01",
+-          "name": "Lenha",
+-          "count": 1,
+-          "preservationEligible": true
+-        }
+-      ],
+-      "inputsSource": "suggested-from-reference:weapPickaxe",
+-      "requiredMemberships": [],
+-      "enabled": true,
+-      "disabledReason": null,
+-      "classification": {
+-        "rule": "R-DOC-PICKAXE",
+-        "criterion": 1,
+-        "rationale": "Docs: Ferreiro Novato = Picaretas. Pré-requisito do Minerador: não pode ser acima de Novato (critério 5).",
+-        "confidence": "alta"
+-      },
+-      "source": {
+-        "plugin": "weapons armor clothing & clutter fixes.esp",
+-        "recipeFormKey": null,
+-        "recipeEditorId": null,
+-        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
+-        "alternateRecipes": []
+-      },
+-      "stats": {
+-        "value": 500,
+-        "damage": 5
+-      }
+-    },
+     {
+       "recipeId": "blacksmith.iron.pickaxe",
+       "profession": "blacksmith",
+

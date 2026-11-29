@@ -1,0 +1,15 @@
+{
+  "id": "penitus",
+  "name": "$PENITUS",
+  "ranks": [
+    {
+      "requireAll": false,
+      "requirements": [
+        { "quest": "0DDBE01", "stage": 90 },
+				{ "quest": "zzzPO00", "stage": 1 }
+      ],
+      "maleTitle": "$AGENT",
+      "femaleTitle": "$AGENT"
+    }
+  ]
+}

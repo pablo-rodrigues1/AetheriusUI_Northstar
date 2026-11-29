@@ -1,0 +1,494 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="511" height="511" viewBox="0 0 511 511" xml:space="preserve">
+<desc>Created with Fabric.js 3.6.6</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 255 257.5)"  >
+<g style=""   >
+		<g transform="matrix(1 0 0 1 38.7 127.85)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,225,255); fill-rule: nonzero; opacity: 0.5;"  points="-35.3,66.95 -4.3,65.85 9.5,61.95 34.7,4.95 41.9,-36.55 34.6,-66.95 -24,-61.55 -33.5,-43.15 -40.4,-13.25 -41.9,31.35 -40.2,59.45 " />
+</g>
+		<g transform="matrix(1 0 0 1 -51.35 124.85)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,225,255); fill-rule: nonzero; opacity: 0.5;"  points="1.85,58.35 13.45,64.95 30.65,64.25 29.55,37.05 19.45,-26.45 6.25,-59.05 -27.95,-64.95 -30.65,-28.55 -14.65,18.55 " />
+</g>
+		<g transform="matrix(1 0 0 1 -37.93 101.55)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-217.57, -357.05)" d="M 211.1 319.7 c 3.7 8.1 7.5 16.2 10.9 24.3 c 1.4 7 2.9 14 4.2 21.1 c 0 0 1.4 14.5 1.4 14.6 c 0 0 0.7 7.3 0.7 7.3 c 0.2 2.4 0.7 4.8 -0.1 7.4 c -1.4 -2.3 -1.5 -4.7 -1.9 -7.1 c -0.7 -4.5 -2.6 -17 -3.4 -21.7 c -1.6 -6.1 -3.5 -13.9 -5.1 -20.6 c 0 0 0.2 0.4 0.2 0.4 c -1.9 -3.9 -3.9 -7.8 -5.8 -11.8 c -1.9 -3.9 -3.8 -7.9 -5.7 -11.8 C 206.6 321.8 211.1 319.7 211.1 319.7 L 211.1 319.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 1.4 -95.94)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,225,255); fill-rule: nonzero; opacity: 0.5;"  transform=" translate(-256.9, -159.56)" d="M 299.2 286.9 c 15.7 -3.2 14.2 -1.7 38.8 -12.4 L 308.9 78.6 l -53.6 -50 L 206 69 l -30.2 199.2 l 12.2 14.5 c 22 5.9 28.7 2.7 51.8 7.2 C 248.6 291.3 290.4 290.3 299.2 286.9 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -0.95 -95.5)" id="Layer_1"  >
+<polygon style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-68.55,123.1 -80.75,109.6 -74.65,62.7 -57.65,-58.2 -48.75,-93.1 -1.25,-130.4 52.35,-80.4 70.75,38 80.75,115.8 45.45,127.8 -16.75,130.4 " />
+</g>
+		<g transform="matrix(1 0 0 1 -56.05 -80.45)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-199.45, -175.05)" d="M 185.8 283.1 c 0.5 -17.2 2.2 -34.2 4.5 -51.2 c 1.2 -8.5 3 -16.9 4.4 -25.3 c 2.9 -16.9 3.6 -34.1 5.2 -51.1 c 2.5 -25.6 5.7 -51.1 10.6 -76.3 c 0 0 0.1 0.7 0.1 0.7 c -1.8 -4.3 -3.5 -8.6 -5.1 -12.9 l 0.5 -0.2 c 2.4 4 4.8 8.1 7.1 12.3 c -0.6 8.7 -1.3 17.4 -2.2 26.1 c -2.5 25.6 -6.5 51 -11 76.3 c -3.1 16.9 -3.8 34 -5.3 51.1 c -0.9 8.5 -2.2 17 -3.5 25.4 c -1.4 8.4 -2.9 16.9 -4.8 25.3 C 186.2 283.1 185.8 283.1 185.8 283.1 L 185.8 283.1 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -22.95 -95.5)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-232.55, -160)" d="M 253.5 29.7 c -11.3 17.2 -23.7 34 -36.3 50.3 c 0 0 -1.3 -3.5 -1.3 -3.5 c 9.4 2.2 18.7 5 28.1 7.6 c 0 0 1 0.3 1 0.3 l -0.1 1 c -2.5 33.6 -0.9 68.8 -1.7 102.6 c -0.6 34.1 -2.2 68.5 -5.3 102.5 c 0 0 -0.5 0 -0.5 0 c -0.6 -17.1 -0.7 -34.2 -0.6 -51.3 c 0.1 -24.4 1.3 -52.4 2.5 -76.9 c 1.5 -25.6 3.6 -51.2 3.1 -76.9 c 0 0 1 1.3 1 1.3 c -7.1 -1.3 -14.3 -2.6 -21.4 -4.1 c -3.4 -0.7 -7 -1.5 -10.4 -2.4 c 3.7 -5 7.7 -10 11.6 -15 c 6.2 -7.9 13.1 -16.3 19.6 -24 c 3.4 -3.9 6.7 -7.9 10.2 -11.7 L 253.5 29.7 L 253.5 29.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 25.82 -89.3)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-281.32, -166.2)" d="M 299.8 287.8 c -2.8 -17.1 -4.4 -34.4 -5.8 -51.6 c -1.3 -17.3 -0.7 -34.7 -2.3 -51.9 c -0.8 -8.6 -1.5 -17.2 -2.9 -25.8 c -2 -12.4 -3.7 -26.1 -5.3 -38.6 c -1.7 -12.9 -3 -25.8 -4 -38.7 c 0 0 0.3 0.8 0.3 0.8 c -4.6 -9.2 -9.1 -18.4 -13.3 -27.8 c -1.4 -3.1 -2.8 -6.2 -4.2 -9.4 c 0 0 0.4 -0.2 0.4 -0.2 c 7.5 11.6 14.5 23.6 21.3 35.6 c 1.2 8.7 2.4 17.5 3.4 26.3 c 1.8 17 3.6 34.7 4.7 51.7 c 0.6 8.6 0.6 17.3 1.2 26 c 1.3 21.6 5.3 43 6 64.6 c 0.7 13 1.2 26 1 39 C 300.2 287.8 299.8 287.8 299.8 287.8 L 299.8 287.8 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 31.65 -121.8)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-287.15, -133.7)" d="M 250.4 84.7 c 5.1 -1.5 10.3 -2.8 15.4 -4 c 1.9 -0.5 3.8 -1 5.8 -1.1 c 1.7 -0.1 8.5 -1 10.3 -1.2 c 0 0 0.5 0.1 0.5 0.1 s 14 3.8 14 3.8 s 1.4 0.4 1.4 0.4 s 0.4 1.4 0.4 1.4 c 5.7 20.9 17.3 64.3 22.9 84.7 c 1.2 6.7 2 13.5 2.8 20.2 c -2.7 -6.2 -5.4 -12.5 -7.7 -18.9 c -5.3 -20.3 -17.3 -64 -22.8 -84.8 c 0 0 1.8 1.8 1.8 1.8 l -14 -3.8 c 0 0 1 0.1 1 0.1 c -1.4 0.2 -8.5 1 -9.8 1.2 c -2 0.4 -3.9 0.3 -5.9 0.3 C 261.1 84.9 255.8 84.9 250.4 84.7 L 250.4 84.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 47.3 -173.35)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="4.099999999999994" y1="-2.5500000000000043" x2="-4.099999999999994" y2="2.5500000000000043" />
+</g>
+		<g transform="matrix(1 0 0 1 -1.1 37)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-80.6,-29.2 -88.2,-27 -94.4,-23.3 -96.4,-19.5 -116.6,-13.3 -116.6,-0.5 -98.6,18.2 -44.2,28.5 -26.7,30.3 3.1,29.3 43.4,26 64.9,25.5 100.6,16.2 115.1,10 116.6,-2.8 111.6,-9.4 98.9,-21 92.8,-21.2 90.4,-25.5 79.2,-30.3 " />
+</g>
+		<g transform="matrix(1 0 0 1 -1.15 39.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-116.55,-15.4 -105.35,-4.2 -97.55,3.6 -49.55,11.2 -26.05,15.4 17.15,13.7 36.45,12.4 66.35,11.6 100.35,1.6 116.55,-4.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 65.2 56.2)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="2.5,-5.7 0.9,5.7 -2.5,-5.3 2.5,-5.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 -27.2 60.35)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="2.5,-5.85 0,5.85 -2.5,-5.85 2.5,-5.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 -98.7 49.4)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="2.5,-6.6 -0.6,6.9 -2.5,-6.9 2.5,-6.6 " />
+</g>
+		<g transform="matrix(1 0 0 1 -24.7 27.7)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-230.8, -283.2)" d="M 162.5 269.2 c 0 0 0 5 0 5 s -0.5 -1.5 -0.5 -1.5 l 6 8.2 c 0 0 -1.1 -0.8 -1.1 -0.8 l 17 7.1 c 0 0 -0.4 -0.1 -0.4 -0.1 c -0.1 0 30.3 6.1 29.4 5.9 c 0 0 29.4 2.1 29.4 2.1 l 29.5 0.5 c -0.2 0 32.3 -2.1 32.3 -2.1 c 0 0 -32.3 3.2 -32.3 3.2 c 0 0 -29.6 0.5 -29.6 0.5 l -29.5 -1 c 0 0 -0.2 0 -0.2 0 c -0.2 0 -29.8 -4.9 -29.9 -4.9 c 0 0 -0.2 -0.1 -0.2 -0.1 l -17.3 -6.5 l -0.7 -0.2 l -0.4 -0.6 c 0 0 -6 -8.2 -6 -8.2 s -0.5 -0.7 -0.5 -0.7 s 0 -0.8 0 -0.8 v -5 H 162.5 L 162.5 269.2 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 79.9 24.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-335.4, -280.35)" d="M 349.7 271.6 c -0.1 0.4 -1.5 8.5 -1.5 8.6 c 0 0 -0.5 0.4 -0.5 0.4 l -5.7 4.6 l -0.4 0.3 l -0.2 0.1 l -20.3 4.1 l 19.5 -6.9 l -0.6 0.3 l 5 -5.4 l -0.6 1.2 l 0.3 -7.9 L 349.7 271.6 L 349.7 271.6 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -78.55 30.65)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="-18.45,-13.55 -14.35,-2.75 -14.85,-3.45 -4.05,6.65 -4.65,6.45 23.05,13.55 -5.25,8.95 -5.45,8.95 -5.85,8.65 -17.45,-0.45 -17.65,-0.75 -17.95,-1.15 -23.05,-11.55 -18.45,-13.55 " />
+</g>
+		<g transform="matrix(1 0 0 1 38.3 42.09)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-293.8, -297.59)" d="M 250.4 301.5 c 5.8 -1.2 11.7 -1.5 17.6 -1.6 c 5.8 -0.1 12.1 1.3 17.5 1.2 c 5 -0.6 9.9 -1.9 14.8 -2.8 c 4.9 -0.8 9.9 -1.7 14.9 -2.2 c 3.5 -1.1 11.2 -2.8 16.2 -3.6 c 1.9 -0.3 3.7 -0.6 5.7 -0.8 l 0.1 0.4 c -6.8 3.4 -14 6 -21.3 8.2 c -7.5 0.9 -15.1 1.4 -22.7 1.5 c -2.5 0.1 -5 0.2 -7.5 0.5 c -2.9 0 -5.9 0.3 -8.8 0.6 c -5.9 0.8 -11.7 0.7 -17.6 0.2 c -2.9 -0.2 -5.9 -0.6 -8.8 -1.2 V 301.5 L 250.4 301.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 91.65 23.4)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="2.45,-6.8 2.15,6.8 -2.45,-6 2.45,-6.8 " />
+</g>
+		<g transform="matrix(1 0 0 1 -22.3 175.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-233.2, -431.35)" d="M 229.5 450.6 l 2.5 -7.8 l -0.1 1 c -0.7 -4.1 -1.2 -8.2 -1.5 -12.3 c -0.4 -4.1 -0.6 -8.3 -0.8 -12.4 c -0.1 -2.9 0 -5.6 1 -8.4 c 3 4.9 3.3 10.7 4.3 16.1 c 0.9 5.4 1.6 10.9 2 16.4 c 0 0 0 0.6 0 0.6 l -0.1 0.4 l -2.5 7.8 C 234.2 452.1 229.5 450.6 229.5 450.6 L 229.5 450.6 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 35.9 129.2)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-291.4, -384.7)" d="M 268 321.7 l -9 15.2 c 0 0 -7.3 25.7 -7.3 26.5 c 0 0.8 -3 39 -3 39 s 1.9 39.7 1.8 40.3 c -0.1 0.7 6.2 10.5 6.2 10.5 l 26 -1 l 18.3 -4.7 l 7.8 -13.3 l 14.5 -32.7 l 9.3 -31.7 l 1.5 -18.8 l -4.1 -24.8 l -3.7 -10" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -68.45 122.45)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="17.75,63.85 -1.35,21.25 -16.05,-21.15 -17.75,-34.75 -13.25,-63.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 -73.8 122.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-18,-65.5 -20.5,-45.7 -16.7,-20.2 -0.2,30.1 16.3,63.3 20.5,65.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 67.2 124.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="23.5,-68.6 24.5,-40.1 20.6,-7.9 9.5,25.9 -10.5,64.6 -24.5,68.6 " />
+</g>
+		<g transform="matrix(1 0 0 1 -18.49 92.9)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-237.01, -348.4)" d="M 237.2 322.8 c 2.2 8.4 2.1 17 1.4 25.6 c -0.3 8.5 -0.8 17.1 -1.4 25.6 c 0 0 -0.4 0 -0.4 0 c -0.6 -8.5 -1.1 -17.1 -1.4 -25.6 c -0.4 -6.4 -0.8 -12.8 0.2 -19.2 c 0.3 -2.1 0.6 -4.3 1.2 -6.4 H 237.2 L 237.2 322.8 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -0.6 191.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 4; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-59,-9.7 -61.9,-7.5 -52.7,2.6 -28.6,6.6 -14.7,9.7 -0.3,9.7 35.3,7.2 61.9,-1.7 58.7,-5.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 -0.6 195.6)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-61.9,-12 -60.6,-2.9 -52.7,5.8 -36.3,8.7 -13.6,12 25.7,12 35.7,10.6 61.3,2.1 61.9,-6.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 35.5 202.9)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-0.39999999999997726" y1="3.299999999999983" x2="0.39999999999997726" y2="-3.299999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 -12.9 205.25)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="0.4000000000000057" y1="2.3500000000000227" x2="-0.4000000000000057" y2="-2.3500000000000227" />
+</g>
+		<g transform="matrix(1 0 0 1 -6.2 214.35)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-38.6,-11.45 -25.6,-3.15 -22.9,4.25 -19.6,7.85 3.9,11.45 22.9,9.55 34.5,5.25 38.6,-7.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 22.1 213.5)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-277.6, -469)" d="M 283.3 464.5 c -0.6 0.5 -1.5 0.9 -2.1 1.3 c -1.8 1.1 -4 2.3 -5.7 3.4 c 0 0 -0.1 0.1 -0.1 0.1 c 0 0 0 0 0 0 c 0.1 -0.1 0.1 -0.4 0.1 -0.4 c 0 0.2 -0.1 0.4 -0.2 0.6 c -0.8 1.9 -2.5 5.1 -3.4 6.9 c 0.3 -1.4 1.2 -5 1.5 -6.4 c 0.2 -0.7 0.1 -1.2 0.4 -1.8 c 0.1 -0.2 0.2 -0.2 0.3 -0.4 c 1.6 -1.7 3.4 -3.3 5 -4.8 c 0.3 -0.3 1 -0.9 1.3 -1.3 c 0 0 0 -0.1 0 -0.1 L 283.3 464.5 L 283.3 464.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -10.4 213.45)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-245.1, -468.95)" d="M 230.4 467.4 c 1.3 -0.4 2.6 -0.8 3.9 -0.9 c 1.3 0.3 2.7 0.4 4 0.6 l 8 1.2 l -0.2 0 c 1.9 0 7.6 0.1 9.4 0.1 c 0.3 0 0.6 0 0.9 0.1 c 1.1 0.4 2.3 0.9 3.4 1.4 c -1.3 0.6 -2.6 1.1 -3.9 1.5 c -0.1 0 -0.3 0 -0.4 0 c -1.9 0 -7.7 -0.1 -9.6 -0.1 c 0 0 -7.7 -1.2 -7.7 -1.2 c -1.3 -0.2 -2.6 -0.4 -3.9 -0.6 C 233.1 469 231.8 468.2 230.4 467.4 L 230.4 467.4 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -0.6 219.2)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  points="2.5,-4 0,4 -2.5,-4 2.5,-4 " />
+</g>
+		<g transform="matrix(1 0 0 1 -75.95 68.05)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-179.55, -323.55)" d="M 173.8 325.7 l 4.3 2.2 c 0 0 4.8 -2.5 5.2 -3.2 c 0.5 -0.7 2 -5.5 2 -5.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -48.2 130.55)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-207.3, -386.05)" d="M 229.2 407.2 l -9.8 -8 c 0 0 -14.8 -2.2 -15.7 -2.3 c -0.8 -0.2 -14.2 -8 -14.3 -8.5 c -0.2 -0.5 -4 -16.3 -4 -16.3 l 7.7 -7.2 h 16.8 l 6.2 6.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -36.45 101.95)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-219.05, -357.45)" d="M 218.6 346 c -0.3 0.8 -4.6 14.8 -4.4 15.7 c 0.2 0.8 1.3 7.2 1.3 7.2 l 8.4 -7.1" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -53.45 83.18)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-202.05, -338.68)" d="M 211.8 329.3 c -0.8 -0.5 -9.9 -5 -11.8 -3.7 c -1.8 1.3 -7.7 8.5 -7.7 10.3 s 3 6.8 5.7 8.8 s 11.8 7.3 11.8 7.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -60.75 97.5)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="25.25,-8.5 14.15,2.8 -12.25,8.5 -16.65,-0.8 -25.25,-8.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 -75.9 109.65)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="2.9000000000000057" y1="-3.6500000000000057" x2="-2.9000000000000057" y2="3.6500000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -53.1 125.9)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-202.4, -381.4)" d="M 196.8 365.2 c 0 0 5.4 7.7 5.2 9.7 c -0.2 2 -0.1 9 0 11.2 s 6 11.5 6 11.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -40.15 157.1)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-215.35, -412.6)" d="M 197.7 394.3 c 0 0 6.2 15.3 7.2 16.3 s 12.7 12 12.7 12 l 15.4 8.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -44.55 177.1)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-210.95, -432.6)" d="M 207.2 441.2 c 0 0 6.1 4.5 8 4.5 s 12.1 -1.3 12.1 -1.3 s -0.1 -6.3 -3.5 -8.3 s -8.6 -3.2 -8.6 -3.2 l -4.6 1.2 l -4.4 1.7 l 4.4 -1.7 l -1.8 -5.8 l -5.4 -6.3 l -8.8 -2.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -35.45 174.2)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-4.75" y1="3.0999999999999943" x2="4.75" y2="-3.0999999999999943" />
+</g>
+		<g transform="matrix(1 0 0 1 -31.75 157.2)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-223.75, -412.7)" d="M 230.5 414.8 c 0 0 -7.5 -4.3 -9.3 -4.2 c -1.8 0.2 -4.2 4.2 -4.2 4.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -69.1 90)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="8.3,-6.7 -1.1,-3.1 -8.3,6.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 -68.5 93.15)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-5.300000000000011" y1="-2.6500000000000057" x2="5.300000000000011" y2="2.6500000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -71.6 76.2)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.200000000000003" y1="-3.9000000000000057" x2="3.200000000000003" y2="3.9000000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -46.55 79.35)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="1.75" y1="-6.049999999999983" x2="-1.75" y2="6.049999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 -34.2 136.8)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-221.3, -392.3)" d="M 227.3 386 c -1.5 0.4 -8.3 2.9 -8.3 2.9 l -3.7 9.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 38.15 118.05)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-293.65, -373.55)" d="M 331.7 336.4 l -11 18.5 L 300 368.8 l -18.1 7.2 c 0 0 -18.8 13.3 -19.4 14.4 c -0.7 1.1 -6.9 15.6 -6.9 15.6 l 6.1 4.7 l 11.8 -4.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 38.2 103.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-40.4,7.7 -27.7,2.8 3.4,2.8 18.1,6.5 29,5.3 33.9,1.5 40.4,-7.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 66.2 127.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="11,-13 -1,-10.6 -9.7,1.9 -11,13 " />
+</g>
+		<g transform="matrix(1 0 0 1 60.7 126.4)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-316.2, -381.9)" d="M 309.8 366.4 c 0 0 -7.1 14.2 -7.3 14.9 c -0.2 0.7 -0.9 13.1 0.9 14.4 c 1.8 1.3 13.4 1.7 13.4 1.7 l 7 -12.8 l 6.4 -2.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 33.19 167.9)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-288.69, -423.4)" d="M 290.3 450.2 c -1.6 -0.9 -12.3 -2.9 -14.5 -4.6 c -2.2 -1.7 -6 -7.7 -3.9 -10.1 c 2.1 -2.4 8.9 -5.8 8.9 -5.8 l 9.8 -6.8 l 11.6 -13.8 l 3.9 -12.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 7.35 179.55)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-12.45,4.05 -0.45,-4.05 12.45,-2.25 " />
+</g>
+		<g transform="matrix(1 0 0 1 20.49 149.4)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-275.99, -404.9)" d="M 280.8 429.7 l -5.5 -14.9 c 0 0 -3.7 -13.7 -4.1 -14.4 c -0.4 -0.7 4.8 -20.3 4.8 -20.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 29.1 132.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-12.1,6.5 3.3,6.5 8.1,1.8 12.1,-6.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 36.1 142.75)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.700000000000017" y1="-3.9499999999999886" x2="3.700000000000017" y2="3.9499999999999886" />
+</g>
+		<g transform="matrix(1 0 0 1 36.5 151.41)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-292, -406.91)" d="M 302.1 402.2 c -0.4 -0.4 -8.5 0 -8.5 0 l -11.7 9.6" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 4.55 119.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-9.75,7.2 2.85,3.2 9.75,-2.4 2.85,-7.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 20 115.1)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-5.699999999999989" y1="1.799999999999983" x2="5.699999999999989" y2="-1.799999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 6.35 100.15)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-6.349999999999994" y1="-7.25" x2="6.349999999999994" y2="7.25" />
+</g>
+		<g transform="matrix(1 0 0 1 21.58 87)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-277.08, -342.5)" d="M 287.9 323.5 l -6.7 9.8 l -10 5.5 c 0 0 -5.9 6.3 -4.8 9.9 c 1.1 3.6 0.6 12.8 0.6 12.8" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 33.05 81.55)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-22.15,11.65 -11.45,5.45 5.25,1.75 15.65,-0.65 22.15,-11.65 " />
+</g>
+		<g transform="matrix(1 0 0 1 40.5 77.45)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="0.6999999999999886" y1="5.150000000000006" x2="-0.6999999999999886" y2="-5.150000000000006" />
+</g>
+		<g transform="matrix(1 0 0 1 42.8 89.25)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-7.7,-5.25 1.7,2.15 7.7,5.25 " />
+</g>
+		<g transform="matrix(1 0 0 1 65.25 76.32)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-320.75, -331.82)" d="M 316.2 318.1 l 0.6 7.3 c 0 0 -3.4 13.4 -3.4 14.1 c 0 0.7 3.6 5.4 5.1 6 c 1.6 0.5 9.6 -3 9.6 -3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 68.2 72.1)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="6.900000000000006" y1="2.200000000000017" x2="-6.900000000000006" y2="-2.200000000000017" />
+</g>
+		<g transform="matrix(1 0 0 1 65.55 81.15)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="2.6500000000000057" y1="-8.849999999999994" x2="-2.6500000000000057" y2="8.849999999999994" />
+</g>
+		<g transform="matrix(1 0 0 1 33.25 92.24)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-288.75, -347.74)" d="M 282.9 341.2 l -2.1 7.4 c 0 0 2.3 5.3 3.8 5.6 c 1.4 0.2 12.1 0 12.1 0" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 11.7 78.8)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-4" y1="-4.5" x2="4" y2="4.5" />
+</g>
+		<g transform="matrix(1 0 0 1 31.35 177.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="6.95,-13.8 9.15,-0.3 4.75,6.3 -9.15,13.8 " />
+</g>
+		<g transform="matrix(1 0 0 1 49.3 172.45)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-8.8,4.55 1.2,-3.55 8.8,-4.55 " />
+</g>
+		<g transform="matrix(1 0 0 1 49.5 162.4)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-4.1,-6.1 1,0.3 4.1,6.1 " />
+</g>
+		<g transform="matrix(1 0 0 1 54.15 157.05)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.6500000000000057" y1="5.650000000000006" x2="3.6500000000000057" y2="-5.650000000000006" />
+</g>
+		<g transform="matrix(1 0 0 1 2.65 162.35)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-2.65,-11.85 -3.25,-3.05 8.25,3.75 -8.25,11.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 17.05 167.3)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-6.150000000000006" y1="-1.1999999999999886" x2="6.150000000000006" y2="1.1999999999999886" />
+</g>
+		<g transform="matrix(1 0 0 1 -41.3 125.35)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-214.2, -380.85)" d="M 226.4 379 c 0 0 -10.5 -2 -11.1 -2 s -8.8 2 -8.8 2 l -4.5 5.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -43.9 126.7)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-2.5999999999999943" y1="-3.8000000000000114" x2="2.5999999999999943" y2="3.8000000000000114" />
+</g>
+		<g transform="matrix(1 0 0 1 -55.85 152.75)" id="Layer_1"  >
+<line style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="1.9500000000000028" y1="-4.350000000000023" x2="-1.9500000000000028" y2="4.350000000000023" />
+</g>
+		<g transform="matrix(1 0 0 1 8.85 190.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-1.95,7.5 -1.95,0 1.95,-7.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 -33.93 99.55)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-221.57, -355.05)" d="M 215.1 317.7 c 3.7 8.1 7.5 16.2 10.9 24.3 c 1.4 7 2.9 14 4.2 21.1 c 0 0 1.4 14.5 1.4 14.6 c 0 0 0.7 7.3 0.7 7.3 c 0.2 2.4 0.7 4.8 -0.1 7.4 c -1.4 -2.3 -1.5 -4.7 -1.9 -7.1 c -0.7 -4.5 -2.6 -17 -3.4 -21.7 c -1.6 -6.1 -3.5 -13.9 -5.1 -20.6 c 0 0 0.2 0.4 0.2 0.4 c -1.9 -3.9 -3.9 -7.8 -5.8 -11.8 c -1.9 -3.9 -3.8 -7.9 -5.7 -11.8 C 210.6 319.8 215.1 317.7 215.1 317.7 L 215.1 317.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 3.05 -97.5)" id="Layer_1"  >
+<polygon style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-68.55,123.1 -80.75,109.6 -74.65,62.7 -57.65,-58.2 -48.75,-93.1 -1.25,-130.4 52.35,-80.4 70.75,38 80.75,115.8 45.45,127.8 -16.75,130.4 " />
+</g>
+		<g transform="matrix(1 0 0 1 -52.05 -82.45)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-203.45, -173.05)" d="M 189.8 281.1 c 0.5 -17.2 2.2 -34.2 4.5 -51.2 c 1.2 -8.5 3 -16.9 4.4 -25.3 c 2.9 -16.9 3.6 -34.1 5.2 -51.1 c 2.5 -25.6 5.7 -51.1 10.6 -76.3 c 0 0 0.1 0.7 0.1 0.7 c -1.8 -4.3 -3.5 -8.6 -5.1 -12.9 l 0.5 -0.2 c 2.4 4 4.8 8.1 7.1 12.3 c -0.6 8.7 -1.3 17.4 -2.2 26.1 c -2.5 25.6 -6.5 51 -11 76.3 c -3.1 16.9 -3.8 34 -5.3 51.1 c -0.9 8.5 -2.2 17 -3.5 25.4 c -1.4 8.4 -2.9 16.9 -4.8 25.3 C 190.2 281.1 189.8 281.1 189.8 281.1 L 189.8 281.1 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -18.95 -97.51)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-236.55, -157.99)" d="M 257.5 27.7 c -11.3 17.2 -23.7 34 -36.3 50.3 c 0 0 -1.3 -3.5 -1.3 -3.5 c 9.4 2.2 18.7 5 28.1 7.6 c 0 0 1 0.3 1 0.3 s -0.1 1 -0.1 1 c -2.5 33.6 -0.9 68.8 -1.7 102.6 c -0.6 34.1 -2.2 68.5 -5.3 102.5 c 0 0 -0.5 0 -0.5 0 c -0.6 -17.1 -0.7 -34.2 -0.6 -51.3 c 0.1 -24.4 1.3 -52.4 2.5 -76.9 c 1.5 -25.6 3.6 -51.2 3.1 -76.9 c 0 0 1 1.3 1 1.3 c -7.1 -1.3 -14.3 -2.6 -21.4 -4.1 c -3.4 -0.7 -7 -1.5 -10.4 -2.4 c 3.7 -5 7.7 -10 11.6 -15 c 6.2 -7.9 13.1 -16.3 19.6 -24 c 3.4 -3.9 6.7 -7.9 10.2 -11.7 C 257.1 27.4 257.5 27.7 257.5 27.7 L 257.5 27.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 29.82 -91.3)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-285.32, -164.2)" d="M 303.8 285.8 c -2.8 -17.1 -4.4 -34.4 -5.8 -51.6 c -1.3 -17.3 -0.7 -34.7 -2.3 -51.9 c -0.8 -8.6 -1.5 -17.2 -2.9 -25.8 c -2 -12.4 -3.7 -26.1 -5.3 -38.6 c -1.7 -12.9 -3 -25.8 -4 -38.7 c 0 0 0.3 0.8 0.3 0.8 c -4.6 -9.2 -9.1 -18.4 -13.3 -27.8 c -1.4 -3.1 -2.8 -6.2 -4.2 -9.4 c 0 0 0.4 -0.2 0.4 -0.2 c 7.5 11.6 14.5 23.6 21.3 35.6 c 1.2 8.7 2.4 17.5 3.4 26.3 c 1.8 17 3.6 34.7 4.7 51.7 c 0.6 8.6 0.6 17.3 1.2 26 c 1.3 21.6 5.3 43 6 64.6 c 0.7 13 1.2 26 1 39 C 304.2 285.8 303.8 285.8 303.8 285.8 L 303.8 285.8 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 35.65 -123.8)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-291.15, -131.7)" d="M 254.4 82.7 c 5.1 -1.5 10.3 -2.8 15.4 -4 c 1.9 -0.5 3.8 -1 5.8 -1.1 c 1.7 -0.1 8.5 -1 10.3 -1.2 c 0 0 0.5 0.1 0.5 0.1 s 14 3.8 14 3.8 s 1.4 0.4 1.4 0.4 l 0.4 1.4 c 5.7 20.9 17.3 64.3 22.9 84.7 c 1.2 6.7 2 13.5 2.8 20.2 c -2.7 -6.2 -5.4 -12.5 -7.7 -18.9 c -5.3 -20.3 -17.3 -64 -22.8 -84.8 c 0 0 1.8 1.8 1.8 1.8 l -14 -3.8 c 0 0 1 0.1 1 0.1 c -1.4 0.2 -8.5 1 -9.8 1.2 c -2 0.4 -3.9 0.3 -5.9 0.3 C 265.1 82.9 259.8 82.9 254.4 82.7 L 254.4 82.7 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 51.3 -175.35)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="4.099999999999994" y1="-2.5500000000000043" x2="-4.099999999999994" y2="2.5500000000000043" />
+</g>
+		<g transform="matrix(1 0 0 1 2.9 35)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-80.6,-29.2 -88.2,-27 -94.4,-23.3 -96.4,-19.5 -116.6,-13.3 -116.6,-0.5 -98.6,18.2 -44.2,28.5 -26.7,30.3 3.1,29.3 43.4,26 64.9,25.5 100.6,16.2 115.1,10 116.6,-2.8 111.6,-9.4 98.9,-21 92.8,-21.2 90.4,-25.5 79.2,-30.3 " />
+</g>
+		<g transform="matrix(1 0 0 1 2.85 37.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-116.55,-15.4 -105.35,-4.2 -97.55,3.6 -49.55,11.2 -26.05,15.4 17.15,13.7 36.45,12.4 66.35,11.6 100.35,1.6 116.55,-4.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 69.2 54.2)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="2.5,-5.7 0.9,5.7 -2.5,-5.3 2.5,-5.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 -23.2 58.35)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="2.5,-5.85 0,5.85 -2.5,-5.85 2.5,-5.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 -94.7 47.4)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="2.5,-6.6 -0.6,6.9 -2.5,-6.9 2.5,-6.6 " />
+</g>
+		<g transform="matrix(1 0 0 1 -20.7 25.7)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-234.8, -281.2)" d="M 166.5 267.2 c 0 0 0 5 0 5 s -0.5 -1.5 -0.5 -1.5 l 6 8.2 c 0 0 -1.1 -0.8 -1.1 -0.8 l 17 7.1 c 0 0 -0.4 -0.1 -0.4 -0.1 c -0.1 0 30.3 6.1 29.4 5.9 c 0 0 29.4 2.1 29.4 2.1 l 29.5 0.5 c -0.2 0 32.3 -2.1 32.3 -2.1 c 0 0 -32.3 3.2 -32.3 3.2 c 0 0 -29.6 0.5 -29.6 0.5 l -29.5 -1 c 0 0 -0.2 0 -0.2 0 c -0.2 0 -29.8 -4.9 -29.9 -4.9 c 0 0 -0.2 -0.1 -0.2 -0.1 l -17.3 -6.5 l -0.7 -0.2 l -0.4 -0.6 c 0 0 -6 -8.2 -6 -8.2 s -0.5 -0.7 -0.5 -0.7 s 0 -0.8 0 -0.8 v -5 H 166.5 L 166.5 267.2 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 83.9 22.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-339.4, -278.35)" d="M 353.7 269.6 c -0.1 0.4 -1.5 8.5 -1.5 8.6 c 0 0 -0.5 0.4 -0.5 0.4 l -5.7 4.6 l -0.4 0.3 l -0.2 0.1 l -20.3 4.1 l 19.5 -6.9 l -0.6 0.3 l 5 -5.4 l -0.6 1.2 l 0.3 -7.9 L 353.7 269.6 L 353.7 269.6 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -74.55 28.65)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="-18.45,-13.55 -14.35,-2.75 -14.85,-3.45 -4.05,6.65 -4.65,6.45 23.05,13.55 -5.25,8.95 -5.45,8.95 -5.85,8.65 -17.45,-0.45 -17.65,-0.75 -17.95,-1.15 -23.05,-11.55 -18.45,-13.55 " />
+</g>
+		<g transform="matrix(1 0 0 1 42.3 40.09)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-297.8, -295.59)" d="M 254.4 299.5 c 5.8 -1.2 11.7 -1.5 17.6 -1.6 c 5.8 -0.1 12.1 1.3 17.5 1.2 c 5 -0.6 9.9 -1.9 14.8 -2.8 c 4.9 -0.8 9.9 -1.7 14.9 -2.2 c 3.5 -1.1 11.2 -2.8 16.2 -3.6 c 1.9 -0.3 3.7 -0.6 5.7 -0.8 c 0 0 0.1 0.4 0.1 0.4 c -6.8 3.4 -14 6 -21.3 8.2 c -7.5 0.9 -15.1 1.4 -22.7 1.5 c -2.5 0.1 -5 0.2 -7.5 0.5 c -2.9 0 -5.9 0.3 -8.8 0.6 c -5.9 0.8 -11.7 0.7 -17.6 0.2 c -2.9 -0.2 -5.9 -0.6 -8.8 -1.2 C 254.4 299.9 254.4 299.5 254.4 299.5 L 254.4 299.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 95.65 21.4)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="2.45,-6.8 2.15,6.8 -2.45,-6 2.45,-6.8 " />
+</g>
+		<g transform="matrix(1 0 0 1 -18.3 173.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-237.2, -429.35)" d="M 233.5 448.6 l 2.5 -7.8 l -0.1 1 c -0.7 -4.1 -1.2 -8.2 -1.5 -12.3 c -0.4 -4.1 -0.6 -8.3 -0.8 -12.4 c -0.1 -2.9 0 -5.6 1 -8.4 c 3 4.9 3.3 10.7 4.3 16.1 c 0.9 5.4 1.6 10.9 2 16.4 c 0 0 0 0.6 0 0.6 l -0.1 0.4 l -2.5 7.8 C 238.2 450.1 233.5 448.6 233.5 448.6 L 233.5 448.6 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 39.9 127.2)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-295.4, -382.7)" d="M 272 319.7 l -9 15.2 c 0 0 -7.3 25.7 -7.3 26.5 c 0 0.8 -3 39 -3 39 s 1.9 39.7 1.8 40.3 c -0.1 0.7 6.2 10.5 6.2 10.5 l 26 -1 l 18.3 -4.7 l 7.8 -13.3 l 14.5 -32.7 l 9.3 -31.7 l 1.5 -18.8 l -4.1 -24.8 l -3.7 -10" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -64.45 120.45)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="17.75,63.85 -1.35,21.25 -16.05,-21.15 -17.75,-34.75 -13.25,-63.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 -69.8 120.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-18,-65.5 -20.5,-45.7 -16.7,-20.2 -0.2,30.1 16.3,63.3 20.5,65.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 71.2 122.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="23.5,-68.6 24.5,-40.1 20.6,-7.9 9.5,25.9 -10.5,64.6 -24.5,68.6 " />
+</g>
+		<g transform="matrix(1 0 0 1 -14.49 90.9)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-241.01, -346.4)" d="M 241.2 320.8 c 2.2 8.4 2.1 17 1.4 25.6 c -0.3 8.5 -0.8 17.1 -1.4 25.6 c 0 0 -0.4 0 -0.4 0 c -0.6 -8.5 -1.1 -17.1 -1.4 -25.6 c -0.4 -6.4 -0.8 -12.8 0.2 -19.2 c 0.3 -2.1 0.6 -4.3 1.2 -6.4 H 241.2 L 241.2 320.8 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 3.4 189.1)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 4; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-59,-9.7 -61.9,-7.5 -52.7,2.6 -28.6,6.6 -14.7,9.7 -0.3,9.7 35.3,7.2 61.9,-1.7 58.7,-5.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 3.4 193.6)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-61.9,-12 -60.6,-2.9 -52.7,5.8 -36.3,8.7 -13.6,12 25.7,12 35.7,10.6 61.3,2.1 61.9,-6.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 39.5 200.9)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-0.39999999999997726" y1="3.299999999999983" x2="0.39999999999997726" y2="-3.299999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 -8.9 203.25)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="0.4000000000000057" y1="2.3500000000000227" x2="-0.4000000000000057" y2="-2.3500000000000227" />
+</g>
+		<g transform="matrix(1 0 0 1 -2.2 212.35)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-38.6,-11.45 -25.6,-3.15 -22.9,4.25 -19.6,7.85 3.9,11.45 22.9,9.55 34.5,5.25 38.6,-7.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 26.1 211.5)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-281.6, -467)" d="M 287.3 462.5 c -0.6 0.5 -1.5 0.9 -2.1 1.3 c -1.8 1.1 -4 2.3 -5.7 3.4 c 0 0 -0.1 0.1 -0.1 0.1 c 0 0 0 0 0 0 c 0.1 -0.1 0.1 -0.4 0.1 -0.4 c 0 0.2 -0.1 0.4 -0.2 0.6 c -0.8 1.9 -2.5 5.1 -3.4 6.9 c 0.3 -1.4 1.2 -5 1.5 -6.4 c 0.2 -0.7 0.1 -1.2 0.4 -1.8 c 0.1 -0.2 0.2 -0.2 0.3 -0.4 c 1.6 -1.7 3.4 -3.3 5 -4.8 c 0.3 -0.3 1 -0.9 1.3 -1.3 c 0 0 0 -0.1 0 -0.1 L 287.3 462.5 L 287.3 462.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -6.4 211.45)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-249.1, -466.95)" d="M 234.4 465.4 c 1.3 -0.4 2.6 -0.8 3.9 -0.9 c 1.3 0.3 2.7 0.4 4 0.6 l 8 1.2 l -0.2 0 c 1.9 0 7.6 0.1 9.4 0.1 c 0.3 0 0.6 0 0.9 0.1 c 1.1 0.4 2.3 0.9 3.4 1.4 c -1.3 0.6 -2.6 1.1 -3.9 1.5 c -0.1 0 -0.3 0 -0.4 0 c -1.9 0 -7.7 -0.1 -9.6 -0.1 c 0 0 -7.7 -1.2 -7.7 -1.2 c -1.3 -0.2 -2.6 -0.4 -3.9 -0.6 C 237.1 467 235.8 466.2 234.4 465.4 L 234.4 465.4 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 3.4 217.2)" id="Layer_1"  >
+<polygon style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  points="2.5,-4 0,4 -2.5,-4 2.5,-4 " />
+</g>
+		<g transform="matrix(1 0 0 1 -71.95 66.05)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-183.55, -321.55)" d="M 177.8 323.7 l 4.3 2.2 c 0 0 4.8 -2.5 5.2 -3.2 c 0.5 -0.7 2 -5.5 2 -5.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -44.2 128.55)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-211.3, -384.05)" d="M 233.2 405.2 l -9.8 -8 c 0 0 -14.8 -2.2 -15.7 -2.3 c -0.8 -0.2 -14.2 -8 -14.3 -8.5 c -0.2 -0.5 -4 -16.3 -4 -16.3 l 7.7 -7.2 h 16.8 l 6.2 6.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -32.45 99.95)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-223.05, -355.45)" d="M 222.6 344 c -0.3 0.8 -4.6 14.8 -4.4 15.7 c 0.2 0.8 1.3 7.2 1.3 7.2 l 8.4 -7.1" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -49.45 81.18)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-206.05, -336.68)" d="M 215.8 327.3 c -0.8 -0.5 -9.9 -5 -11.8 -3.7 c -1.8 1.3 -7.7 8.5 -7.7 10.3 s 3 6.8 5.7 8.8 s 11.8 7.3 11.8 7.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -56.75 95.5)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="25.25,-8.5 14.15,2.8 -12.25,8.5 -16.65,-0.8 -25.25,-8.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 -71.9 107.65)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="2.9000000000000057" y1="-3.6500000000000057" x2="-2.9000000000000057" y2="3.6500000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -49.1 123.9)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-206.4, -379.4)" d="M 200.8 363.2 c 0 0 5.4 7.7 5.2 9.7 c -0.2 2 -0.1 9 0 11.2 s 6 11.5 6 11.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -36.15 155.1)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-219.35, -410.6)" d="M 201.7 392.3 c 0 0 6.2 15.3 7.2 16.3 s 12.7 12 12.7 12 l 15.4 8.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -40.55 175.1)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-214.95, -430.6)" d="M 211.2 439.2 c 0 0 6.1 4.5 8 4.5 s 12.1 -1.3 12.1 -1.3 s -0.1 -6.3 -3.5 -8.3 s -8.6 -3.2 -8.6 -3.2 l -4.6 1.2 l -4.4 1.7 l 4.4 -1.7 l -1.8 -5.8 l -5.4 -6.3 l -8.8 -2.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -31.45 172.2)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-4.75" y1="3.0999999999999943" x2="4.75" y2="-3.0999999999999943" />
+</g>
+		<g transform="matrix(1 0 0 1 -27.75 155.2)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-227.75, -410.7)" d="M 234.5 412.8 c 0 0 -7.5 -4.3 -9.3 -4.2 c -1.8 0.2 -4.2 4.2 -4.2 4.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -65.1 88)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="8.3,-6.7 -1.1,-3.1 -8.3,6.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 -64.5 91.15)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-5.300000000000011" y1="-2.6500000000000057" x2="5.300000000000011" y2="2.6500000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -67.6 74.2)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.200000000000003" y1="-3.9000000000000057" x2="3.200000000000003" y2="3.9000000000000057" />
+</g>
+		<g transform="matrix(1 0 0 1 -42.55 77.35)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="1.75" y1="-6.049999999999983" x2="-1.75" y2="6.049999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 -30.2 134.8)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-225.3, -390.3)" d="M 231.3 384 c -1.5 0.4 -8.3 2.9 -8.3 2.9 l -3.7 9.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 42.15 116.05)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-297.65, -371.55)" d="M 335.7 334.4 l -11 18.5 L 304 366.8 l -18.1 7.2 c 0 0 -18.8 13.3 -19.4 14.4 c -0.7 1.1 -6.9 15.6 -6.9 15.6 l 6.1 4.7 l 11.8 -4.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 42.2 101.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-40.4,7.7 -27.7,2.8 3.4,2.8 18.1,6.5 29,5.3 33.9,1.5 40.4,-7.7 " />
+</g>
+		<g transform="matrix(1 0 0 1 70.2 125.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="11,-13 -1,-10.6 -9.7,1.9 -11,13 " />
+</g>
+		<g transform="matrix(1 0 0 1 64.7 124.4)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-320.2, -379.9)" d="M 313.8 364.4 c 0 0 -7.1 14.2 -7.3 14.9 c -0.2 0.7 -0.9 13.1 0.9 14.4 c 1.8 1.3 13.4 1.7 13.4 1.7 l 7 -12.8 l 6.4 -2.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 37.19 165.9)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-292.69, -421.4)" d="M 294.3 448.2 c -1.6 -0.9 -12.3 -2.9 -14.5 -4.6 c -2.2 -1.7 -6 -7.7 -3.9 -10.1 c 2.1 -2.4 8.9 -5.8 8.9 -5.8 l 9.8 -6.8 l 11.6 -13.8 l 3.9 -12.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 11.35 177.55)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-12.45,4.05 -0.45,-4.05 12.45,-2.25 " />
+</g>
+		<g transform="matrix(1 0 0 1 24.49 147.4)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-279.99, -402.9)" d="M 284.8 427.7 l -5.5 -14.9 c 0 0 -3.7 -13.7 -4.1 -14.4 c -0.4 -0.7 4.8 -20.3 4.8 -20.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 33.1 130.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-12.1,6.5 3.3,6.5 8.1,1.8 12.1,-6.5 " />
+</g>
+		<g transform="matrix(1 0 0 1 40.1 140.75)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.700000000000017" y1="-3.9499999999999886" x2="3.700000000000017" y2="3.9499999999999886" />
+</g>
+		<g transform="matrix(1 0 0 1 40.5 149.41)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-296, -404.91)" d="M 306.1 400.2 c -0.4 -0.4 -8.5 0 -8.5 0 l -11.7 9.6" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 8.55 117.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-9.75,7.2 2.85,3.2 9.75,-2.4 2.85,-7.2 " />
+</g>
+		<g transform="matrix(1 0 0 1 24 113.1)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-5.699999999999989" y1="1.799999999999983" x2="5.699999999999989" y2="-1.799999999999983" />
+</g>
+		<g transform="matrix(1 0 0 1 10.35 98.15)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-6.349999999999994" y1="-7.25" x2="6.349999999999994" y2="7.25" />
+</g>
+		<g transform="matrix(1 0 0 1 25.58 85)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-281.08, -340.5)" d="M 291.9 321.5 l -6.7 9.8 l -10 5.5 c 0 0 -5.9 6.3 -4.8 9.9 c 1.1 3.6 0.6 12.8 0.6 12.8" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 37.05 79.55)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-22.15,11.65 -11.45,5.45 5.25,1.75 15.65,-0.65 22.15,-11.65 " />
+</g>
+		<g transform="matrix(1 0 0 1 44.5 75.45)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="0.6999999999999886" y1="5.150000000000006" x2="-0.6999999999999886" y2="-5.150000000000006" />
+</g>
+		<g transform="matrix(1 0 0 1 46.8 87.25)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-7.7,-5.25 1.7,2.15 7.7,5.25 " />
+</g>
+		<g transform="matrix(1 0 0 1 69.25 74.32)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-324.75, -329.82)" d="M 320.2 316.1 l 0.6 7.3 c 0 0 -3.4 13.4 -3.4 14.1 c 0 0.7 3.6 5.4 5.1 6 c 1.6 0.5 9.6 -3 9.6 -3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 72.2 70.1)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="6.900000000000006" y1="2.200000000000017" x2="-6.900000000000006" y2="-2.200000000000017" />
+</g>
+		<g transform="matrix(1 0 0 1 69.55 79.15)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="2.6500000000000057" y1="-8.849999999999994" x2="-2.6500000000000057" y2="8.849999999999994" />
+</g>
+		<g transform="matrix(1 0 0 1 37.25 90.24)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-292.75, -345.74)" d="M 286.9 339.2 l -2.1 7.4 c 0 0 2.3 5.3 3.8 5.6 c 1.4 0.2 12.1 0 12.1 0" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 15.7 76.8)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-4" y1="-4.5" x2="4" y2="4.5" />
+</g>
+		<g transform="matrix(1 0 0 1 35.35 175.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="6.95,-13.8 9.15,-0.3 4.75,6.3 -9.15,13.8 " />
+</g>
+		<g transform="matrix(1 0 0 1 53.3 170.45)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-8.8,4.55 1.2,-3.55 8.8,-4.55 " />
+</g>
+		<g transform="matrix(1 0 0 1 53.5 160.4)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-4.1,-6.1 1,0.3 4.1,6.1 " />
+</g>
+		<g transform="matrix(1 0 0 1 58.15 155.05)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-3.6500000000000057" y1="5.650000000000006" x2="3.6500000000000057" y2="-5.650000000000006" />
+</g>
+		<g transform="matrix(1 0 0 1 6.65 160.35)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-2.65,-11.85 -3.25,-3.05 8.25,3.75 -8.25,11.85 " />
+</g>
+		<g transform="matrix(1 0 0 1 21.05 165.3)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-6.150000000000006" y1="-1.1999999999999886" x2="6.150000000000006" y2="1.1999999999999886" />
+</g>
+		<g transform="matrix(1 0 0 1 -37.3 123.35)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-218.2, -378.85)" d="M 230.4 377 c 0 0 -10.5 -2 -11.1 -2 s -8.8 2 -8.8 2 l -4.5 5.7" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -39.9 124.7)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="-2.5999999999999943" y1="-3.8000000000000114" x2="2.5999999999999943" y2="3.8000000000000114" />
+</g>
+		<g transform="matrix(1 0 0 1 -51.85 150.75)" id="Layer_1"  >
+<line style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  x1="1.9500000000000028" y1="-4.350000000000023" x2="-1.9500000000000028" y2="4.350000000000023" />
+</g>
+		<g transform="matrix(1 0 0 1 12.85 188.2)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 5; stroke-dasharray: none; stroke-linecap: round; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-1.95,7.5 -1.95,0 1.95,-7.5 " />
+</g>
+</g>
+</g>
+</svg>

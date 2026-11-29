@@ -1,0 +1,10 @@
+diff --git a/client/ui-core/frontend/chargen.html b/client/ui-core/frontend/chargen.html
+--- a/client/ui-core/frontend/chargen.html
++++ b/client/ui-core/frontend/chargen.html
+@@ -1,4 +1,4 @@
+-<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Criação de personagem</title><link rel="stylesheet" href="chargen.css"></head><body><div id="meridian-creator" lang="pt-BR">
++<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Criação de personagem</title><link rel="stylesheet" href="chargen.css"><script src="../aetherius-host.js"></script></head><body><div id="aetherius-creator" lang="pt-BR">
+   <main class="mc-workspace">
+     <aside class="mc-left mc-panel" aria-label="Identidade do personagem">
+       <span class="mc-overline">01 / IDENTIDADE</span>
+

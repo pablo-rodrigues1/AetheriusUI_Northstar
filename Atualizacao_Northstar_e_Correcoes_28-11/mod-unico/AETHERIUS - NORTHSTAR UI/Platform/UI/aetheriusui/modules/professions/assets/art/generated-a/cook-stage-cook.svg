@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="fireGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#bf6c26"/>
+      <stop offset="45%" stop-color="#e8ad56"/>
+      <stop offset="85%" stop-color="#f7d894"/>
+      <stop offset="100%" stop-color="#fff4d2"/>
+    </linearGradient>
+    <radialGradient id="fireHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2ba63" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#c48136" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c48136" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5dfaa" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#c9a46a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Subtle rustic hearth stone arch & floor -->
+    <g stroke="#8e7855" stroke-width="1.15" opacity="0.32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 38 456 L 38 176 Q 58 84 216 48 Q 374 84 394 176 L 394 456"/>
+      <path d="M 56 446 L 56 184 Q 76 106 216 70 Q 356 106 376 184 L 376 446"/>
+      <line x1="72" y1="164" x2="360" y2="164" opacity="0.55"/>
+      <line x1="66" y1="224" x2="366" y2="224" opacity="0.55"/>
+      <line x1="64" y1="286" x2="368" y2="286" opacity="0.5"/>
+      <line x1="64" y1="348" x2="368" y2="348" opacity="0.45"/>
+      <line x1="154" y1="164" x2="154" y2="224" opacity="0.45"/>
+      <line x1="278" y1="164" x2="278" y2="224" opacity="0.45"/>
+      <line x1="216" y1="224" x2="216" y2="286" opacity="0.45"/>
+    </g>
+
+    <!-- Warm fire glow below cauldron -->
+    <circle cx="216" cy="410" r="118" fill="url(#fireHalo)"/>
+
+    <!-- Rising graceful steam wisps drifting above bubbling cauldron -->
+    <g filter="url(#fineGlow)" stroke-linecap="round">
+      <path d="M 182 232 C 156 192, 174 156, 152 118 C 140 96, 162 72, 152 50"
+            stroke="url(#steamGrad)" stroke-width="14" opacity="0.55"/>
+      <path d="M 248 232 C 272 190, 254 154, 278 116 C 290 94, 268 70, 280 48"
+            stroke="url(#steamGrad)" stroke-width="14" opacity="0.52"/>
+      <path d="M 216 226 C 196 184, 236 148, 212 108 C 198 84, 224 62, 214 40"
+            stroke="url(#steamGrad)" stroke-width="16" opacity="0.46"/>
+      <path d="M 174 234 C 154 202, 168 172, 148 138 C 138 120, 154 96, 146 74"
+            stroke="#e8cfa0" stroke-width="1.35" opacity="0.78"/>
+      <path d="M 256 234 C 276 200, 262 170, 280 136 C 290 118, 274 94, 284 72"
+            stroke="#e8cfa0" stroke-width="1.35" opacity="0.78"/>
+      <path d="M 214 226 C 200 192, 228 164, 210 128" stroke="#d4b37a" stroke-width="1.15" opacity="0.68"/>
+    </g>
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Wrought-iron hanging chain from top arch down to cauldron bail -->
+      <g stroke="#d4b37a" stroke-width="2.1">
+        <ellipse cx="216" cy="72" rx="4.5" ry="9" fill="none"/>
+        <ellipse cx="216" cy="88" rx="4.5" ry="9" fill="none"/>
+        <ellipse cx="216" cy="104" rx="4.5" ry="9" fill="none"/>
+        <ellipse cx="216" cy="120" rx="4.5" ry="9" fill="none"/>
+        <ellipse cx="216" cy="136" rx="4.5" ry="9" fill="none"/>
+        <path d="M 216 145 C 216 156, 224 162, 216 168 C 208 172, 206 164, 210 158" fill="none" stroke="#ebd5a7" stroke-width="2.3"/>
+      </g>
+
+      <!-- Firewood logs & lively flames underneath the cauldron -->
+      <path d="M 118 446 L 306 416 L 314 434 L 126 464 Z" fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.8"/>
+      <path d="M 126 418 L 314 448 L 306 466 L 118 436 Z" fill="url(#darkFill)" stroke="#dfc593" stroke-width="1.85"/>
+      <g filter="url(#warmGlow)">
+        <path d="M 150 434 C 142 396, 162 368, 178 386 C 186 356, 206 340, 216 322 C 228 342, 246 356, 254 386 C 272 368, 290 398, 280 434 C 254 446, 178 446, 150 434 Z"
+              fill="url(#fireGrad)" opacity="0.9" stroke="#ffe7a8" stroke-width="1.3"/>
+        <path d="M 184 428 C 184 398, 204 378, 216 358 C 228 378, 248 398, 248 428 Z" fill="#fff2cc" opacity="0.88"/>
+      </g>
+
+      <!-- Wooden ladle handle sticking out of bubbling cauldron upper-right -->
+      <path d="M 254 248 L 314 166 C 318 160, 326 166, 322 174 L 266 254 Z"
+            fill="url(#darkFill)" stroke="#e4ca98" stroke-width="1.9"/>
+
+      <!-- Cast-iron cauldron hanging arch handle -->
+      <path d="M 118 248 C 118 158, 314 158, 314 248" stroke="#18120c" stroke-width="8"/>
+      <path d="M 118 248 C 118 158, 314 158, 314 248" stroke="#e4ca98" stroke-width="3.2"/>
+
+      <!-- Heavy cast-iron cauldron belly -->
+      <path d="M 118 248 C 96 302, 108 372, 158 394 C 194 410, 238 410, 274 394 C 324 372, 336 302, 314 248 Z"
+            fill="url(#darkFill)" stroke="#ebd5a7" stroke-width="2.2"/>
+      <!-- Warm reflected firelight along underside of cauldron -->
+      <path d="M 142 384 C 182 406, 250 406, 290 384" stroke="#f5c976" stroke-width="2.3" filter="url(#fineGlow)"/>
+      <!-- Cast-iron mid belly seam rib & side ears -->
+      <path d="M 108 318 C 166 342, 266 342, 324 318" stroke="#b99a67" stroke-width="1.45" opacity="0.72"/>
+      <circle cx="116" cy="248" r="7.5" fill="#18120c" stroke="#ebd5a7" stroke-width="1.9"/>
+      <circle cx="316" cy="248" r="7.5" fill="#18120c" stroke="#ebd5a7" stroke-width="1.9"/>
+
+      <!-- Flanged iron rim & bubbling stew surface -->
+      <ellipse cx="216" cy="246" rx="100" ry="28" fill="#18120c" stroke="#f0d8a8" stroke-width="2.2"/>
+      <ellipse cx="216" cy="248" rx="86" ry="20" fill="#1c150e" stroke="#cfa96e" stroke-width="1.4"/>
+      <!-- Simmering bubbles & hearty stew ripples -->
+      <g stroke="#f2deb2" fill="#231a11" stroke-width="1.5">
+        <circle cx="182" cy="246" r="7.5"/>
+        <circle cx="218" cy="252" r="9.5"/>
+        <circle cx="248" cy="244" r="6.5"/>
+        <circle cx="198" cy="238" r="4.5"/>
+        <circle cx="234" cy="256" r="4.2"/>
+      </g>
+      <!-- Bubble highlight arcs & tiny popping droplets -->
+      <path d="M 213 248 A 5 5 0 0 1 222 248 M 178 243 A 4 4 0 0 1 185 243" stroke="#fff4d4" stroke-width="1.2"/>
+      <circle cx="212" cy="224" r="2.2" fill="#f2deb2"/>
+      <circle cx="234" cy="228" r="1.8" fill="#e8cfa0"/>
+      <circle cx="188" cy="230" r="1.6" fill="#e8cfa0"/>
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,10 @@
+{
+	"factionId":"empire",
+	"crime":"CYRCrimeFactionBruma",
+	"survival": {
+		"1":"freezing",
+		"2":"cold",
+		"3":"cold",
+		"4":"cold"
+	}
+}

@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="50%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7f4e"/>
+    </linearGradient>
+    <linearGradient id="hotBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f0b865"/>
+      <stop offset="100%" stop-color="#c97b32"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c070" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c88d44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c88d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#e3be7c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Soft luminous aura right around the gem being lowered into prongs -->
+    <circle cx="216" cy="264" r="98" fill="url(#gemGlow)"/>
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Subtle accent gears resting in dark foreground -->
+      <g opacity="0.45">
+        <path d="M 111.9 464.1 L 118.0 464.9 L 117.2 472.2 L 111.1 471.8 L 108.5 477.3 L 112.6 481.9 L 107.3 487.0 L 102.9 482.8 L 97.3 485.3 L 97.6 491.4 L 90.3 491.9 L 89.6 485.9 L 83.7 484.2 L 80.0 489.0 L 74.0 484.8 L 77.4 479.7 L 73.9 474.6 L 68.0 475.9 L 66.1 468.8 L 72.0 467.1 L 72.6 461.0 L 67.2 458.1 L 70.4 451.5 L 76.0 454.0 L 80.4 449.7 L 78.1 444.0 L 84.8 441.0 L 87.5 446.5 L 93.6 446.1 L 95.4 440.2 L 102.5 442.2 L 101.1 448.2 L 106.0 451.7 L 111.2 448.5 L 115.3 454.5 L 110.4 458.2 Z" stroke="#b99a67" stroke-width="1.35"/>
+        <circle cx="92" cy="466" r="8" stroke="#b99a67" stroke-width="1.15"/>
+        <path d="M 359.0 445.2 L 363.8 446.8 L 361.9 452.9 L 357.0 451.5 L 353.7 455.4 L 356.0 460.0 L 350.4 462.9 L 347.9 458.5 L 342.8 459.0 L 341.2 463.8 L 335.1 461.9 L 336.5 457.0 L 332.6 453.7 L 328.0 456.0 L 325.1 450.4 L 329.5 447.9 L 329.0 442.8 L 324.2 441.2 L 326.1 435.1 L 331.0 436.5 L 334.3 432.6 L 332.0 428.0 L 337.6 425.1 L 340.1 429.5 L 345.2 429.0 L 346.8 424.2 L 352.9 426.1 L 351.5 431.0 L 355.4 434.3 L 360.0 432.0 L 362.9 437.6 L 358.5 440.1 Z" stroke="#b99a67" stroke-width="1.25"/>
+        <circle cx="344" cy="444" r="6" stroke="#b99a67" stroke-width="1.1"/>
+      </g>
+
+      <!-- Wooden jeweler's ring clamp directly gripping the lower-left arc of the ring -->
+      <g transform="translate(158, 434) rotate(30)">
+        <!-- Upper & lower wooden clamp jaws clasping the ring band -->
+        <path d="M -20 -46 C -26 -16, -28 32, -22 86 L 22 86 C 28 32, 26 -16, 20 -46 L 8 -46 C 11 -22, 9 -4, 0 -4 C -9 -4, -11 -22, -8 -46 Z"
+              fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.9"/>
+        <!-- Metal collar ring & tightening wedge -->
+        <rect x="-25" y="10" width="50" height="14" rx="2" fill="#1c150e" stroke="#e8cfa0" stroke-width="1.8"/>
+        <path d="M -16 38 L 16 38 M -14 58 L 14 58" stroke="#9e855f" stroke-width="1.1" opacity="0.6"/>
+      </g>
+
+      <!-- Ornate ring held upright in the clamp, open prongs facing upward -->
+      <g>
+        <!-- Outer sculpted band -->
+        <ellipse cx="216" cy="368" rx="68" ry="62" fill="none" stroke="#e8cfa0" stroke-width="12"/>
+        <ellipse cx="216" cy="368" rx="68" ry="62" fill="none" stroke="#16110b" stroke-width="7.8"/>
+        <ellipse cx="216" cy="368" rx="68" ry="62" fill="none" stroke="#cfa96e" stroke-width="1.3" stroke-dasharray="10 6" opacity="0.72"/>
+        <!-- Engraved ring shoulders rising to bezel basket -->
+        <path d="M 164 316 C 176 296, 194 290, 216 290 C 238 290, 256 296, 268 316 L 254 328 C 244 312, 188 312, 178 328 Z"
+              fill="url(#darkFill)" stroke="#ebd5a7" stroke-width="2"/>
+        <!-- Open 4-prong crown basket awaiting the gem -->
+        <path d="M 186 296 L 174 260 C 173 255, 179 253, 182 258 L 194 292" fill="#18120c" stroke="#f2deb2" stroke-width="2"/>
+        <path d="M 246 296 L 258 260 C 259 255, 253 253, 250 258 L 238 292" fill="#18120c" stroke="#f2deb2" stroke-width="2"/>
+        <path d="M 202 292 L 196 266 C 196 262, 201 261, 203 265 L 208 290" fill="#14100b" stroke="#cfa96e" stroke-width="1.6"/>
+        <path d="M 230 292 L 236 266 C 236 262, 231 261, 229 265 L 224 290" fill="#14100b" stroke="#cfa96e" stroke-width="1.6"/>
+        <!-- Cross gallery bar -->
+        <path d="M 184 282 Q 216 292 248 282" stroke="#dfc38e" stroke-width="1.6"/>
+      </g>
+
+      <!-- Subtle dashed placement guide dropping straight into open setting -->
+      <line x1="216" y1="258" x2="216" y2="288" stroke="#f0d8a8" stroke-width="1.15" stroke-dasharray="3 4" opacity="0.78"/>
+
+      <!-- Radiant faceted gemstone suspended delicately between tweezer tips -->
+      <g filter="url(#fineGlow)">
+        <polygon points="216,192 248,214 238,248 216,262 194,248 184,214"
+                 fill="#1e170f" stroke="#fff0c6" stroke-width="2.2"/>
+        <polygon points="216,204 234,217 229,238 216,247 203,238 198,217"
+                 fill="rgba(235,213,167,0.22)" stroke="#e8cfa0" stroke-width="1.4"/>
+        <g stroke="#dfc38e" stroke-width="1.2">
+          <line x1="216" y1="192" x2="216" y2="204"/>
+          <line x1="248" y1="214" x2="234" y2="217"/>
+          <line x1="238" y1="248" x2="229" y2="238"/>
+          <line x1="216" y1="262" x2="216" y2="247"/>
+          <line x1="194" y1="248" x2="203" y2="238"/>
+          <line x1="184" y1="214" x2="198" y2="217"/>
+        </g>
+        <!-- Crisp alignment glints -->
+        <path d="M 216 172 Q 216 180 224 180 Q 216 180 216 188 Q 216 180 208 180 Q 216 180 216 172 Z" fill="#fff3d2"/>
+      </g>
+
+      <!-- Slender precision jeweler's tweezers straddling BOTH sides of the gem from upper-right -->
+      <g>
+        <!-- Upper arm gripping top-left crown edge of gem -->
+        <path d="M 378 58 L 388 68 L 210 202 L 194 214 L 190 209 L 208 194 Z" fill="url(#darkFill)" stroke="#f0d8a8" stroke-width="1.9"/>
+        <!-- Lower arm gripping right crown edge of gem -->
+        <path d="M 388 68 L 398 78 L 256 218 L 244 228 L 240 223 L 252 210 Z" fill="url(#darkFill)" stroke="#d9b980" stroke-width="1.9"/>
+        <!-- Joined spring tail & serrated grip ridges -->
+        <path d="M 378 58 L 398 78" stroke="#f5e3ba" stroke-width="2.2"/>
+        <g stroke="#b99864" stroke-width="1.15" opacity="0.72">
+          <line x1="334" y1="104" x2="346" y2="116"/>
+          <line x1="344" y1="95" x2="356" y2="107"/>
+          <line x1="354" y1="86" x2="366" y2="98"/>
+          <line x1="364" y1="77" x2="376" y2="89"/>
+        </g>
+      </g>
+    </g>
+
+  </g>
+</svg>

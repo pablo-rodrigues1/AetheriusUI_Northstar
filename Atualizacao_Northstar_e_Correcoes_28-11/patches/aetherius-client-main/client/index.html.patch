@@ -1,0 +1,48 @@
+diff --git a/client/index.html b/client/index.html
+--- a/client/index.html
++++ b/client/index.html
+@@ -40,7 +40,7 @@
+       width: 10px; height: 10px;
+       border-radius: 50%;
+       background: #4caf50;
+-      /* Aetherius: pisca em 2 tempos (step-end) em vez de pulso suave. No Meridian
++      /* Aetherius: pisca em 2 tempos (step-end) em vez de pulso suave. No CEF
+          cada quadro animado é uma cópia que espera a GPU; pulso suave = 30 cópias
+          por segundo, e com a GPU ocupada isso travava o jogo. */
+       animation: pulse 1.2s step-end infinite;
+@@ -299,6 +299,7 @@
+   <input type="text" id="chat-input" placeholder="Digite um comando (ex: /voz) e pressione Enter" autocomplete="off">
+ </div> -->
+ 
++<script src="aetherius-host.js"></script>
+ <script src="bootstrap.js"></script>
+ <style>
+   #aetherius-widgets:not(:empty) { position: fixed; inset: 0; z-index: 9000; display: grid; place-items: center; background: rgba(0,0,0,.6); }
+@@ -1022,7 +1023,7 @@
+        4 = crítico: selo vermelho, anel e losango piscam em 2 tempos.
+      Molhado (`wet`, só no frio) mostra uma gota. Ícones em traço branco com um
+      acento colorido (estilo de referencia/icones estilizados.png).
+-     Meridian: nada de animação contínua (só step-end), ver nota de 09/10. -->
++     CEF: nada de animação contínua (só step-end), ver nota de 09/10. -->
+ <style>
+   #survival-hud {
+     --sv-d: clamp(40px, 2.9vw, 72px);
+@@ -1070,7 +1071,7 @@
+   .sv-need[data-stage="4"] { --sv-c: #d0574a; --sv-a: #d0574a; }
+   .sv-need[data-stage="4"] .sv-spark { background: #d0574a; box-shadow: 0 0 8px #d0574a; }
+   /* Aetherius: crítico pisca em 2 tempos (step-end), nunca suave: animação
+-     contínua faz a página redesenhar 60x/s e o Meridian trava o jogo (09/10). */
++     contínua faz a página redesenhar 60x/s e o CEF trava o jogo (09/10). */
+   .sv-need[data-stage="4"] .sv-arc.fill,
+   .sv-need[data-stage="4"] .sv-spark { animation: sv-dim 1.2s step-end infinite; }
+   .sv-badge {
+@@ -1121,7 +1122,7 @@
+ </style>
+ <style>
+   /* Aetherius (06/11): o client avisa quando o navegador deveria estar escondido (menus, carregamento,
+-     UI CORE aberta); setVisible não escondia esta view do Meridian. */
++     UI CORE aberta); setVisible não escondia esta view do CEF. */
+   html.aetherius-browser-hidden #survival-hud, html.aetherius-browser-hidden #survival-toasts { display: none !important; }
+ </style>
+ <script>
+

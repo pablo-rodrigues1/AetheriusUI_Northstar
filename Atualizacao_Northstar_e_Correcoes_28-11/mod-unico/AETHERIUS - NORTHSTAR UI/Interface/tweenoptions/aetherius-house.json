@@ -1,0 +1,7 @@
+{
+  "papyrus_event": "AetheriusTween_house",
+  "menuName": "CASAS",
+  "icon": "aetherius_house",
+  "priority": 62,
+  "category": "bottom"
+}

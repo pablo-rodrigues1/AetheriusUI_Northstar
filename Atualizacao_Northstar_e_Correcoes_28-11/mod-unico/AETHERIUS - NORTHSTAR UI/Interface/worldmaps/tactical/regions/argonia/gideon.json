@@ -1,0 +1,9 @@
+{
+	"factionId":"ternian",
+	"survival": {
+		"1":"warm",
+		"2":"hot",
+		"3":"hot",
+		"4":"warm"
+	}
+}

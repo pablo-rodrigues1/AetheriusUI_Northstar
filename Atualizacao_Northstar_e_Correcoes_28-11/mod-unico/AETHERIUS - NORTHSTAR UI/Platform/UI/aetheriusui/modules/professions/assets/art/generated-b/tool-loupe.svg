@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <!-- Turned brass & leather handle (bottom-left) -->
+    <path d="M 22 99 L 48 73 L 56 81 L 30 107 C 26 110, 19 103, 22 99 Z"
+          fill="url(#goldMuted)" stroke="#231a10" stroke-width="2.2" stroke-linejoin="round"/>
+    <!-- Decorative handle collar & pommel rings -->
+    <path d="M 44 77 L 52 85" stroke="#f0dcaf" stroke-width="3.2" stroke-linecap="round"/>
+    <path d="M 44 77 L 52 85" stroke="#231a10" stroke-width="1.1"/>
+    <path d="M 26 95 L 34 103" stroke="#f0dcaf" stroke-width="2.6" stroke-linecap="round"/>
+    <!-- Brass folding collar bracket -->
+    <path d="M 51 74 L 58 67 L 63 72 L 56 79 Z" fill="url(#goldWarm)" stroke="#231a10" stroke-width="1.9"/>
+    <!-- Outer sculpted brass lens bezel -->
+    <circle cx="77" cy="49" r="31" fill="url(#goldWarm)" stroke="#231a10" stroke-width="2.4"/>
+    <circle cx="77" cy="49" r="27" fill="none" stroke="#f7e8c4" stroke-width="1.2" opacity="0.7"/>
+    <!-- Recessed glass lens -->
+    <circle cx="77" cy="49" r="22.5" fill="#1d160e" stroke="#231a10" stroke-width="2"/>
+    <circle cx="77" cy="49" r="20.5" fill="url(#goldFill)" opacity="0.24"/>
+    <!-- Crescent glass reflections -->
+    <path d="M 63 41 A 17 17 0 0 1 83 33" stroke="#f7e8c4" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+    <path d="M 62 48 A 17 17 0 0 1 64 43" stroke="#f7e8c4" stroke-width="2.1" stroke-linecap="round" opacity="0.65"/>
+    <path d="M 88 60 A 15 15 0 0 1 76 66" stroke="#c9a46a" stroke-width="1.5" stroke-linecap="round" opacity="0.5"/>
+    <!-- Side pivot screw for jeweler's swing loupe -->
+    <circle cx="52" cy="73" r="3.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.4"/>
+  </g>
+
+</svg>

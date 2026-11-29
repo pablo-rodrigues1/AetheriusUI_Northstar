@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+  <title>Aetherius Carregando</title>
+  <!-- Aetherius (13/11): roda de carregamento nas telas de loading do jogo. A ponte nativa mostra esta
+       view quando o Loading Menu abre e esconde quando ele fecha (AetheriusUIBridge, MenuSink). -->
+  <style>
+    html,body{margin:0;width:100%;height:100%;overflow:hidden;background:transparent;pointer-events:none}
+    img{position:fixed;right:3.2vw;bottom:5vh;width:min(72px,9vh);height:auto;opacity:.85;
+      animation:spin 2.4s linear infinite;will-change:transform;user-select:none}
+    @keyframes spin{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+  </style>
+<script src="../aetherius-host.js"></script></head>
+<body>
+  <img src="./brand/carregando.png" alt="" aria-hidden="true" draggable="false">
+</body>
+</html>

@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="fireGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#bf6c26"/>
+      <stop offset="45%" stop-color="#e8ad56"/>
+      <stop offset="85%" stop-color="#f7d894"/>
+      <stop offset="100%" stop-color="#fff4d2"/>
+    </linearGradient>
+    <radialGradient id="fireHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2ba63" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#c48136" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c48136" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5dfaa" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#c9a46a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Soft warm aromatic glow above served bowl -->
+    <circle cx="204" cy="282" r="118" fill="url(#warmAura)"/>
+
+    <!-- Subtle table horizon & wood grain fading into darkness -->
+    <g stroke="#7d694b" stroke-width="1.0" opacity="0.32" stroke-linecap="round">
+      <line x1="28" y1="362" x2="404" y2="362"/>
+      <line x1="24" y1="436" x2="408" y2="436"/>
+      <line x1="36" y1="502" x2="396" y2="502"/>
+    </g>
+
+    <!-- Delicate aromatic steam curling softly above finished dish -->
+    <g filter="url(#fineGlow)" stroke-linecap="round">
+      <path d="M 164 294 C 148 262, 166 232, 150 202" stroke="url(#steamGrad)" stroke-width="10" opacity="0.48"/>
+      <path d="M 204 286 C 190 250, 214 222, 198 188" stroke="url(#steamGrad)" stroke-width="12" opacity="0.45"/>
+      <path d="M 166 292 C 154 266, 168 240, 154 214" stroke="#dfc593" stroke-width="1.2" opacity="0.68"/>
+      <path d="M 204 286 C 194 256, 212 232, 200 204" stroke="#e8cfa0" stroke-width="1.2" opacity="0.7"/>
+    </g>
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Wooden serving platter under the bowl -->
+      <ellipse cx="198" cy="434" rx="134" ry="34" fill="url(#darkFill)" stroke="#b99a67" stroke-width="1.65"/>
+      <ellipse cx="198" cy="432" rx="116" ry="26" stroke="#8e7855" stroke-width="1.0" opacity="0.55"/>
+
+      <!-- Carved stoneware serving bowl brimming with hearty dish -->
+      <path d="M 90 326 C 92 404, 134 440, 198 440 C 262 440, 304 404, 306 326 Z"
+            fill="url(#darkFill)" stroke="#ebd5a7" stroke-width="2.15"/>
+      <!-- Bowl foot & decorative incised band -->
+      <path d="M 152 434 L 160 448 L 236 448 L 244 434" fill="#14100b" stroke="#cfa96e" stroke-width="1.75"/>
+      <path d="M 98 358 C 148 380, 248 380, 298 358" stroke="#c5a46f" stroke-width="1.35" opacity="0.78"/>
+      <path d="M 102 368 C 150 388, 246 388, 294 368" stroke="#9e855f" stroke-width="1.0" stroke-dasharray="6 5" opacity="0.62"/>
+
+      <!-- Bowl rim & rich served meal surface -->
+      <ellipse cx="198" cy="326" rx="108" ry="32" fill="#18120c" stroke="#f2deb2" stroke-width="2.2"/>
+      <ellipse cx="198" cy="328" rx="94" ry="24" fill="#1e170f" stroke="#cfa96e" stroke-width="1.4"/>
+      <!-- Served stew chunks & garnished herb leaves floating on top -->
+      <ellipse cx="164" cy="328" rx="16" ry="8" fill="#16110b" stroke="#dfc593" stroke-width="1.4"/>
+      <ellipse cx="222" cy="334" rx="18" ry="8.5" fill="#16110b" stroke="#dfc593" stroke-width="1.4"/>
+      <ellipse cx="194" cy="318" rx="14" ry="7" fill="#16110b" stroke="#e8cfa0" stroke-width="1.4"/>
+      <!-- Fresh herb garnish sprigs atop the dish -->
+      <g stroke="#f0d8a8" stroke-width="1.45" fill="#1c150e">
+        <path d="M 178 326 C 184 314, 196 312, 202 322 C 194 328, 184 330, 178 326 Z"/>
+        <path d="M 200 324 C 208 312, 222 314, 224 324 C 216 330, 206 330, 200 324 Z"/>
+        <path d="M 188 334 C 196 328, 206 330, 210 338 C 200 342, 192 340, 188 334 Z"/>
+      </g>
+
+      <!-- Tilted rustic medieval salt shaker (saleiro) sprinkling fine salt crystals from upper-right -->
+      <g transform="translate(306, 178) rotate(-132)" filter="url(#fineGlow)">
+        <!-- Ceramic/turned-wood shaker body -->
+        <path d="M -22 -42 L 22 -42 C 28 -16, 28 20, 20 44 L -20 44 C -28 20, -28 -16, -22 -42 Z"
+              fill="url(#darkFill)" stroke="#ebd5a7" stroke-width="2.0"/>
+        <path d="M -25 -10 Q 0 -4 25 -10 M -25 14 Q 0 20 25 14" stroke="#b99a67" stroke-width="1.25" opacity="0.72"/>
+        <!-- Perforated domed brass cap -->
+        <path d="M -21 44 L 21 44 C 20 60, -20 60, -21 44 Z" fill="#1f1810" stroke="#f5e3ba" stroke-width="1.9"/>
+        <g fill="#fff2cc">
+          <circle cx="-8" cy="51" r="1.4"/><circle cx="0" cy="53" r="1.4"/><circle cx="8" cy="51" r="1.4"/>
+          <circle cx="-4" cy="48" r="1.2"/><circle cx="4" cy="48" r="1.2"/>
+        </g>
+      </g>
+
+      <!-- Sparkling falling grains of salt & chopped herbs cascading into the bowl -->
+      <g filter="url(#fineGlow)" fill="#fff3d2">
+        <circle cx="266" cy="222" r="2.1"/>
+        <circle cx="256" cy="236" r="1.9"/>
+        <circle cx="246" cy="252" r="2.2"/>
+        <circle cx="262" cy="250" r="1.6"/>
+        <circle cx="234" cy="268" r="2.0"/>
+        <circle cx="248" cy="274" r="1.7"/>
+        <circle cx="224" cy="284" r="1.9"/>
+        <circle cx="238" cy="292" r="1.6"/>
+        <circle cx="216" cy="298" r="1.8"/>
+        <circle cx="204" cy="306" r="1.6"/>
+        <!-- Two tiny falling herb flakes -->
+        <path d="M 228 242 Q 235 238 238 246 Q 230 248 228 242 Z" fill="#e8cfa0"/>
+        <path d="M 218 264 Q 225 260 227 268 Q 220 270 218 264 Z" fill="#e8cfa0"/>
+      </g>
+
+      <!-- Small spice/herb mortar & fresh rosemary/thyme sprigs resting in foreground -->
+      <g stroke="#d9b980" stroke-width="1.5">
+        <path d="M 268 468 C 304 458, 340 438, 368 412"/>
+        <path d="M 294 458 C 288 446, 300 442, 306 452" fill="#18120c"/>
+        <path d="M 316 446 C 312 434, 324 430, 328 440" fill="#18120c"/>
+        <path d="M 338 432 C 334 420, 346 418, 350 426" fill="#18120c"/>
+        <path d="M 308 452 C 316 462, 328 456, 322 446" fill="#18120c"/>
+        <path d="M 332 438 C 340 448, 350 442, 344 432" fill="#18120c"/>
+      </g>
+      <!-- Wooden serving spoon resting beside left rim of platter -->
+      <g transform="translate(88, 456) rotate(-18)">
+        <ellipse cx="-26" cy="0" rx="18" ry="10" fill="#18120c" stroke="#dfc593" stroke-width="1.7"/>
+        <path d="M -8 -3 L 58 -4 C 63 -3, 63 3, 58 4 L -8 3 Z" fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.65"/>
+      </g>
+    </g>
+
+  </g>
+</svg>

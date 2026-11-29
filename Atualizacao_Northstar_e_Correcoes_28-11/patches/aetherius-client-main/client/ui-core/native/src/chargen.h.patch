@@ -1,0 +1,22 @@
+diff --git a/client/ui-core/native/src/chargen.h b/client/ui-core/native/src/chargen.h
+--- a/client/ui-core/native/src/chargen.h
++++ b/client/ui-core/native/src/chargen.h
+@@ -1,15 +1,13 @@
+ #pragma once
+ 
+-#include "MeridianUIAPI/ViewAPI.h"
+-#include "MeridianUIAPI/InputAPI.h"
+ 
+ #include <string>
+ 
+ namespace Aetherius::Chargen
+ {
+-    // Guarda as APIs do Meridian; a view só é criada quando o RaceSexMenu abre.
+-    void Init(Meridian::UI::View::IViewAPI* views, Meridian::UI::Input::IInputAPI* input);
+     bool IsActive();
++    void OnReady();
++    void OnMessage(const char* payload);
+     // Nome do personagem no site, vindo do pacote de sessão da UI ("" = sem nome fixo).
+     void SetFixedName(std::string name);
+     // Reset de aparência (17/11): o cliente avisa se dá para cancelar (o personagem já tem aparência no servidor).
+

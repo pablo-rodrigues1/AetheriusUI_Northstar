@@ -1,0 +1,260 @@
+diff --git a/client/ui-core/native/src/chargen.cpp b/client/ui-core/native/src/chargen.cpp
+--- a/client/ui-core/native/src/chargen.cpp
++++ b/client/ui-core/native/src/chargen.cpp
+@@ -1,4 +1,5 @@
+ #include "chargen.h"
++#include "host.h"
+ #include "chargen-policy.h"
+ 
+ #include <RE/Skyrim.h>
+@@ -26,10 +27,7 @@ namespace Aetherius::Chargen
+     namespace
+     {
+         using json = nlohmann::json;
+-        using Meridian::UI::View::INVALID_VIEW_HANDLE;
+-        Meridian::UI::View::IViewAPI* views = nullptr;
+-        Meridian::UI::Input::IInputAPI* inputApi = nullptr;
+-        Meridian::UI::View::ViewHandle handle = INVALID_VIEW_HANDLE;
++        constexpr auto handle = Host::View::Chargen;
+         bool active = false;
+         bool nativeDialogOpen = false;
+         int selectedRaceIndex = -1;
+@@ -54,48 +52,6 @@ namespace Aetherius::Chargen
+ 
+         // The game's chargen camera is aimed at the actor for the full screen.
+         // Shift its position sideways while our two side panels are displayed.
+-        // Aetherius (24/11): depois de Alt+Tab o campo de nome não aceitava mais digitação. A view continua
+-        // com o foco do Meridian, mas o conversor de teclas pode ficar com o Alt (ou outra tecla) registrado
+-        // como pressionado, porque a soltura dele se perde na troca de janela, e o navegador pode ficar sem
+-        // foco interno. Ao voltar à janela (ou depois de um intervalo sem quadros), espera o Alt ser solto e
+-        // refaz o foco: Unfocus solta as teclas e zera os modificadores; TryFocus devolve o foco ao CEF; o
+-        // campo ativo é desfocado e focado de novo, o que renova a entrada de texto do jogo.
+-        struct FocusRepair
+-        {
+-            bool wasActive = true;
+-            bool pending = false;
+-            std::chrono::steady_clock::time_point lastFrame{};
+-            std::chrono::steady_clock::time_point notBefore{};
+-        } focusRepair;
+-
+-        void RepairFocusAfterAltTab()
+-        {
+-            const auto now = std::chrono::steady_clock::now();
+-            const bool activeNow = ::GetActiveWindow() != nullptr;
+-            const bool gap = focusRepair.lastFrame.time_since_epoch().count() != 0 &&
+-                             now - focusRepair.lastFrame > std::chrono::milliseconds(700);
+-            focusRepair.lastFrame = now;
+-            if ((activeNow && !focusRepair.wasActive) || (activeNow && gap)) {
+-                focusRepair.pending = true;
+-                focusRepair.notBefore = now + std::chrono::milliseconds(250);
+-            }
+-            focusRepair.wasActive = activeNow;
+-            if (!focusRepair.pending || !activeNow || now < focusRepair.notBefore)
+-                return;
+-            // Com Alt, Tab ou Ctrl ainda segurados a troca de janela não terminou.
+-            if ((::GetAsyncKeyState(VK_MENU) | ::GetAsyncKeyState(VK_TAB) | ::GetAsyncKeyState(VK_CONTROL)) & 0x8000)
+-                return;
+-            focusRepair.pending = false;
+-            if (!active || nativeDialogOpen || !views || handle == INVALID_VIEW_HANDLE || !views->IsReady(handle))
+-                return;
+-            if (views->HasFocus(handle))
+-                views->Unfocus(handle);
+-            const auto refocus = views->TryFocus(handle, Meridian::UI::View::FocusMode::Unpaused);
+-            views->ExecuteJavaScript(handle,
+-                "(function(){var e=document.activeElement;if(e&&e.matches&&e.matches('input,textarea')){e.blur();setTimeout(function(){e.focus();},30);}})();");
+-            spdlog::info("AetheriusUI: chargen input refreshed after window switch (focus {})", static_cast<unsigned>(refocus));
+-        }
+-
+         struct CameraOffset
+         {
+             static void Update(RE::TESCamera* camera)
+@@ -114,7 +70,6 @@ namespace Aetherius::Chargen
+                     return;
+                 if (++cameraDiag.frames == 1)
+                     spdlog::info("AetheriusUI: chargen camera hook running");
+-                RepairFocusAfterAltTab();
+ 
+                 const auto engine = root->local.translate;
+                 const auto rotation = root->local.rotate;
+@@ -336,11 +291,11 @@ namespace Aetherius::Chargen
+         void SendState()
+         {
+             const auto menu = CurrentMenu();
+-            if (!views || !menu || handle == INVALID_VIEW_HANDLE)
++            if (!menu || !Host::IsReady(handle))
+                 return;
+             const auto data = Base64(Snapshot(menu.get()).dump());
+             const auto script = std::string("window.dispatchEvent(new CustomEvent('aetherius-chargen-state',{detail:'") + data + "'}));";
+-            views->ExecuteJavaScript(handle, script.c_str());
++            Host::Execute(handle, script.c_str());
+         }
+ 
+         void Invoke(RE::RaceSexMenu* menu, const char* callback, double value = 0, double id = 0, bool withArgs = true)
+@@ -358,10 +313,10 @@ namespace Aetherius::Chargen
+         // fazer no menu vanilla.
+         void FinishResult(std::int64_t id, const char* status)
+         {
+-            if (!views || handle == INVALID_VIEW_HANDLE) return;
++            if (!Host::Exists(handle)) return;
+             const auto data = json{{"id", id}, {"status", status}}.dump();
+             const auto script = std::string("window.dispatchEvent(new CustomEvent('aetherius-chargen-finish',{detail:") + data + "}));";
+-            views->ExecuteJavaScript(handle, script.c_str());
++            Host::Execute(handle, script.c_str());
+         }
+ 
+         void Command(const json& request)
+@@ -460,7 +415,7 @@ namespace Aetherius::Chargen
+                     FinishResult(id, "rejected");
+                     return;
+                 }
+-                // The Meridian confirmation is the sole commit action. Keep
++                // The CEF confirmation is the sole commit action. Keep
+                 // name edits local until the player confirms here.
+                 menu->ChangeName(name.c_str());
+                 FinishResult(id, "accepted");
+@@ -571,78 +526,32 @@ namespace Aetherius::Chargen
+             }).detach();
+         }
+ 
+-        void OnDOMReady(Meridian::UI::View::ViewHandle readyHandle)
+-        {
+-            if (!views || readyHandle != handle)
+-                return;
+-            views->RegisterListener(handle, "aetheriusChargen", &OnCommand);
+-            // Sons nas telas: avisa a página que este DLL toca som (DLL antigo reenviaria o estado).
+-            views->ExecuteJavaScript(handle, "window.__aetheriusChargenSound=true;");
+-            SKSE::GetTaskInterface()->AddUITask([]() { Open(); });
+-        }
+     }
+ 
+-    void Init(Meridian::UI::View::IViewAPI* viewAPI, Meridian::UI::Input::IInputAPI* input)
++    void OnReady()
+     {
+-        views = viewAPI;
+-        inputApi = input;
+-    }
+-
+-    // Aetherius: a view só existe enquanto o RaceSexMenu está aberto. Escondida durante o
+-    // jogo ela travava o corpo de 3ª pessoa no primeiro ataque (bisseção de 15/10/2026:
+-    // sem ela o combate volta; causa exata dentro do Meridian não identificada).
+-    void EnsureView()
+-    {
+-        if (!views || handle != INVALID_VIEW_HANDLE)
+-            return;
+-        auto* input = inputApi;
+-        Meridian::UI::View::ViewCreateInfo info{};
+-        info.ownerName = "aetheriusui";
+-        info.viewName = "chargen";
+-        info.startUrl = "mod://aetheriusui/chargen.html";
+-        info.initiallyVisible = false;
+-        info.onDOMReady = &OnDOMReady;
+-        handle = views->CreateView(&info);
+-        if (handle == INVALID_VIEW_HANDLE)
+-            spdlog::error("AetheriusUI: failed to create character creator view");
+-        else if (input) {
+-            Meridian::UI::Input::ViewInputConfig config{};
+-            config.enabled = 1;
+-            config.allowCursor = 1;
+-            config.defaultMode = Meridian::UI::Input::Mode::Cursor;
+-            spdlog::info("AetheriusUI: character creator input result {}", static_cast<unsigned>(input->ConfigureView(handle, &config)));
+-        }
++        Host::Execute(handle, "window.__aetheriusChargenSound=true;");
++        SKSE::GetTaskInterface()->AddUITask([]() { Open(); });
+     }
+ 
+-    void DestroyView()
++    void OnMessage(const char* payload)
+     {
+-        if (!views || handle == INVALID_VIEW_HANDLE)
+-            return;
+-        const auto old = std::exchange(handle, INVALID_VIEW_HANDLE);
+-        views->DestroyView(old);
+-        spdlog::info("AetheriusUI: character creator view destroyed");
++        if (Host::HasFocus(handle)) OnCommand(payload);
+     }
+ 
+     void Open()
+     {
+         const auto menu = CurrentMenu();
+-        if (!menu || !views)
+-            return;
+-        // Criada agora; quando a página carregar, o OnDOMReady chama Open() de novo.
+-        EnsureView();
+-        if (handle == INVALID_VIEW_HANDLE || !views->IsReady(handle))
++        if (!menu)
+             return;
++        if (!Host::Exists(handle)) Host::Create(handle, "chargen.html");
++        if (!Host::IsReady(handle)) return;
+         if (active) {
+             SendState();
+             return;
+         }
+-        views->Show(handle);
+-        const auto focus = views->TryFocus(handle, Meridian::UI::View::FocusMode::Unpaused);
+-        if (focus != Meridian::UI::View::FocusResult::Granted && focus != Meridian::UI::View::FocusResult::AlreadyFocused) {
+-            views->Hide(handle);
+-            spdlog::warn("AetheriusUI: character creator focus denied ({})", static_cast<unsigned>(focus));
+-            return;
+-        }
++        if (!Host::SetFocus(handle, true)) return;
++        Host::Show(handle);
+         active = true;
+         CameraOffset::Reset();
+         nativeDialogOpen = false;
+@@ -654,7 +563,7 @@ namespace Aetherius::Chargen
+         // Keep the vanilla movie alive for its callbacks, but hide its artwork.
+         if (menu->uiMovie)
+             menu->uiMovie->SetVariable("_root.RaceSexMenuBaseInstance._alpha", RE::GFxValue(0.0), RE::GFxMovie::SetVarType::kNormal);
+-        views->ExecuteJavaScript(handle, "window.dispatchEvent(new Event('aetherius-chargen-open'));");
++        Host::Execute(handle, "window.dispatchEvent(new Event('aetherius-chargen-open'));");
+         SendState();
+         // Nome fixo = personagem que já existe (reset de aparência pelo painel).
+         // Sempre (17/11): antes só com nome do site, e sem ele o rosto ficava vazio no reset de aparência.
+@@ -663,7 +572,7 @@ namespace Aetherius::Chargen
+ 
+     void Close(bool menuClosing)
+     {
+-        if (!views || handle == INVALID_VIEW_HANDLE)
++        if (!Host::Exists(handle))
+             return;
+         if (active && !menuClosing) {
+             const auto menu = CurrentMenu();
+@@ -681,19 +590,18 @@ namespace Aetherius::Chargen
+         cameraYaw = 0.0F;
+         cameraHeight = 0.0F;
+         cameraZoom = 0.0F;
+-        if (views->HasFocus(handle))
+-            views->Unfocus(handle);
+-        views->Hide(handle);
+-        DestroyView();
++        if (Host::HasFocus(handle))
++            Host::SetFocus(handle, false);
++        Host::Destroy(handle);
+     }
+ 
+     void OnMessageBoxOpened()
+     {
+-        if (!active || !views || handle == INVALID_VIEW_HANDLE)
++        if (!active || !Host::Exists(handle))
+             return;
+         nativeDialogOpen = true;
+-        if (views->HasFocus(handle))
+-            views->Unfocus(handle);
++        if (Host::HasFocus(handle))
++            Host::SetFocus(handle, false);
+     }
+ 
+     void OnMessageBoxClosed()
+@@ -701,9 +609,9 @@ namespace Aetherius::Chargen
+         if (!nativeDialogOpen)
+             return;
+         nativeDialogOpen = false;
+-        if (!active || !views || handle == INVALID_VIEW_HANDLE || !CurrentMenu())
++        if (!active || !Host::Exists(handle) || !CurrentMenu())
+             return;
+-        views->TryFocus(handle, Meridian::UI::View::FocusMode::Unpaused);
++        Host::SetFocus(handle, true);
+     }
+ 
+     bool IsActive() { return active; }
+

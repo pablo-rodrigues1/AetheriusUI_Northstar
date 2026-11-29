@@ -1,0 +1,10 @@
+{
+	"worldName":"HJORKVILD ISLES",
+	"worldID":"0x5900",
+	"mapRegion":"seaofghosts",
+	"plugin":"Siege at Icemoth.esp",
+	"description":"The Hjorkvild Isles are a small archipelago far to the north of Solitude and Jehanna. At their center stands Fort Icemoth. Abandoned around twenty years ago, the fort once provided the East Empire Company with a safe place to trade whale products with the local Nords of Fjolgen.",
+	"symbol":7,
+	"priority": 100,
+	"clouds":"HyorkerIsle/sky/dlc2worldmapcloudbank_lowedit.nif"
+}

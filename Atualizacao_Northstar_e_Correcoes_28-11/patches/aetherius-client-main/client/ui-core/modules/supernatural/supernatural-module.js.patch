@@ -1,0 +1,28 @@
+diff --git a/client/ui-core/modules/supernatural/supernatural-module.js b/client/ui-core/modules/supernatural/supernatural-module.js
+--- a/client/ui-core/modules/supernatural/supernatural-module.js
++++ b/client/ui-core/modules/supernatural/supernatural-module.js
+@@ -49,6 +49,10 @@
+       let ritual = null, beastView = null, beastMessage = '';
+       let beastTimer = null;
+       const ownsShellTheme = !!shell && !shell.classList.contains('is-supernatural-workspace');
++      // O tema global altera as cores do módulo; suspenda-o só enquanto este estiver aberto.
++      const northstarTheme = Array.from(document.querySelectorAll('link[rel=stylesheet]')).find(link => /(?:^|\/)theme\.css(?:[?#]|$)/.test(link.getAttribute('href') || ''));
++      const themeWasDisabled = northstarTheme?.disabled === true;
++      if (northstarTheme) northstarTheme.disabled = true;
+       const send = (action, payload) => context.request('supernatural', action, payload);
+       // Fecha a UI só pela API pública do shell: o mesmo caminho da perda de foco nativo,
+       // com a limpeza do próprio módulo antes (o unmount do shell depois é idempotente).
+@@ -273,6 +277,7 @@
+       function cleanup() {
+         if (disposed) return;
+         disposed=true;
++        if (northstarTheme) northstarTheme.disabled = themeWasDisabled;
+         try {
+           closeRitual();
+           if (timer !== null) { clearInterval(timer); timer=null; }
+@@ -318,3 +323,4 @@
+     }
+   });
+ }());
++
+

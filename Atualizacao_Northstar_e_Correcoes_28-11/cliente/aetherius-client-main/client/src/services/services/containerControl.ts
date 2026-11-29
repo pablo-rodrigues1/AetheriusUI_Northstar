@@ -1,0 +1,251 @@
+// Aetherius (06/11): tela de baú da UI CORE (frontend/container), no lugar do ContainerMenu do
+// jogo. Baús e o saque do ferido (SkyDeath) chegam pelo OpenContainer do servidor
+// (remoteServer.onOpenContainerMessage), que pergunta aqui antes de abrir o menu vanilla.
+//
+// O SkyMP continua dono da sessão: o servidor marcou o jogador como ocupante do baú e cada item
+// movido aqui (removeItem para o outro container) vira TakeItem/PutItem no containersService,
+// validado pelos ganchos do gamemode (SkyDeath, SkySocial, residências, container-ownership).
+// Esta tela só mostra as duas listas e move o item; ao fechar, a flag aetheriusContainerOpen cai
+// e o remoteServer manda a segunda ativação, que libera o baú.
+import { Actor, Form, Game, ObjectReference, Potion } from "skyrimPlatform";
+import { getInventory } from "../../sync/inventory";
+import { MAX_ENVELOPE_BYTES, utf8ByteLength, type UiEnvelope } from "../../../vendor/aetherius-ui-core/shared/protocol";
+import { CombinedController, Sp } from "./clientListener";
+import { SweetTaffySweetCantDropService } from "./sweetTaffySweetCantDropService";
+
+export const CONTAINER_OPEN_KEY = "aetheriusContainerOpen";
+const PLAYER_FORM_ID = 0x14;
+// O servidor ocupa o baú até 512 unidades; um pouco de folga para não fechar no limite.
+const MAX_DISTANCE = 640;
+// Sem nenhum pedido da página nesse tempo (foco recusado, página fora do ar): fecha e libera o baú.
+const FIRST_REQUEST_TIMEOUT_MS = 4000;
+const OWNED_MESSAGE = "Este baú pertence a outra pessoa. Você só pode olhar.";
+const PT_BR_COLLATOR = new Intl.Collator("pt-BR");
+
+// FormType do Skyrim → categoria da tela.
+const CATEGORY: Record<number, string> = {
+  41: "weapon", 42: "ammo", 26: "armor", 46: "potion", 30: "ingredient", 27: "book", 23: "scroll",
+  52: "soulgem", 45: "key", 31: "misc", 32: "misc",
+};
+
+// Comida e veneno são Potion (FormType 46) para o jogo; a tela mostrava maçã e ensopado como POÇÃO.
+function categoryOf(form: Form): string {
+  const type = form.getType();
+  if (type === 46) {
+    try {
+      const potion = Potion.from(form);
+      if (potion?.isFood()) return "food";
+      if (potion?.isPoison()) return "poison";
+    } catch { /* fica poção */ }
+  }
+  return CATEGORY[type] || "misc";
+}
+
+type Session = { localId: number; remoteId: number; isActor: boolean; openedAt: number; requested: boolean; cellId: number };
+type Item = { id: number; name: string; count: number; category: string; weight: number; value: number; worn: boolean };
+
+export class ContainerControl {
+  private current: Session | null = null;
+  private readonly info = new Map<number, { owned: boolean; at: number }>();
+  private readonly recent = new Map<string, UiEnvelope>();
+  private lastWatch = 0;
+
+  constructor(
+    private sp: Sp,
+    private controller: CombinedController,
+    private send: (packet: unknown) => void,
+    private session: () => string | null,
+    private connected: () => boolean,
+  ) {
+    this.sp.storage[CONTAINER_OPEN_KEY] = false;
+    this.controller.emitter.on("aetheriusUiFocusChanged", (focused: boolean) => {
+      if (!focused && this.current) this.end();
+    });
+  }
+
+  /** Aviso do container-ownership-service, que chega antes do OpenContainer. */
+  onInfo(content: Record<string, unknown>): void {
+    const target = content.target, owned = content.owned;
+    if (typeof target !== "number" || !Number.isSafeInteger(target) || typeof owned !== "boolean") return;
+    this.info.set(target, { owned, at: Date.now() });
+    while (this.info.size > 64) this.info.delete(this.info.keys().next().value!);
+  }
+
+  /** true quando a tela da UI assumiu o baú; false = o chamador abre o menu do jogo. */
+  open(refr: ObjectReference, remoteId: number, isActor: boolean): boolean {
+    if (!this.session() || !this.connected()) return false;
+    // Trancado: a gazua do jogo continua (depois dela o servidor manda o OpenContainer de novo).
+    if (!isActor && refr.isLocked()) return false;
+    if (this.current) this.end();
+    this.current = { localId: refr.getFormID(), remoteId, isActor, openedAt: Date.now(), requested: false,
+      cellId: Game.getPlayer()?.getParentCell()?.getFormID() ?? 0 };
+    this.recent.clear();
+    this.sp.storage[CONTAINER_OPEN_KEY] = true;
+    let packet: Record<string, unknown> = { type: "container" };
+    try {
+      const player = Game.getPlayer();
+      if (player) {
+        const snapshot = this.model(refr, player);
+        const withSnapshot = { type: "container", snapshot };
+        if (utf8ByteLength(JSON.stringify(withSnapshot)) <= MAX_ENVELOPE_BYTES) {
+          packet = withSnapshot;
+          this.current.requested = true;
+        }
+      }
+    } catch { /* fallback: container.js pede snapshot */ }
+    this.send(packet);
+    return true;
+  }
+
+  isOpen(): boolean { return this.current !== null; }
+
+  reset(): void { this.end(); this.info.clear(); }
+
+  /** No update: longe, morto, ferido ou a página nunca respondeu → fecha e libera o baú. */
+  update(): void {
+    if (!this.current) return;
+    const now = Date.now();
+    if (now - this.lastWatch < 250) return;
+    this.lastWatch = now;
+    let reason: string | null;
+    try { reason = this.closeReason(now); } catch { reason = "O baú não está mais por perto."; }
+    if (reason) { this.send({ type: "containerClose", reason }); this.end(); }
+  }
+
+  handle(request: UiEnvelope): boolean {
+    if (request.moduleId !== "container") return false;
+    if (request.kind !== "request" || request.sessionId !== this.session() || !this.connected()) return true;
+    const old = this.recent.get(request.correlationId);
+    if (old) { this.send({ type: "envelope", envelope: old }); return true; }
+    try {
+      const payload = (request.payload && typeof request.payload === "object" && !Array.isArray(request.payload) ? request.payload : {}) as Record<string, unknown>;
+      if (request.action === "close") { this.end(); this.reply(request, { ok: true }); return true; }
+      const s = this.current;
+      if (!s) throw new Error("O baú foi fechado.");
+      s.requested = true;
+      const reason = this.closeReason(Date.now());
+      if (reason) { this.end(); throw new Error(reason); }
+      const { refr, player } = this.refs();
+      if (request.action === "snapshot") { this.reply(request, this.model(refr, player)); return true; }
+      if (this.owned(s)) throw new Error(OWNED_MESSAGE);
+      if (request.action === "take" || request.action === "store") {
+        const baseId = payload.id, count = payload.count;
+        if (typeof baseId !== "number" || !Number.isSafeInteger(baseId) || typeof count !== "number" || !Number.isSafeInteger(count) || count <= 0) throw new Error("Pedido inválido.");
+        const from = request.action === "take" ? refr : player, to = request.action === "take" ? player : refr;
+        const form = Game.getFormEx(baseId);
+        if (!form) throw new Error("Item desconhecido.");
+        const have = from.getItemCount(form);
+        if (have <= 0) throw new Error("O item não está mais aí.");
+        if (request.action === "store" && !this.canStore(baseId)) throw new Error("Este item não pode ser guardado.");
+        from.removeItem(form, Math.min(count, have), true, to);
+      } else if (request.action === "takeAll") {
+        for (const item of this.items(refr)) {
+          const form = Game.getFormEx(item.id);
+          if (form) refr.removeItem(form, refr.getItemCount(form), true, player);
+        }
+      } else throw new Error("Ação de baú não permitida.");
+      this.reply(request, this.model(refr, player));
+    } catch (error) {
+      this.reply(request, { ok: false, error: { code: "CONTAINER_UNAVAILABLE", message: error instanceof Error ? error.message : "Baú indisponível." } });
+    }
+    return true;
+  }
+
+  private end(): void {
+    const wasOpen = this.current !== null;
+    this.current = null;
+    this.sp.storage[CONTAINER_OPEN_KEY] = false;
+    if (!wasOpen) return;
+    // The custom UI bypasses ContainerMenu, so interaction mods never see its close.
+    // Release the local graph once; the normal SendAnimationEvent hook replicates it.
+    // Death/surrender may already own the graph and must retain their pose.
+    try {
+      const player = Game.getPlayer();
+      const phase = (this.sp.storage["skyDeathInputState"] as { phase?: string } | undefined)?.phase;
+      if (
+        player &&
+        player.is3DLoaded() &&
+        !player.isDead() &&
+        (!phase || phase === "ALIVE") &&
+        this.sp.storage["skyRobberyHandsUp"] !== true &&
+        player.getSitState() === 0 &&
+        !player.isOnMount()
+      ) {
+        this.sp.Debug.sendAnimationEvent(player, "IdleStop");
+        if (!player.isInCombat() && !player.isWeaponDrawn()) {
+          this.sp.Debug.sendAnimationEvent(player, "IdleForceDefaultState");
+        }
+      }
+    } catch { /* Cell unload/disconnect: no retained native reference or delayed reset. */ }
+  }
+
+  private owned(s: Session): boolean {
+    return !s.isActor && this.info.get(s.remoteId)?.owned === true;
+  }
+
+  private refs(): { refr: ObjectReference; player: Actor } {
+    const refr = this.current ? ObjectReference.from(Game.getFormEx(this.current.localId)) : null;
+    const player = Game.getPlayer();
+    if (!refr || !player) throw new Error("O baú não está mais por perto.");
+    return { refr, player };
+  }
+
+  private closeReason(now: number): string | null {
+    const s = this.current;
+    if (!s) return null;
+    if (!s.requested && now - s.openedAt > FIRST_REQUEST_TIMEOUT_MS) return "A tela do baú não abriu. Tente de novo.";
+    const player = Game.getPlayer();
+    const refr = ObjectReference.from(Game.getFormEx(s.localId));
+    if (!player || player.isDead() || !refr || !refr.is3DLoaded()) return "O baú não está mais por perto.";
+    const phase = (this.sp.storage["skyDeathInputState"] as { phase?: string } | undefined)?.phase;
+    if (phase && phase !== "ALIVE") return "Você não pode mexer no baú agora.";
+    if ((player.getParentCell()?.getFormID() ?? 0) !== s.cellId) return "Você saiu do local do baú.";
+    if (player.getDistance(refr) > MAX_DISTANCE) return "Você se afastou do baú.";
+    return null;
+  }
+
+  private canStore(baseId: number): boolean {
+    try { return this.controller.lookupListener(SweetTaffySweetCantDropService).canDropOrPutItem(baseId); } catch { return true; }
+  }
+
+  // Itens agrupados pelo base (cópias com encantamento/têmpera somam no mesmo grupo).
+  private items(refr: ObjectReference): Item[] {
+    const groups = new Map<number, Item>();
+    for (const entry of getInventory(refr).entries) {
+      if (entry.count <= 0) continue;
+      const form: Form | null = Game.getFormEx(entry.baseId);
+      const name = (entry.name || form?.getName() || "").trim();
+      if (!form || !name) continue; // sem nome = item não jogável
+      const prev = groups.get(entry.baseId);
+      if (prev) { prev.count += entry.count; prev.worn = prev.worn || !!entry.worn || !!entry.wornLeft; continue; }
+      groups.set(entry.baseId, {
+        id: entry.baseId, name: form.getName() || name, count: entry.count,
+        category: categoryOf(form), weight: Math.round(form.getWeight() * 100) / 100,
+        value: form.getGoldValue(), worn: !!entry.worn || !!entry.wornLeft,
+      });
+    }
+    return Array.from(groups.values()).sort((a, b) => PT_BR_COLLATOR.compare(a.name, b.name));
+  }
+
+  private model(refr: ObjectReference, player: Actor) {
+    const s = this.current!;
+    const owned = this.owned(s);
+    const playerItems = this.items(player).map(item => ({ ...item, storable: this.canStore(item.id) }));
+    let carried = 0, capacity = 0;
+    try { carried = Math.round(player.getTotalItemWeight()); capacity = Math.round(player.getActorValue("CarryWeight")); } catch { /* opcional */ }
+    return {
+      ok: true,
+      title: (refr.getDisplayName() || refr.getBaseObject()?.getName() || (s.isActor ? "Inventário" : "Baú")).slice(0, 60),
+      kind: s.isActor ? "body" : "container",
+      owned, ownedMessage: owned ? OWNED_MESSAGE : null,
+      container: this.items(refr), player: playerItems, weight: { carried, capacity },
+    };
+  }
+
+  private reply(request: UiEnvelope, payload: unknown): void {
+    const response: UiEnvelope = { protocolVersion: 1, kind: "response", moduleId: "container", action: request.action, sessionId: request.sessionId, messageId: request.messageId, correlationId: request.correlationId, payload };
+    this.recent.set(request.correlationId, response);
+    while (this.recent.size > 32) this.recent.delete(this.recent.keys().next().value!);
+    this.send({ type: "envelope", envelope: response });
+  }
+}

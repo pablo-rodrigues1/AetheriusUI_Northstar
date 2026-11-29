@@ -1,0 +1,7 @@
+{
+  "papyrus_event": "AetheriusTween_shop",
+  "menuName": "LOJA",
+  "icon": "aetherius_shop",
+  "priority": 65,
+  "category": "left"
+}

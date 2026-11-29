@@ -1,0 +1,9 @@
+{
+	"worldName":"HESTRA'S NEST",
+	"worldID":"0xC27368",
+	"mapRegion":"highrock",
+	"plugin":"HNT.esm",
+	"description":"Hestra's Nest is the name given to a small valley within the Reach, beyond the Druadach Mountains. Despite its remote location, the region is frequently traversed by travelers and remains vulnerable to Forsworn raids.",
+	"symbol":24,
+	"priority": 80
+}

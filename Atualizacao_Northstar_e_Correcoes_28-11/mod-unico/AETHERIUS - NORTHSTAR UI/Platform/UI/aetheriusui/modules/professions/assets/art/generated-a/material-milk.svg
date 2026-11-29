@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="charcoalBody" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#5c5144"/>
+      <stop offset="45%" stop-color="#332c24"/>
+      <stop offset="100%" stop-color="#191510"/>
+    </linearGradient>
+    <linearGradient id="flameGold" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#c97e38"/>
+      <stop offset="45%" stop-color="#e8b86b"/>
+      <stop offset="100%" stop-color="#fff0c2"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Curved stoneware ear handle on right -->
+    <path d="M 79 44 C 104 42, 108 76, 86 84" stroke="#231a10" stroke-width="11"/>
+    <path d="M 79 44 C 104 42, 108 76, 86 84" stroke="url(#goldWarm)" stroke-width="6"/>
+    <!-- Jug belly & tapered neck with pouring lip on left -->
+    <path d="M 38 24 C 46 22, 76 22, 82 28 L 78 42 C 88 54, 94 72, 88 92 C 84 104, 72 110, 58 110 C 44 110, 32 104, 28 92 C 22 72, 28 54, 42 42 L 38 30 L 31 26 Z"
+          fill="url(#goldLight)" stroke="#231a10" stroke-width="2.4"/>
+    <!-- Rim ellipse showing creamy milk interior -->
+    <ellipse cx="59" cy="26" rx="20" ry="6" fill="url(#goldDark)" stroke="#231a10" stroke-width="1.9"/>
+    <ellipse cx="59" cy="27" rx="14" ry="3.5" fill="#fff5d8"/>
+    <!-- Decorative stoneware bands around neck & shoulder -->
+    <path d="M 41 43 Q 58 49 77 43" stroke="#5b4324" stroke-width="1.7"/>
+    <path d="M 30 68 Q 58 76 88 68" stroke="#5b4324" stroke-width="1.6"/>
+    <path d="M 29 74 Q 58 82 89 74" stroke="#7d5f35" stroke-width="1.2" opacity="0.8"/>
+    <!-- Glossy ceramic highlight on left curve -->
+    <path d="M 38 56 C 34 68, 35 84, 42 96" stroke="#fff8e4" stroke-width="2.0" opacity="0.78"/>
+  </g>
+
+</svg>

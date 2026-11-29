@@ -1,0 +1,23 @@
+{
+  "id": "thievesGuild",
+  "name": "$THIEVES",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "TG01", "stage": 200 }
+      ],
+      "maleTitle": "$AGENT",
+      "femaleTitle": "$AGENT"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "TGLeadership", "stage": 200 }
+      ],
+      "maleTitle": "$GUILD_MASTER",
+      "femaleTitle": "$GUILD_MASTER"
+    }
+  ],
+	"gameFactionCheck":"ThievesGuildFaction"
+}

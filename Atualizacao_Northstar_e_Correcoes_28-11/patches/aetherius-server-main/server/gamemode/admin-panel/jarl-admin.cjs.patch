@@ -1,0 +1,66 @@
+diff --git a/server/gamemode/admin-panel/jarl-admin.cjs b/server/gamemode/admin-panel/jarl-admin.cjs
+--- a/server/gamemode/admin-panel/jarl-admin.cjs
++++ b/server/gamemode/admin-panel/jarl-admin.cjs
+@@ -5,6 +5,8 @@ const hash=value=>createHash('sha256').update(JSON.stringify(value)).digest('hex
+ // Uses the existing authenticated native ADM transport, PostgreSQL audit and live Houses runtime.
+ function createJarlAdmin({mp,host,store,official}){
+  const busy=new Set();
++ const political=require('../sky-houses/src/political-map');
++ const politicalCommands=['dominion-annex','dominion-release','war-end'];
+  const available=()=>!!(mp.__skyHouses?.adminPanel?.setKingFromStaff&&mp.__skyHouses?.adminPanel?.assignFromStaff&&mp.__skyHouses?.staffFinance?.setCyrodiilFeeFromStaff);
+  function snapshot(houses){
+   const territories=houses.model(0).territories;
+@@ -12,7 +14,8 @@ function createJarlAdmin({mp,host,store,official}){
+   const cyrodiil=territories.map(t=>({hold:t.id,amount:houses.banks.state.cyrodiil?.[t.id]?.amount||0,basis:'treasury'}));
+   const cities=houses.adminPanel.cityProfiles();
+   const players=[...new Set((mp.get(0,'onlinePlayers')||[]).map(id=>mp.get(id,'profileId')).filter(p=>Number.isSafeInteger(p)&&p>0))].map(profile=>({...houses.auditActor(profile),houseId:houses.member(profile)?.id||null,occupied:houses.occupied(profile)}));
+-  return {houses:rows,territories,cyrodiil,cities,players,revision:hash([rows,cyrodiil])};
++  const map=political.snapshot(houses);
++  return {houses:rows,territories,cyrodiil,cities,players,political:map,revision:hash([rows,cyrodiil,map.rev])};
+  }
+  async function handle(actorId,request){
+   const reply={version:1,requestId:request?.requestId,type:'jarlAdmin'};
+@@ -21,7 +24,7 @@ function createJarlAdmin({mp,host,store,official}){
+   const key=operator?.accountId;
+   try{
+    const d=request?.data;
+-   if(request?.version!==1||typeof request.requestId!=='string'||!(/^[a-zA-Z0-9_-]{8,64}$/).test(request.requestId)||!d||Array.isArray(d)||!['snapshot','assign','cyrodiil','king'].includes(d.command)||JSON.stringify(d).length>4096)fail('INVALID','Pedido de gestão inválido.');
++   if(request?.version!==1||typeof request.requestId!=='string'||!(/^[a-zA-Z0-9_-]{8,64}$/).test(request.requestId)||!d||Array.isArray(d)||!['snapshot','assign','cyrodiil','king',...politicalCommands].includes(d.command)||JSON.stringify(d).length>4096)fail('INVALID','Pedido de gestão inválido.');
+    if(!operator||!identity)fail('SESSION_EXPIRED','Revalide sua sessão.');
+    if(!available())fail('UNAVAILABLE','Instale e inicie o painel de Casas atualizado.');
+    if(busy.has(key))fail('BUSY','Aguarde a operação anterior.');
+@@ -50,6 +53,16 @@ function createJarlAdmin({mp,host,store,official}){
+     const v=d.assignment;
+     if(!v||typeof v!=='object'||Array.isArray(v)||!Number.isSafeInteger(v.leader)||v.leader<=0||typeof v.name!=='string'||v.name.length>48||!['major','minor'].includes(v.kind)||typeof v.hold!=='string'||typeof v.city!=='string'||(v.house!==undefined&&typeof v.house!=='string'))fail('INVALID','Dados da Casa inválidos.');
+     payload={...(v.house===undefined?{}:{house:v.house}),name:v.name,leader:v.leader,kind:v.kind,hold:v.hold,city:v.city};
++   }else if(politicalCommands.includes(d.command)){
++    const known=new Set(require('../sky-houses/src/territories').map(t=>t.id));
++    if(d.command==='war-end'){
++     if(typeof d.warId!=='string'||!(/^[0-9a-f-]{36}$/).test(d.warId))fail('INVALID','Guerra inválida.');
++     payload={warId:d.warId,reason:d.reason.trim()};
++    }else{
++     if(!Array.isArray(d.holds)||!d.holds.length||d.holds.length>9||new Set(d.holds).size!==d.holds.length||!d.holds.every(id=>known.has(id))||
++        (d.command==='dominion-annex'&&!known.has(d.owner)))fail('INVALID','Selecione holds e reino válidos.');
++     payload={holds:d.holds,...(d.command==='dominion-annex'?{owner:d.owner}:{}),reason:d.reason.trim()};
++    }
+    }else{
+     if(!snapshot(houses).territories.some(t=>t.id===d.hold)||!Number.isSafeInteger(d.amount)||d.amount<0||d.amount>2147483647)fail('INVALID','Taxa de Cyrodiil inválida.');
+     payload={hold:d.hold,amount:d.amount,basis:'treasury'};
+@@ -65,11 +78,15 @@ function createJarlAdmin({mp,host,store,official}){
+     if(snapshot(houses).revision!==d.revision)fail('CONFLICT','A configuração mudou. Atualize antes de salvar.');
+     if((d.command==='assign'||d.command==='king'&&payload.leader!==null)&&!(mp.get(0,'onlinePlayers')||[]).some(id=>mp.get(id,'profileId')===payload.leader))fail('INVALID','O futuro Rei/Lorde deve estar conectado. Confira o perfil.');
+     if(d.command==='king')houses.adminPanel.validateKing(payload);
+-    effectStarted=true;
++    if(!politicalCommands.includes(d.command))effectStarted=true;
+    };
+    const capability={authorize,validateCurrent};
+    if(d.command==='king')await houses.adminPanel.setKingFromStaff(actorId,payload,capability);
+    else if(d.command==='assign')await houses.adminPanel.assignFromStaff(actorId,payload,capability);
++   else if(politicalCommands.includes(d.command)){
++    await houses.adminPanel.politicalFromStaff(actorId,d.command,payload,capability);
++    effectStarted=true;
++   }
+    else await houses.staffFinance.setCyrodiilFeeFromStaff(actorId,payload,capability);
+    const result={status:'succeeded',message:'Configuração salva e registrada na auditoria.',data:snapshot(houses)};
+    await store.finish(operation,result);return {...reply,...result};
+

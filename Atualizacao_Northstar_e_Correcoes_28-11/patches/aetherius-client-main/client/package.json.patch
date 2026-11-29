@@ -1,0 +1,13 @@
+diff --git a/client/package.json b/client/package.json
+--- a/client/package.json
++++ b/client/package.json
+@@ -5,7 +5,7 @@
+   "main": "dist/index.js",
+   "scripts": {
+     "build": "webpack",
+-    "test:meridian": "node --test meridian/*.test.cjs",
++    "test:cef": "node --test tests/cef-host.test.cjs",
+     "watch": "webpack -w"
+   },
+   "devDependencies": {
+

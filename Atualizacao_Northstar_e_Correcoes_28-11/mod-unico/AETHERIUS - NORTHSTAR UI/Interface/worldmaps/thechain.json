@@ -1,0 +1,10 @@
+{
+	"worldName":"THE CHAIN",
+	"worldID":"0x5900",
+	"mapRegion":"hammerfell",
+	"plugin":"TheChainofTime.esp",
+	"description":"The Chain is a group of islands in the Abecean Sea, south of Hegathe in Hammerfell and west of Stros M'Kai, near the Eltheric Ocean. The islands have historically been considered part of Hammerfell.",
+	"symbol":34,
+	"priority": 100,
+	"clouds":"WarriorOfRivercrest/dlc2worldmapcloudbank_low.nif"
+}

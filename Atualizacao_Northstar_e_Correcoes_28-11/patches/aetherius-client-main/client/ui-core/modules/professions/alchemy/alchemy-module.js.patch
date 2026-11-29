@@ -1,0 +1,78 @@
+diff --git a/client/ui-core/modules/professions/alchemy/alchemy-module.js b/client/ui-core/modules/professions/alchemy/alchemy-module.js
+--- a/client/ui-core/modules/professions/alchemy/alchemy-module.js
++++ b/client/ui-core/modules/professions/alchemy/alchemy-module.js
+@@ -100,8 +100,8 @@
+       <svg viewBox="0 0 220 220" aria-hidden="true">
+         <defs>
+           <linearGradient id="${em}" x1="0" y1="0" x2="1" y2="1">
+-            <stop offset="0%" stop-color="#78dda1"/>
+-            <stop offset="50%" stop-color="#4fc787"/>
++            <stop offset="0%" stop-color="#e6e6e6"/>
++            <stop offset="50%" stop-color="#e6e6e6"/>
+             <stop offset="100%" stop-color="#2b8b5b"/>
+           </linearGradient>
+           <linearGradient id="${go}" x1="0" y1="0" x2="0" y2="1">
+@@ -111,14 +111,14 @@
+         </defs>
+         <polygon points="110,12 195,61 195,159 110,208 25,159 25,61" fill="none" stroke="url(#${go})" stroke-width="1.2" stroke-dasharray="2 4" opacity="0.6"/>
+         <polygon points="110,22 186,66 186,154 110,198 34,154 34,66" fill="#090c0b" fill-opacity="0.72" stroke="url(#${em})" stroke-width="2.4"/>
+-        <polygon points="110,30 179,70 179,150 110,190 41,150 41,70" fill="none" stroke="#4fc787" stroke-width="1" opacity="0.45"/>
++        <polygon points="110,30 179,70 179,150 110,190 41,150 41,70" fill="none" stroke="#e6e6e6" stroke-width="1" opacity="0.45"/>
+         <path d="M110 14 L115 22 L110 30 L105 22 Z" fill="url(#${go})"/>
+         <path d="M110 190 L115 198 L110 206 L105 198 Z" fill="url(#${go})"/>
+-        <g fill="none" stroke="#f2eee4" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
++        <g fill="none" stroke="#dedede" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+           <path d="M97 78 H123"/>
+           <path d="M101 78 V95 L79 124 A34 34 0 1 0 141 124 L119 95 V78"/>
+         </g>
+-        <path d="M81 134 Q95 127 110 134 T139 134 A31 31 0 0 1 81 134 Z" fill="#4fc787" fill-opacity="0.32" stroke="#4fc787" stroke-width="1.4"/>
++        <path d="M81 134 Q95 127 110 134 T139 134 A31 31 0 0 1 81 134 Z" fill="#e6e6e6" fill-opacity="0.32" stroke="#e6e6e6" stroke-width="1.4"/>
+         <path d="M110 44 L113.5 56.5 L126 60 L113.5 63.5 L110 76 L106.5 63.5 L94 60 L106.5 56.5 Z" fill="url(#${go})" opacity="0.95"/>
+       </svg>`;
+   }
+@@ -223,9 +223,9 @@
+               <svg class="v2-bg-botanical" viewBox="0 0 220 300" fill="none">
+                 <g stroke="#7db58f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                   <path d="M196 284 C166 238, 152 192, 168 136 C178 100, 170 64, 146 28" opacity="0.52"/>
+-                  <path d="M162 214 C132 204, 114 186, 108 164 C134 166, 152 184, 162 214 Z" fill="#4fc787" fill-opacity="0.09" opacity="0.62"/>
++                  <path d="M162 214 C132 204, 114 186, 108 164 C134 166, 152 184, 162 214 Z" fill="#e6e6e6" fill-opacity="0.09" opacity="0.62"/>
+                   <path d="M162 172 C188 156, 204 134, 204 108 C180 118, 166 142, 162 172 Z" fill="#c2a56c" fill-opacity="0.08" opacity="0.56"/>
+-                  <path d="M167 124 C136 112, 118 92, 116 68 C142 74, 158 96, 167 124 Z" fill="#4fc787" fill-opacity="0.08" opacity="0.56"/>
++                  <path d="M167 124 C136 112, 118 92, 116 68 C142 74, 158 96, 167 124 Z" fill="#e6e6e6" fill-opacity="0.08" opacity="0.56"/>
+                 </g>
+               </svg>
+             </div>
+@@ -897,9 +897,9 @@
+               <svg class="v2-bg-botanical" viewBox="0 0 220 300" fill="none">
+                 <g stroke="#7db58f" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round">
+                   <path d="M196 284 C166 238, 152 192, 168 136 C178 100, 170 64, 146 28" opacity="0.52"/>
+-                  <path d="M162 214 C132 204, 114 186, 108 164 C134 166, 152 184, 162 214 Z" fill="#4fc787" fill-opacity="0.09" opacity="0.62"/>
++                  <path d="M162 214 C132 204, 114 186, 108 164 C134 166, 152 184, 162 214 Z" fill="#e6e6e6" fill-opacity="0.09" opacity="0.62"/>
+                   <path d="M162 172 C188 156, 204 134, 204 108 C180 118, 166 142, 162 172 Z" fill="#c2a56c" fill-opacity="0.08" opacity="0.56"/>
+-                  <path d="M167 124 C136 112, 118 92, 116 68 C142 74, 158 96, 167 124 Z" fill="#4fc787" fill-opacity="0.08" opacity="0.56"/>
++                  <path d="M167 124 C136 112, 118 92, 116 68 C142 74, 158 96, 167 124 Z" fill="#e6e6e6" fill-opacity="0.08" opacity="0.56"/>
+                   <path d="M158 76 C178 62, 190 44, 190 24 C172 34, 160 54, 158 76 Z" fill="#c2a56c" fill-opacity="0.07" opacity="0.48"/>
+                 </g>
+               </svg>
+@@ -912,15 +912,15 @@
+                     <svg viewBox="0 0 360 360">
+                       <defs>
+                         <linearGradient id="gaAuraGrad1" x1="0" y1="0" x2="1" y2="1">
+-                          <stop offset="0%" stop-color="#78dda1" stop-opacity="0"/>
+-                          <stop offset="45%" stop-color="#78dda1" stop-opacity="0.48"/>
++                          <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0"/>
++                          <stop offset="45%" stop-color="#e6e6e6" stop-opacity="0.48"/>
+                           <stop offset="75%" stop-color="#e3c685" stop-opacity="0.34"/>
+                           <stop offset="100%" stop-color="#e3c685" stop-opacity="0"/>
+                         </linearGradient>
+                         <linearGradient id="gaAuraGrad2" x1="1" y1="0" x2="0" y2="1">
+-                          <stop offset="0%" stop-color="#4fc787" stop-opacity="0"/>
+-                          <stop offset="50%" stop-color="#78dda1" stop-opacity="0.38"/>
+-                          <stop offset="100%" stop-color="#4fc787" stop-opacity="0"/>
++                          <stop offset="0%" stop-color="#e6e6e6" stop-opacity="0"/>
++                          <stop offset="50%" stop-color="#e6e6e6" stop-opacity="0.38"/>
++                          <stop offset="100%" stop-color="#e6e6e6" stop-opacity="0"/>
+                         </linearGradient>
+                       </defs>
+                       <ellipse cx="180" cy="180" rx="160" ry="126" transform="rotate(-18 180 180)" fill="none" stroke="url(#gaAuraGrad1)" stroke-width="2.2"/>
+

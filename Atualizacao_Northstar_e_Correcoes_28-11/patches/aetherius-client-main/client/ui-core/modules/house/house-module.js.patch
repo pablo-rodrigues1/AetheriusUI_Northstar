@@ -1,0 +1,26 @@
+diff --git a/client/ui-core/modules/house/house-module.js b/client/ui-core/modules/house/house-module.js
+--- a/client/ui-core/modules/house/house-module.js
++++ b/client/ui-core/modules/house/house-module.js
+@@ -10,6 +10,12 @@
+     assets: ['modules/house/house-render.js', 'modules/house/house-module.js', 'modules/house/house-module.css'],
+     capabilities: ['house.read', 'house.write'],
+     mount(container, context) {
++      // Northstar (28/11): mesma moldura translúcida e paleta das telas de Classe aprovadas.
++      const shell = document.getElementById('aetherius-shell');
++      shell?.classList.add('is-house-workspace');
++      const northstarTheme = Array.from(document.querySelectorAll('link[rel=stylesheet]')).find(link => /(?:^|\/)theme\.css(?:[?#]|$)/.test(link.getAttribute('href') || ''));
++      const themeWasDisabled = northstarTheme?.disabled === true;
++      if (northstarTheme) northstarTheme.disabled = true;
+       container.classList.add('aetherius-house-module');
+       const content = container.closest('.module-content');
+       content?.classList.add('sh-core-content');
+@@ -98,6 +104,8 @@
+         if (disposed) return;
+         disposed = true;
+         clearTimeout(timer);
++        if (northstarTheme) northstarTheme.disabled = themeWasDisabled;
++        shell?.classList.remove('is-house-workspace');
+         content?.classList.remove('sh-core-content');
+         container.replaceChildren();
+         context.signal.removeEventListener('abort', unmount);
+

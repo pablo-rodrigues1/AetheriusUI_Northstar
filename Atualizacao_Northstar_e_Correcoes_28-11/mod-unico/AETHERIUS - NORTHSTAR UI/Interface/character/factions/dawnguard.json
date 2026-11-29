@@ -1,0 +1,23 @@
+{
+  "id": "dawnguard",
+  "name": "$DAWNGUARD",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DLC1HunterBaseIntro", "stage": 200 }
+      ],
+      "maleTitle": "$HUNTER",
+      "femaleTitle": "$HUNTRESS"
+    },
+		{
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DLC1VQ08", "stage": 200 }
+      ],
+      "maleTitle": "$PALADIN",
+      "femaleTitle": "$PALADIN"
+    }
+  ],
+	"gameFactionCheck":"DLC1HunterFaction"
+}

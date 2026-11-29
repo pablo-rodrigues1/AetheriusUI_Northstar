@@ -1,0 +1,15 @@
+diff --git a/client/src/aetherius/keybinds.ts b/client/src/aetherius/keybinds.ts
+--- a/client/src/aetherius/keybinds.ts
++++ b/client/src/aetherius/keybinds.ts
+@@ -5,8 +5,8 @@ import * as sp from "skyrimPlatform";
+ // AETHERIUS_NOISE_SUPPRESSION), como JSON {ação: scancode DirectInput}. Lido
+ // uma vez na inicialização; ação ausente, valor inválido ou tecla reservada
+ // volta ao padrão, e tecla repetida devolve tudo ao padrão.
+-// TAB (menu) e 1–9 (favoritos) são do plugin nativo da UI CORE; F1/F2/F6 também
+-// são capturadas pela página do navegador (meridian/bootstrap.js): ficam fixas.
++// TAB é do Tween Menu Overhaul (jogo) e 1–9 (favoritos) do plugin nativo da UI CORE; F1/F2/F6 também
++// são capturadas pela página do navegador (bootstrap.js): ficam fixas.
+ export const KEYBIND_DEFAULTS = {
+   voice: 0x2f,      // V   segurar para falar
+   voiceRange: 0x16, // U   alcance/volume da voz (sussurro, normal, grito); era N, que é do Helmet Toggle
+

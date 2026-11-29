@@ -1,0 +1,310 @@
+diff --git a/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs b/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs
+--- a/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs
++++ b/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs
+@@ -98,6 +98,28 @@ test('Herbalist tiered pools respect rank ceiling and weighted probabilities', (
+   assert.ok(seenMaster.has('master') && seenMaster.has('novice'), 'master should draw across tiers');
+ });
+ 
++test('Herbalist canary requires a Satchel and uses catalog stock with a 60-second cycle and 72-hour cooldown', () => {
++  const canary = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/herbalism-local-canary.json'), 'utf8'));
++  assert.equal(canary.sourceSystem, 'gathering-system');
++  assert.equal(canary.activityDurationSeconds, 60);
++  assert.equal(canary.cooldownSeconds, 259200);
++  assert.equal(canary.capacity, 1);
++  assert.ok(canary.satchel?.stableFormKey);
++  assert.ok(canary.entries.length > 0);
++  assert.equal(new Set(canary.entries.map(entry => entry.plantFormKey)).size, canary.entries.length);
++
++  const { mp } = buildMockMpFromCatalogs();
++  const catalog = createCatalog({ mp, root: ROOT, config: DEFAULTS });
++  assert.equal(catalog.plants.size, canary.entries.length);
++  for (const plant of catalog.plants.values()) {
++    assert.equal(plant.profession, 'herbalist');
++    assert.equal(plant.policy.activityDurationSeconds, 60);
++    assert.equal(plant.policy.capacity, 1, 'Herbalist stock must come from the catalog, never the miner default of 500');
++    assert.equal(plant.policy.cooldownSeconds, 259200);
++    assert.equal(plant.toolIds.length, 1, 'the server catalog must resolve the Satchel requirement');
++  }
++});
++
+ function buildMockMpFromCatalogs() {
+   const records = new Map();
+   const keyToId = new Map();
+@@ -124,12 +146,16 @@ function buildMockMpFromCatalogs() {
+   const cookKw = ensure('Skyrim.esm|0A5CB3', 'KYWD', 'CraftingCookpot');
+   const ovenKw = ensure('HearthFires.esm|0117F7', 'KYWD', 'BYOHCraftingOven');
+   const campKw = ensure('Campfire.esm|0422D0', 'KYWD', 'Camping_CampfireCookingShared');
+-  const millKw = ensure('Skyrim.esm|0B91E9', 'KYWD', 'isGrainMill');
++  const millKw = ensure('Skyrim.esm|09C6DE', 'KYWD', 'isGrainMill');
+   const churnKw = ensure('ccVSVSSE004-Kagrumez.esl|000001', 'KYWD', '');
+ 
+   // Preload stations, tools, gathering entries and all catalog items
+   const mining = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/mining-local-canary.json'), 'utf8'));
+-  for (const id of mining.tools.pickaxeFormIds) ensure(`Skyrim.esm|${id.toString(16).padStart(6, '0').toUpperCase()}`, 'WEAP');
++  const pickaxeEditorIds = ['weapPickaxe', 'SSDRocksplinterPickaxe', 'MAG_WeaponNotchedPickaxe', 'DLC2AncientNordPickaxe', 'DLC2RR03NordPickaxe'];
++  const toolKey = id => typeof id === 'string' ? id : `Skyrim.esm|${id.toString(16).padStart(6, '0').toUpperCase()}`;
++  mining.tools.pickaxeFormIds.forEach((id, i) => ensure(toolKey(id), 'WEAP', pickaxeEditorIds[i]));
++  // Decisão do dev (29/11): a picareta nórdica também minera.
++  assert.ok(mining.tools.pickaxeFormIds.includes('Dragonborn.esm|0398E6') && mining.tools.pickaxeFormIds.includes('Dragonborn.esm|0206F2'));
+   ensure(`Skyrim.esm|${mining.noviceYield.coalFormId.toString(16).padStart(6, '0').toUpperCase()}`, 'MISC');
+   for (const id of mining.gems.commonFormIds) ensure(`Skyrim.esm|${id.toString(16).padStart(6, '0').toUpperCase()}`, 'MISC');
+   for (const res of Object.values(mining.resources)) ensure(`Skyrim.esm|${res.itemFormId.toString(16).padStart(6, '0').toUpperCase()}`, 'MISC');
+@@ -171,6 +197,9 @@ function buildMockMpFromCatalogs() {
+   const furnaceFurnId = ensure('Test.esm|F00001', 'FURN', 'TestForge', [forgeKw]);
+   const tanFurnId = ensure('Test.esm|F00002', 'FURN', 'TestTanningRack', [tanKw]);
+   const cookFurnId = ensure('Test.esm|F00003', 'FURN', 'TestCookpot', [cookKw, ovenKw, campKw, millKw, churnKw].filter(Boolean));
++  const ovenFurnId = ensure('Test.esm|F00004', 'FURN', 'TestOven', [ovenKw]);
++  const millFurnId = ensure('Test.esm|F00005', 'FURN', 'TestMill', [millKw]);
++  const potFurnId = ensure('Test.esm|F00006', 'FURN', 'TestPot', [cookKw]);
+   ensure('Skyrim.esm|034CD6', 'MISC', 'RuinsLinenPile01');
+   ensure('Skyrim.esm|033760', 'MISC', 'Charcoal');
+   ensure('Skyrim.esm|06F993', 'MISC', 'Firewood01');
+@@ -219,7 +248,7 @@ function buildMockMpFromCatalogs() {
+     sendCustomPacket() {},
+     onActivate: null, onCraft: null, onTakeItem: null,
+   };
+-  return { mp, records, keyToId, furnaceFurnId, tanFurnId, cookFurnId, invMap };
++  return { mp, records, keyToId, furnaceFurnId, tanFurnId, cookFurnId, ovenFurnId, millFurnId, potFurnId, invMap };
+ }
+ 
+ test('createCatalog loads new item catalog with compact definitions and resolves all stations', () => {
+@@ -309,11 +338,13 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+     },
+     root: ROOT,
+     config: DEFAULTS,
++    settings: { nativeCraftingList: ['blacksmith', 'artificer', 'tanner', 'tailor', 'cook'] },
+     now: () => clock,
+     eligible: () => true,
+     onDeathHook: () => () => {},
+   });
+ 
++  let settleCraft = false;
+   world.bind({
+     async getServerSnapshot() {
+       return {
+@@ -323,12 +354,22 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+       };
+     },
+     async runActivity(_ctx, req) {
++      if (settleCraft) {
++        const reservation = { operationId: req.operationId, characterId: charId, epoch: 'epoch-1', sourceSystem: 'crafting-system', definitionId: req.definitionId, definitionRevision: 'world-1', compatibilitySignature: world.catalog.definitions.get(req.definitionId).compatibilitySignature, effectiveRank: rank };
++        const receipt = await world.executors.crafting.commit({ sessionId: _ctx.sessionId, reservation, targetId: req.targetId });
++        return { ok: receipt.terminal === 'committed', result: { status: receipt.terminal === 'committed' ? 'settled' : 'cancelled' } };
++      }
+       return { ok: true, result: { status: 'settled', operationId: req.operationId } };
+     },
+   });
+ 
+   world.attachHooks();
+ 
++  // Vanilla flora transfers are intercepted too; only the server cycle can award the ingredient.
++  const herbPlant = mock.keyToId.get('Skyrim.esm|04D9FF');
++  const herbIngredient = mock.keyToId.get('Skyrim.esm|04DA00');
++  assert.equal(mp.onTakeItem(herbPlant, actorId, herbIngredient), false);
++
+   // 1. Activating Tanning Rack opens Tailor when career is Tailor, and supports both Tanner & Tailor!
+   assert.equal(mp.onActivate(tanFurnId, actorId), false);
+   await new Promise(r => setImmediate(r));
+@@ -352,7 +393,7 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+ 
+   // Aetherius (23/11): na bancada compartilhada só abre a oficina da profissão do jogador.
+   await assert.rejects(world.handle(ctx, 'tannerWorkshopSnapshot', {}), e => e.code === 'WRONG_WORKSTATION');
+-  career = 'tanner';
++  career = 'tanner'; clock += 11000;
+   assert.equal(mp.onActivate(tanFurnId, actorId), false);
+   await new Promise(r => setImmediate(r));
+   assert.equal(packets.at(-1).profession, 'tanner');
+@@ -370,17 +411,19 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   } while (offset !== null);
+   assert.ok(allTanner.length > 600);
+ 
+-  // Aetherius (23/11): o Curtidor usa a forja com a animação da forja, mas vê só a oficina de Curtidor.
++  // Northstar: o compartilhamento exige a mesma família de bancada.
++  const packetsBeforeWrongStation = packets.length;
+   assert.equal(mp.onActivate(furnaceFurnId, actorId), false);
+   await new Promise(r => setImmediate(r));
+-  assert.equal(packets.at(-1).profession, 'tanner');
+-  assert.equal(packets.at(-1).pose, 'forge');
+-  const tannerAtForge = await world.handle(ctx, 'tannerWorkshopSnapshot', {});
+-  assert.equal(tannerAtForge.ok, true);
+-  assert.ok(tannerAtForge.recipes.length > 0);
++  assert.equal(packets.length, packetsBeforeWrongStation, 'o Curtidor não abre oficina na forja');
+ 
+-  // 2. Activating Forge opens Blacksmith and allows forgeWorkshopAction begin + strike/bellows + cancel + close
+   career = 'blacksmith';
++  assert.equal(mp.onActivate(tanFurnId, actorId), false);
++  await new Promise(r => setImmediate(r));
++  assert.equal(packets.length, packetsBeforeWrongStation, 'o Ferreiro não abre oficina no curtume');
++
++  rank = 'novice'; packets.length = 0;
++  // 2. Activating Forge opens Blacksmith and allows forgeWorkshopAction begin + strike/bellows + cancel + close
+   assert.equal(mp.onActivate(furnaceFurnId, actorId), false);
+   await new Promise(r => setImmediate(r));
+   assert.equal(packets.at(-1).profession, 'blacksmith');
+@@ -388,6 +431,16 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   const forgeSnap = await world.handle(ctx, 'craftingWorkshopSnapshot', { profession: 'blacksmith' });
+   assert.equal(forgeSnap.ok, true);
+   assert.ok(forgeSnap.workshopId);
++  let allForge = [...forgeSnap.recipes], pageOffset = forgeSnap.nextOffset;
++  while (pageOffset != null) {
++    const page = await world.handle(ctx, 'craftingWorkshopSnapshot', {profession:'blacksmith', offset:pageOffset, workshopId:forgeSnap.workshopId});
++    allForge.push(...page.recipes); pageOffset = page.nextOffset;
++  }
++  const native = packets.filter(p => p.customPacketType === 'aetheriusProfessionNative').flatMap(p => p.recipes);
++  const cefAvailable = allForge.filter(r => r.requiredRank === 'novice');
++  assert.deepEqual(native.map(r => r.id).sort(), cefAvailable.map(r => r.id).sort());
++  console.log('PARITY novice native sent=' + native.length + ' cef available=' + cefAvailable.length + ' cef total=' + allForge.length);
++  rank = 'master';
+   const firstForgeRecipe = forgeSnap.recipes[0];
+   await assert.rejects(world.handle(ctx, 'forgeWorkshopAction', {
+     workshopId: forgeSnap.workshopId, action: 'begin', recipeId: firstForgeRecipe.id,
+@@ -425,7 +478,7 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   await new Promise(r => setImmediate(r));
+   assert.equal(packets.length, before);
+ 
+-  // 3. Cookpot session paginates cleanly and supports previewToken
++  // 3. Cookpot session paginates cleanly (Northstar: workshopPreviewToken removido)
+   career = 'cook';
+   assert.equal(mp.onActivate(cookFurnId, actorId), false);
+   await new Promise(r => setImmediate(r));
+@@ -441,9 +494,7 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   } while (offset !== null);
+   assert.ok(allCook.length >= 60);
+ 
+-  const preview = await world.handle(ctx, 'workshopPreviewToken', { profession: 'cook', recipeId: allCook[0].id });
+-  assert.equal(preview.ok, true);
+-  assert.match(preview.previewToken, /^native-preview:[0-9a-f]{8}$/);
++  await assert.rejects(() => world.handle(ctx, 'workshopPreviewToken', { profession: 'cook', recipeId: allCook[0].id }));
+ 
+   // 4. Tailor mold failure charges RuinsLinenPile01 without advancing stage and returns retry workflow
+   career = 'tailor';
+@@ -451,6 +502,10 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   await new Promise(r => setImmediate(r));
+   const tailorSnap = await world.handle(ctx, 'craftingWorkshopSnapshot', { profession: 'tailor' });
+   stockRecipe(tailorSnap.recipes[0].id);
++  const linenEntry = mock.invMap.get(actorId).entries.find(e => e.baseId === mock.keyToId.get('Skyrim.esm|034CD6'));
++  const linenSaved = linenEntry.count; linenEntry.count = 0;
++  await assert.rejects(world.handle(ctx, 'craftingWorkshopBegin', { profession: 'tailor', recipeId: tailorSnap.recipes[0].id }), e => e.code === 'TAILOR_PREPARATION_MISSING' && /panos de linho/.test(e.publicMessage));
++  linenEntry.count = linenSaved;
+   const tailorBegin = await world.handle(ctx, 'craftingWorkshopBegin', { profession: 'tailor', recipeId: tailorSnap.recipes[0].id });
+   assert.equal(tailorBegin.ok, true);
+   assert.equal(tailorBegin.workflow.stage, 'SPREAD_CLOTH');
+@@ -472,5 +527,117 @@ test('createWorld handles shared Tanning Rack (tanner + tailor), paginated snaps
+   const linenAfter = mock.invMap.get(actorId).entries.find(e => e.baseId === linenId).count;
+   assert.equal(linenBefore - linenAfter, 1);
+ 
++  // A forja compartilhada abre a profissão selecionada; preparo é adicional aos ingredientes.
++  career = 'artificer'; clock += 11000;
++  assert.equal(mp.onActivate(furnaceFurnId, actorId), false);
++  await new Promise(r => setImmediate(r));
++  assert.equal(packets.at(-1).profession, 'artificer');
++  const artSnap = await world.handle(ctx, 'craftingWorkshopSnapshot', { profession: 'artificer' });
++  stockRecipe(artSnap.recipes[0].id);
++  const charcoalEntry = mock.invMap.get(actorId).entries.find(e => e.baseId === mock.keyToId.get('Skyrim.esm|033760'));
++  const charcoalSaved = charcoalEntry.count; charcoalEntry.count = 0;
++  await assert.rejects(world.handle(ctx, 'craftingWorkshopBegin', { profession: 'artificer', recipeId: artSnap.recipes[0].id }), e => e.code === 'ARTIFICER_PREPARATION_MISSING' && /carvão/.test(e.publicMessage));
++  charcoalEntry.count = charcoalSaved;
++  const artBegin = await world.handle(ctx, 'craftingWorkshopBegin', { profession: 'artificer', recipeId: artSnap.recipes[0].id });
++  assert.equal(artBegin.workflow.stage, 'PREPARE_BENCH');
++  const artAdvance = await world.handle(ctx, 'craftingWorkshopAdvance', { profession: 'artificer', expectedStage: 'PREPARE_BENCH' });
++  assert.equal(artAdvance.workflow.stage, 'ENGRAVE_DESIGN');
++  console.log('BEGIN/ADVANCE tailor and artificer: missing preparation rejected; supplied preparation advances');
++
++  // Receita real do catálogo: 1 couro -> 2 ataduras.
++  const leatherKey = 'Skyrim.esm|0DB5D2';
++  assert.ok(mock.keyToId.has(leatherKey), 'couro disponível no mock');
++  const bandage = [...world.catalog.recipes.values()].find(r => r.profession === 'tailor' && r.output.key === 'Skyrim.esm|034CD6');
++  assert.ok(bandage); assert.equal(bandage.requiredRank, 'novice'); assert.equal(bandage.output.count, 2);
++  assert.deepEqual(bandage.inputs.map(i => [i.key, i.count]), [[leatherKey, 1]]);
++  career = 'tailor'; rank = 'novice'; clock += 11000;
++  assert.equal(mp.onActivate(tanFurnId, actorId), false);
++  await new Promise(r => setImmediate(r));
++  const entries = mock.invMap.get(actorId).entries;
++  entries.find(e => e.baseId === linenId).count = 0;
++  let leather = entries.find(e => e.baseId === mock.keyToId.get(leatherKey));
++  if (!leather) { leather = { baseId: mock.keyToId.get(leatherKey), count: 1 }; entries.push(leather); } else leather.count = 1;
++  let page = await world.handle(ctx, 'craftingWorkshopSnapshot', { profession: 'tailor' });
++  while (!page.recipes.some(r => r.id === bandage.recipeId) && page.nextOffset != null) page = await world.handle(ctx, 'craftingWorkshopSnapshot', { profession: 'tailor', offset: page.nextOffset, workshopId: page.workshopId });
++  assert.deepEqual(page.recipes.find(r => r.id === bandage.recipeId).preparation, { owned: 0, count: 2, exempt: true });
++  leather.count = 0;
++  await assert.rejects(world.handle(ctx, 'craftingWorkshopBegin', { profession: 'tailor', recipeId: bandage.recipeId }), e => e.code === 'MATERIALS_MISSING');
++  leather.count = 1;
++  let step = await world.handle(ctx, 'craftingWorkshopBegin', { profession: 'tailor', recipeId: bandage.recipeId });
++  assert.equal(step.workflow.traceMaterialExempt, true);
++  step = await world.handle(ctx, 'craftingWorkshopAdvance', { profession: 'tailor', expectedStage: 'SPREAD_CLOTH' });
++  clock += 11000;
++  step = await world.handle(ctx, 'craftingWorkshopInput', { profession: 'tailor', expectedStage: 'MARK_PATTERN', action: 'mold', path: [{ x: 0.9, y: 0.9, t: 0 }, { x: 0.9, y: 0.9, t: 500 }] });
++  assert.equal(step.code, 'INVALID_MOLD_TRACE'); assert.equal(step.workflow.attempt, 2);
++  const contour = step.workflow.challenge.target, path = [];
++  for (let i = 0; i < contour.length - 1; i++) for (let j = 0; j < 10; j++) {
++    const t = j / 10, a = contour[i], b = contour[i + 1];
++    path.push({ x: a[0] + (b[0] - a[0]) * t, y: a[1] + (b[1] - a[1]) * t });
++  }
++  path.push({ x: contour.at(-1)[0], y: contour.at(-1)[1] });
++  path.forEach((point, i) => { point.t = Math.round(i * 12000 / (path.length - 1)); });
++  clock += 13000;
++  step = await world.handle(ctx, 'craftingWorkshopInput', { profession: 'tailor', expectedStage: 'MARK_PATTERN', action: 'mold', path });
++  assert.equal(step.workflow.stage, 'STITCH_SEAMS');
++  while (step.workflow.stage === 'STITCH_SEAMS') {
++    clock = step.workflow.challenge.windowStartedAt + step.workflow.challenge.targetDelayMs;
++    step = await world.handle(ctx, 'craftingWorkshopInput', { profession: 'tailor', expectedStage: 'STITCH_SEAMS', action: 'stitch' });
++  }
++  const challenge = step.workflow.challenge;
++  const clicks = challenge.targets.map((p, i) => ({ x: p.x, y: p.y, t: i * challenge.minGapMs }));
++  clock += clicks.at(-1).t + 100;
++  step = await world.handle(ctx, 'craftingWorkshopInput', { profession: 'tailor', expectedStage: 'HEM', action: 'hem', clicks });
++  assert.equal(step.workflow.stage, 'FINAL_COMMIT');
++  settleCraft = true;
++  const done = await world.handle(ctx, 'craftingWorkshopCraft', { profession: 'tailor', recipeId: bandage.recipeId, workflowId: step.workflow.workflowId });
++  assert.equal(done.ok, true);
++  assert.equal(mock.invMap.get(actorId).entries.find(e => e.baseId === linenId).count, 2);
++  assert.equal(mock.invMap.get(actorId).entries.find(e => e.baseId === mock.keyToId.get(leatherKey))?.count || 0, 0);
++  settleCraft = false;
++  console.log('BANDAGE zero linen: retry, full workflow, 1 leather consumed and 2 linen received');
++
++  // Compara IDs nativos com o snapshot da mesma estação e profissão, no grau Novato.
++  for (const [prof, target] of [['blacksmith', furnaceFurnId], ['artificer', furnaceFurnId],
++    ['tanner', tanFurnId], ['tailor', tanFurnId], ['cook', mock.potFurnId], ['cook', mock.ovenFurnId], ['cook', mock.millFurnId]]) {
++    for (const currentRank of ['novice', 'apprentice', 'adept', 'expert', 'master']) {
++    career = prof; rank = currentRank; clock += 11000; packets.length = 0;
++    assert.equal(mp.onActivate(target, actorId), false);
++    await new Promise(r => setImmediate(r));
++    const nativePackets = packets.filter(p => p.customPacketType === 'aetheriusProfessionNative');
++    assert.ok(nativePackets.length, 'faltou catálogo nativo para ' + prof + ' / ' + target);
++    assert.ok(nativePackets.every(p => p.profession === prof));
++    const ids = nativePackets.flatMap(p => p.recipes.map(r => r.id)).sort();
++    if (prof === 'artificer' || prof === 'blacksmith') {
++      const pickaxes = nativePackets.flatMap(p => p.recipes).filter(r => r.out[0] === 'Skyrim.esm|0E3C16');
++      assert.equal(pickaxes.length, 1, `${prof} must show one standard pickaxe`);
++      assert.equal(pickaxes[0].id, `${prof}.iron.pickaxe`);
++    }
++    if (prof === 'artificer') {
++      for (const id of ['artificer.iron.pickaxe', 'artificer.tool.ssdrocksplinter-pickaxe', 'artificer.tool.pitchfork001', 'artificer.tool.pitchfork002', 'artificer.bag.alchemist-satchel', 'artificer.torch.torch01']) assert.ok(ids.includes(id), id);
++      assert.equal(new Set(ids).size, ids.length);
++      assert.ok(!ids.includes('blacksmith.iron.pickaxe'));
++    }
++    if (prof === 'blacksmith') {
++      assert.ok(ids.includes('blacksmith.iron.pickaxe'));
++      assert.ok(!ids.includes('artificer.iron.pickaxe'));
++      assert.equal(new Set(ids).size, ids.length);
++    }
++    // Decisão do dev (29/11): picareta nórdica só no Ferreiro Mestre.
++    const nordPickaxes = ['blacksmith.tool.dlc2-ancient-nord-pickaxe', 'blacksmith.tool.dlc2-rr03-nord-pickaxe'];
++    assert.ok(!ids.some(id => id.startsWith('artificer.tool.dlc2-')), `${prof}/${rank}: Artífice sem picareta nórdica`);
++    if (prof === 'blacksmith') for (const id of nordPickaxes) assert.equal(ids.includes(id), rank === 'master', `${id} só no Mestre (${rank})`);
++    if (prof === 'tailor') assert.ok(ids.includes('tailor.material.ruins-linen-pile'));
++    const action = prof === 'tanner' ? 'tannerWorkshopSnapshot' : 'craftingWorkshopSnapshot';
++    let off, snapIds = [], ws;
++    do {
++      const payload = { ...(prof === 'tanner' ? {} : {profession:prof}), ...(off === undefined ? {} : {offset:off,workshopId:ws}) };
++      const page = await world.handle(ctx, action, payload); ws = page.workshopId;
++      snapIds.push(...page.recipes.filter(r => ['novice', 'apprentice', 'adept', 'expert', 'master'].indexOf(r.requiredRank) <= ['novice', 'apprentice', 'adept', 'expert', 'master'].indexOf(rank)).map(r => r.id)); off = page.nextOffset;
++    } while (off != null);
++    assert.deepEqual(ids, snapIds.sort());
++    console.log('PARITY '+prof+' rank='+rank+' station='+target+' native='+ids.length+' cef='+snapIds.length);
++    }
++  }
++
+   await world.stop();
+ });
+

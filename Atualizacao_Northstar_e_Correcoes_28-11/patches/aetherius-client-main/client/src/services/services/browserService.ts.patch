@@ -1,0 +1,227 @@
+diff --git a/client/src/services/services/browserService.ts b/client/src/services/services/browserService.ts
+--- a/client/src/services/services/browserService.ts
++++ b/client/src/services/services/browserService.ts
+@@ -12,31 +12,23 @@ const VISIBILITY_CHECK_MS = 500;
+ const GAME_TICK_MS = 500;
+ // Aetherius (06/11): o update do SP para quando o jogo pausa (carregamento, menus que pausam); o tick continua.
+ const UPDATE_STALL_MS = 250;
+-const MERIDIAN_FOCUS_MENU = "MeridianUI_FocusMenu";
+-const FOCUS_STUCK_MS = 1500;
+ const unfocusEventString = `window.dispatchEvent(new CustomEvent('skymp5-client:browserUnfocused', {}))`;
+ const focusEventString = `window.dispatchEvent(new CustomEvent('skymp5-client:browserFocused', {}))`;
+ 
+ export class BrowserService extends ClientListener {
+-  private aetheriusUiFocused = false;
++  private hostForcesVisibility = false;
++  private frontPageId?: string;
++
++  private get aetheriusUiFocused() { return this.sp.storage.aetheriusUiFocused === true; }
+   constructor(private sp: Sp, private controller: CombinedController) {
+     super();
+ 
+     this.setBrowserVisible(false);
+ 
+     this.controller.emitter.on("queryKeyCodeBindings", (e) => this.onQueryKeyCodeBindings(e));
+-    this.controller.emitter.on("aetheriusUiFocusChanged", focused => {
+-      if (focused === this.aetheriusUiFocused) return;
+-      this.aetheriusUiFocused = focused;
+-      if (focused) {
+-        this.sp.browser.setFocused(false);
+-        this.setBrowserVisible(false);
+-      } else {
+-        this.focusMenuClosedSince = 0;
+-        // Volta a mostrar pelo estado do próprio client (menus, F2), não pelo isVisible() de quando a UI
+-        // pegou o foco: se naquele instante o navegador estava escondido, o HUD não voltava mais.
+-        if (this.badMenusOpen.size === 0 && !this.userHidden) this.setBrowserVisible(true);
+-      }
++    this.controller.emitter.on("aetheriusHostVisibilityChanged", visible => {
++      this.hostForcesVisibility = visible;
++      this.setBrowserVisible(!this.userHidden && this.badMenusOpen.size === 0 && this.hudOpen);
+     });
+     this.controller.once("update", () => this.onceUpdate());
+     this.controller.on("browserMessage", (e) => this.onBrowserMessage(e));
+@@ -50,14 +42,10 @@ export class BrowserService extends ClientListener {
+ 
+   // TODO: keycodes should be configurable
+   private onQueryKeyCodeBindings(e: QueryKeyCodeBindings) {
+-    if (this.aetheriusUiFocused) return;
+-    // Focused Meridian shortcuts arrive via the DOM bridge. Do not toggle
+-    // them a second time via the game's physical keyboard query.
+-    const backend = (this.sp.browser as any).getBackend?.();
++    if (this.aetheriusUiFocused || this.sp.browser.isFocused()) return;
+     this.domOwnedKeys.forEach(key => {
+       if (!e.isDown([key])) this.domOwnedKeys.delete(key);
+     });
+-    if (backend?.name === "meridian" && this.sp.browser.isFocused()) return;
+     const isDown = (key: DxScanCode) => !this.domOwnedKeys.has(key) && e.isDown([key]);
+     if (isDown(DxScanCode.F1)) {
+       FormView.isDisplayingNicknames = !FormView.isDisplayingNicknames;
+@@ -68,15 +56,8 @@ export class BrowserService extends ClientListener {
+       this.sp.browser.setFocused(newState);
+     }
+     // Enter dava foco ao navegador para o chat do SkyMP, que está desligado no
+-    // index.html desde 27/08: só abria o menu de foco do Meridian e o jogo
++    // index.html desde 27/08: só capturava o foco do navegador e o jogo
+     // escondia a HUD. F6 continua dando foco quando for preciso.
+-    // AETHERIUS_ADMIN_PANEL
+-    // F7 is edge-triggered by pollAdminKey, independent of other keys (painel 2026.11.05.2).
+-    if (isDown(DxScanCode.Escape)) {
+-      if (this.sp.browser.isFocused()) {
+-        this.sp.browser.setFocused(false);
+-      }
+-    }
+   }
+ 
+   private adminF7Down = false;
+@@ -88,15 +69,13 @@ export class BrowserService extends ClientListener {
+     this.adminF7Down = down;
+     // Release also reaches the UI when focus or menus changed while held.
+     if (!down) { this.sp.browser.executeJavaScript("window.AetheriusAdmin?.handleF7?.(false)"); return; }
+-    const backend = (this.sp.browser as any).getBackend?.();
+     // Aetherius (19/11): diagnóstico do painel ADM sumindo depois do editor de aparência: cada F7 nos
+     // 15 min seguintes (e todo F7 ignorado) vai para logs/diagnostico/painel-adm/ com o motivo.
+     const ignoredBy = this.aetheriusUiFocused ? "aetherius-ui-focada" : this.badMenusOpen.size !== 0 ? "menu-bloqueando"
+-      : backend?.name === "meridian" && this.sp.browser.isFocused() ? "navegador-focado" : null;
++      : this.sp.browser.isFocused() ? "navegador-focado" : null;
+     if (ignoredBy || adminDiagActive()) {
+       try {
+-        diag("painel-adm", "client.f7", { ignoredBy, badMenus: Array.from(this.badMenusOpen), backend: backend?.name ?? null,
+-          focused: this.sp.browser.isFocused(), focusRequested: backend?.focusRequested ?? null, visible: this.sp.browser.isVisible?.() ?? null,
++        diag("painel-adm", "client.f7", { ignoredBy, badMenus: Array.from(this.badMenusOpen), focused: this.sp.browser.isFocused(), visible: this.sp.browser.isVisible?.() ?? null,
+           userHidden: this.userHidden, menusReallyOpen: Array.from(this.badMenusOpen).filter(m => this.sp.Ui.isMenuOpen(m)) });
+         // A página responde se o painel existe e em que estado está (browserMessage 'aetherius::diag').
+         if (!ignoredBy) this.sp.browser.executeJavaScript("(function(){function send(when){try{var a=window.AetheriusAdmin;window.skyrimPlatform&&window.skyrimPlatform.sendMessage('aetherius::diag','painel-adm',JSON.stringify({when:when,hasAdmin:!!a,hasF7:!!(a&&a.handleF7),state:a&&a.diag?a.diag():null,url:String(location.href).slice(0,120)}))}catch(e){}}send('antes');setTimeout(function(){send('depois')},1500)})()");
+@@ -121,11 +100,19 @@ export class BrowserService extends ClientListener {
+     if (this.aetheriusUiFocused && e.arguments[0] === "aetherius::browser-shortcut") return;
+ 
+     if (e.arguments[0] === onFrontLoadedEventKey) {
+-      this.controller.emitter.emit("browserWindowLoaded", {});
+-      // A página recarregada não sabe se o navegador está escondido: reenvia o estado.
+-      if (this.browserHiddenSent !== undefined) this.sp.browser.executeJavaScript(`window.__aetheriusBrowserHidden?.(${this.browserHiddenSent})`);
+-      // Atalhos remapeados no launcher: dicas do SkySocial e o F7 tratado pela página do painel.
+-      this.sp.browser.executeJavaScript(keybindPageScript());
++      const pageId = e.arguments[1];
++      const tracked = typeof pageId === "string" && pageId.length <= 64;
++      if (!tracked || this.frontPageId !== pageId) {
++        this.controller.emitter.emit("browserWindowLoaded", {});
++        // A página recarregada não sabe se o navegador está escondido: reenvia o estado.
++        if (this.browserHiddenSent !== undefined) this.sp.browser.executeJavaScript(`window.__aetheriusBrowserHidden?.(${this.browserHiddenSent})`);
++        // Atalhos remapeados no launcher: dicas do SkySocial e o F7 tratado pela página do painel.
++        this.sp.browser.executeJavaScript(keybindPageScript());
++      }
++      if (tracked) {
++        this.frontPageId = pageId;
++        this.sp.browser.executeJavaScript(`window.__aetheriusFrontLoadedAck?.(${JSON.stringify(pageId)})`);
++      }
+     }
+     if (e.arguments[0] === "aetherius::browser-shortcut") {
+       const key = ({ F1: DxScanCode.F1, F2: DxScanCode.F2, F6: DxScanCode.F6, Escape: DxScanCode.Escape } as Record<string, DxScanCode>)[e.arguments[1] as string];
+@@ -151,15 +138,8 @@ export class BrowserService extends ClientListener {
+       this.lastActualFocus = focused;
+       this.sp.browser.executeJavaScript(focused ? focusEventString : unfocusEventString);
+     }
+-    const backend = (this.sp.browser as any).getBackend?.();
+-    const blocked = backend?.name === "meridian" && backend.focusRequested && !focused;
+-    if (!!blocked !== this.lastFocusBlocked) {
+-      this.lastFocusBlocked = !!blocked;
+-      this.sp.browser.executeJavaScript(`window.__aetheriusFocusUnavailable?.(${!!blocked});`);
+-    }
+   }
+   private lastActualFocus = false;
+-  private lastFocusBlocked = false;
+   private lastGameTick = 0;
+   // Keep ownership until a keyboard query observes release, including when
+   // the DOM shortcut relinquishes focus before the physical query arrives.
+@@ -172,32 +152,21 @@ export class BrowserService extends ClientListener {
+     const now = Date.now();
+     if (now - this.lastVisibilityCheck < VISIBILITY_CHECK_MS) return;
+     this.lastVisibilityCheck = now;
+-    this.meridianFocusMenuOpen = this.sp.Ui.isMenuOpen(MERIDIAN_FOCUS_MENU);
+     this.badMenusOpen.forEach(menu => { if (!this.sp.Ui.isMenuOpen(menu)) this.badMenusOpen.delete(menu); });
+-    // Aetherius (09/11): a UI CORE com foco sempre tem o MeridianUI_FocusMenu aberto. Se ele está fechado há
+-    // um tempo e o client ainda acha que a UI tem foco, o aviso de foco solto se perdeu: libera o HUD.
+-    if (this.aetheriusUiFocused && !this.meridianFocusMenuOpen) {
+-      if (!this.focusMenuClosedSince) this.focusMenuClosedSince = now;
+-      else if (now - this.focusMenuClosedSince >= FOCUS_STUCK_MS) {
+-        this.sp.printConsole("Aetherius: foco da UI preso sem MeridianUI_FocusMenu, HUD liberado");
+-        this.focusMenuClosedSince = 0;
+-        this.aetheriusUiFocused = false;
+-      }
+-    } else this.focusMenuClosedSince = 0;
+     if (this.aetheriusUiFocused || this.userHidden || this.badMenusOpen.size > 0) return;
+-    // browserShown é o estado que a página do HUD recebe; isVisible() do Meridian pode não refletir ele.
+-    if ((!this.browserShown || !this.sp.browser.isVisible()) && this.sp.Ui.isMenuOpen(Menu.HUD)) this.setBrowserVisible(true);
++    this.hudOpen = this.sp.Ui.isMenuOpen(Menu.HUD);
++    if ((!this.browserShown || !this.sp.browser.isVisible()) && this.hudOpen) this.setBrowserVisible(true);
+   }
+-  private focusMenuClosedSince = 0;
++  private hudOpen = false;
+   private lastVisibilityCheck = 0;
+   private userHidden = false;
+ 
+   private onMenuOpen(e: MenuOpenEvent) {
+-    if (e.name === MERIDIAN_FOCUS_MENU) this.meridianFocusMenuOpen = true;
+     if (this.isBadMenu(e.name)) {
+-      this.setBrowserVisible(false);
+       this.badMenusOpen.add(e.name);
++      this.setBrowserVisible(false);
+     } else if (e.name === Menu.HUD) {
++      this.hudOpen = true;
+       // Aetherius (06/11): o HUD Menu abre ainda durante o Loading Menu; mostrar aqui punha o HUD de
+       // sobrevivência por cima da tela de carregamento. Só sem menu que esconda o navegador.
+       this.badMenusOpen.forEach(menu => { if (!this.sp.Ui.isMenuOpen(menu)) this.badMenusOpen.delete(menu); });
+@@ -206,32 +175,21 @@ export class BrowserService extends ClientListener {
+   }
+ 
+   private onMenuClose(e: MenuCloseEvent) {
+-    if (e.name === MERIDIAN_FOCUS_MENU) this.meridianFocusMenuOpen = false;
+     if (this.badMenusOpen.delete(e.name)) {
+       if (this.badMenusOpen.size === 0) {
+-        if (!this.aetheriusUiFocused) this.setBrowserVisible(true);
++        if (!this.aetheriusUiFocused && !this.userHidden) this.setBrowserVisible(true);
+       }
+     }
+ 
+     if (e.name === Menu.HUD) {
++      this.hudOpen = false;
+       this.setBrowserVisible(false);
+     }
+   }
+ 
+-  // Aetherius (06/11): com o navegador do SkyMP numa view do Meridian, setVisible(false) não escondia o HUD
+-  // de sobrevivência (index.html). A página é avisada e esconde o HUD por CSS (window.__aetheriusBrowserHidden).
+-  // A decisão roda no tick SEM funções do jogo: no tick, Ui.isMenuOpen lança "can't be called in this context",
+-  // e menuOpen/menuClose só chegam no próximo update (que para durante o carregamento e menus que pausam).
+-  // Esconde quando: o client escondeu o navegador (menus da lista, HUD Menu fechado), F2, UI CORE com foco
+-  // (MeridianUI_FocusMenu aberto e o foco não é do próprio navegador, p.ex. painel F7) ou o update parou.
+   private browserHiddenSent: boolean | undefined;
+   private browserShown = false;
+-  private meridianFocusMenuOpen = false;
+   private lastUpdateAt = 0;
+-  // Aetherius (13/11): F2 alterna pelo estado do próprio client. Antes lia browser.isVisible(), que no
+-  // Meridian não acompanha o setVisible: depois de esconder, o segundo F2 escondia de novo e o HUD de
+-  // sobrevivência (e as barras de vida/magia/vigor) não voltava mais. O atalho vindo da página também
+-  // escondia sempre, sem alternar.
+   private toggleUserHidden() {
+     this.userHidden = !this.userHidden;
+     if (this.userHidden) this.setBrowserVisible(false);
+@@ -241,7 +199,7 @@ export class BrowserService extends ClientListener {
+ 
+   private setBrowserVisible(visible: boolean) {
+     this.browserShown = visible;
+-    this.sp.browser.setVisible(visible);
++    this.sp.browser.setVisible(visible || this.hostForcesVisibility);
+     this.syncHudHidden(true);
+   }
+ 
+@@ -250,9 +208,7 @@ export class BrowserService extends ClientListener {
+     const now = Date.now();
+     if (!force && now - this.lastHudPollAt < 50) return;
+     this.lastHudPollAt = now;
+-    const ownFocus = this.sp.browser.isFocused();
+     const hidden = !this.browserShown || this.userHidden || this.aetheriusUiFocused || this.badMenusOpen.size > 0
+-      || (this.meridianFocusMenuOpen && !ownFocus)
+       || now - this.lastUpdateAt > UPDATE_STALL_MS;
+     if (this.browserHiddenSent === hidden) return;
+     this.browserHiddenSent = hidden;
+

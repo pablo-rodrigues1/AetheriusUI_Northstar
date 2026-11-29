@@ -1,0 +1,269 @@
+diff --git a/client/ui-core/frontend/shell.js b/client/ui-core/frontend/shell.js
+--- a/client/ui-core/frontend/shell.js
++++ b/client/ui-core/frontend/shell.js
+@@ -33,6 +33,12 @@
+   const workspaceRoute = document.getElementById('workspace-route');
+   const moduleContent = document.getElementById('module-content');
+   const serverStatus = document.getElementById('server-status');
++  // Aetherius (27/11): barra lateral com todos os destinos (substitui o radial). A UI abre direto no
++  // último menu usado; ESC/TAB fecham. Dentro do Skyrim Platform a página é um iframe: o foco da
++  // janela não diz nada sobre o foco da UI, quem manda é a bridge (nativeFocusChanged).
++  const shellNav = document.getElementById('shell-nav');
++  const hosted = window.parent !== window;
++  let lastModuleId = 'character';
+   let state = { kind: 'gameplay', selectedId: null };
+   let sessionId = null;
+   let serverNavigation = null;
+@@ -41,22 +47,12 @@
+   let transition = Promise.resolve();
+   let focusRequest = false;
+   let hoveredId = null;
+-  let disposeInputScope = null;
+   let radialExitAnimation = null;
+   let workspaceAnimation = null;
+   let lastTabAt = 0;
+   // Aetherius: o cliente trava o menu enquanto o personagem não pode usá-lo (ferido ou
+   // espírito no SkyDeath); o TAB abre a página e ela devolve o foco na hora.
+   let lockedReason = null;
+-  // Aetherius (27/11): forma de fera (lobisomem/Lorde Vampiro). O bridge avisa ao abrir a UI. Só o
+-  // inventário e os feitiços ficam bloqueados (equipar por cima da forma); os favoritos, o mapa e o
+-  // resto do radial continuam liberados.
+-  let beastForm = false;
+-  const BEAST_BLOCKED = new Set(['inventory', 'spells']);
+-  const BEAST_FAVORITES = '/inventory/favorites';
+-  function beastBlocks(id, route) {
+-    return beastForm && BEAST_BLOCKED.has(id) && !(id === 'inventory' && route === BEAST_FAVORITES);
+-  }
+   // Aetherius: roda de gestos (tecla K, emotes/emotes.js). Estado próprio 'emotes', fora do
+   // radial; o cliente pede a abertura e a página pede o foco ao bridge como o TAB faria.
+   const emotesView = document.getElementById('aetherius-emotes');
+@@ -120,7 +116,7 @@
+     envelope.revision = envelope.revision === undefined ? (revisions.get(envelope.moduleId) || 0) : envelope.revision;
+     const json = encodeEnvelope(envelope);
+     if (typeof window.aetheriusUiSend !== 'function') {
+-      return Promise.reject(new Error('Bridge Meridian indisponível.'));
++      return Promise.reject(new Error('Bridge da UI indisponível.'));
+     }
+     window.aetheriusUiSend(json);
+     diagnostic('request sent', envelope.moduleId, envelope.correlationId);
+@@ -238,8 +234,7 @@
+     return Promise.resolve().then(function () { return active.unmount(); }).catch(function () { /* cleanup isolado */ });
+   }
+ 
+-  function isAvailable(id, route) {
+-    if (beastBlocks(id, route)) return false;
++  function isAvailable(id) {
+     if (!sessionId || !serverNavigation || serverNavigation.get(id)?.available !== true) return false;
+     const entry = modules.get(id);
+     if (!entry) return false;
+@@ -251,8 +246,7 @@
+     catch (_) { return false; }
+   }
+ 
+-  function availabilityReason(id, route) {
+-    if (beastBlocks(id, route)) return 'Indisponível na forma de fera.';
++  function availabilityReason(id) {
+     if (!sessionId) return 'Conecte-se ao servidor para acessar este destino.';
+     if (!serverNavigation) return 'Aguardando catálogo do servidor.';
+     if (serverNavigation.get(id)?.available !== true) return String(serverNavigation.get(id)?.reason || 'Sistema indisponível no servidor.').slice(0, 120);
+@@ -276,10 +270,42 @@
+   }
+ 
+   function refreshAvailability() {
++    renderRail();
+     renderNodes();
+   }
+ 
++  function renderRail() {
++    if (!shellNav) return;
++    const current = state.kind === 'workspace' ? state.moduleId : null;
++    NAV.forEach(function (item) {
++      let node = shellNav.querySelector('[data-module-id="' + item.id + '"]');
++      if (!node) {
++        node = document.createElement('button');
++        node.type = 'button';
++        node.className = 'rail-item';
++        node.dataset.moduleId = item.id;
++        node.innerHTML = '<svg class="rail-icon" aria-hidden="true"><use href="#nav-' + item.icon + '"></use></svg><span class="rail-label"></span>';
++        node.addEventListener('click', function () { openModule(item.id); });
++        shellNav.appendChild(node);
++      }
++      const available = isAvailable(item.id);
++      node.querySelector('.rail-label').textContent = item.label.charAt(0) + item.label.slice(1).toLowerCase();
++      node.classList.toggle('is-active', item.id === current);
++      node.classList.toggle('is-unavailable', !available);
++      node.setAttribute('aria-current', item.id === current ? 'page' : 'false');
++      node.setAttribute('aria-disabled', String(!available));
++      node.title = available ? item.label : availabilityReason(item.id);
++    });
++  }
++
++  function firstAvailableModule() {
++    if (isAvailable(lastModuleId)) return lastModuleId;
++    const found = NAV.find(function (item) { return isAvailable(item.id) && !(modules.get(item.id) && typeof modules.get(item.id).definition.activate === 'function'); });
++    return found ? found.id : null;
++  }
++
+   function renderNodes() {
++    renderRail();
+     const width = radialItems.clientWidth;
+     const height = radialItems.clientHeight;
+     if (!width || !height) return;
+@@ -336,6 +362,14 @@
+   let directWorkspace = false;
+ 
+   function setState(next) {
++    // Sem radial: abrir a UI cai direto no último menu usado (ou no primeiro disponível).
++    if (next.kind === 'radial') {
++      const id = firstAvailableModule();
++      const descriptor = id && NAV.find(function (item) { return item.id === id; });
++      if (descriptor && modules.get(id) && typeof modules.get(id).definition.activate !== 'function') next = { kind: 'workspace', moduleId: id, route: descriptor.route };
++      else next = { kind: 'workspace', moduleId: 'character', route: '/character' };
++    }
++    if (next.kind === 'workspace') lastModuleId = next.moduleId;
+     const previous = state;
+     if (next.kind !== 'workspace' || next.moduleId !== previous.moduleId) directWorkspace = false;
+     if (next.kind !== 'radial') modules.forEach(function (entry) { if (entry.activation) entry.activation.abort(); });
+@@ -411,22 +445,13 @@
+       }
+       headerTitle.textContent = 'ESCOLHA UM DESTINO';
+     }
+-    refreshControllerScope();
+-  }
+-
+-  function refreshControllerScope() {
+-    if (disposeInputScope) { disposeInputScope(); disposeInputScope = null; }
+-    const input = window.MeridianInput;
+-    if (state.kind === 'gameplay' || !input || input.version !== 1 || typeof input.attachNavigation !== 'function') return;
+-    const root = state.kind === 'workspace' ? workspace : state.kind === 'emotes' ? emotesView : state.kind === 'refine' ? refineView : state.kind === 'container' ? containerView : radial;
+-    const initialFocus = state.kind === 'workspace' ? document.getElementById('back-to-radial') : state.kind === 'emotes' ? emotesView.querySelector('button') : state.kind === 'refine' ? refineView : state.kind === 'container' ? containerView : document.getElementById('character-node');
+-    disposeInputScope = input.attachNavigation({ root: root, initialFocus: initialFocus, onBack: goBack });
++    renderRail();
+   }
+ 
+   function renderUnavailable(descriptor) {
+     const box = document.createElement('div');
+     box.className = 'unavailable-card';
+-    box.innerHTML = '<div class="unavailable-symbol"><svg aria-hidden="true"><use href="./icons/icons.svg#module"></use></svg></div><div class="unavailable-copy"><span class="eyebrow">SLOT RESERVADO</span><h2>Conteúdo indisponível</h2><p>Este destino tem uma posição estável no Aetherius UI. Instale um adapter compatível para conectar esta área.</p></div><span class="status-badge"><span class="status-dot"></span> INDISPONÍVEL</span>';
++    box.innerHTML = '<div class="unavailable-symbol"><svg aria-hidden="true"><use href="#module"></use></svg></div><div class="unavailable-copy"><span class="eyebrow">SLOT RESERVADO</span><h2>Conteúdo indisponível</h2><p>Este destino tem uma posição estável no Aetherius UI. Instale um adapter compatível para conectar esta área.</p></div><span class="status-badge"><span class="status-dot"></span> INDISPONÍVEL</span>';
+     moduleContent.appendChild(box);
+     if (descriptor && descriptor.id === 'shop') {
+       const hint = document.createElement('p');
+@@ -501,8 +526,8 @@
+ 
+   function openModule(id, requestedRoute) {
+     const descriptor = NAV.find(function (item) { return item.id === id; });
+-    if (!descriptor || !isAvailable(id, requestedRoute)) {
+-      announce(availabilityReason(id, requestedRoute));
++    if (!descriptor || !isAvailable(id)) {
++      announce(availabilityReason(id));
+       return;
+     }
+     const route = requestedRoute || descriptor.route;
+@@ -510,7 +535,7 @@
+     if (!routeIsSafe(route, descriptor.route) || (route !== descriptor.route && !entry.definition.subroutes.includes(route))) throw new Error('Rota não registrada.');
+     transition = transition.then(async function () {
+       if (typeof entry.definition.activate === 'function') {
+-        if (state.kind !== 'radial' || !isAvailable(id) || modules.get(id) !== entry) return;
++        if ((state.kind !== 'radial' && state.kind !== 'workspace') || !isAvailable(id) || modules.get(id) !== entry) return;
+         // Native visual destinations have no workspace or intermediate panel.
+         const controller = new AbortController();
+         entry.activation = controller;
+@@ -540,8 +565,8 @@
+   // workspace, nativeFocusChanged(true) não mostra o radial.
+   function openDirect(id, requestedRoute) {
+     const descriptor = NAV.find(function (item) { return item.id === id; });
+-    if (!descriptor || !isAvailable(id, requestedRoute)) {
+-      announce(availabilityReason(id, requestedRoute));
++    if (!descriptor || !isAvailable(id)) {
++      announce(availabilityReason(id));
+       return;
+     }
+     const route = requestedRoute || descriptor.route;
+@@ -607,7 +632,7 @@
+     if (state.kind === 'emotes') { closeEmotes(); return; }
+     if (state.kind === 'refine') { if (!window.AetheriusRefine || window.AetheriusRefine.requestClose()) closeRefine(); return; }
+     if (state.kind === 'container') { closeContainer(); return; }
+-    if (state.kind === 'workspace' && directWorkspace && toRadial !== true) {
++    if (state.kind === 'workspace') {
+       transition = transition.then(async function () {
+         if (state.kind !== 'workspace') return;
+         const entry = modules.get(state.moduleId);
+@@ -759,7 +784,7 @@
+     if (state.kind === 'emotes') { closeEmotes(); return; }
+     if (state.kind === 'refine') { goBack(); return; }
+     if (state.kind === 'container') { closeContainer(); return; }
+-    if (state.kind === 'workspace') goBack(true);
++    if (state.kind === 'workspace') goBack();
+     else if (state.kind === 'radial') {
+       setState({ kind: 'gameplay', selectedId: null });
+       requestNativeFocus(false);
+@@ -838,6 +863,8 @@
+       if (['blacksmith','cook','tanner','tailor','artificer','alchemist'].includes(packet.profession)) {
+         window.__aetheriusAlchemyPendingView = typeof packet.view === 'string' ? packet.view : '';
+         window.__aetheriusAlchemyPortable = Boolean(packet.portable);
++        // Northstar: receita escolhida no menu de criação nativo; a oficina abre com ela selecionada.
++        window.__aetheriusWorkshopPendingRecipe = typeof packet.recipeId === 'string' ? packet.recipeId : null;
+         Promise.resolve(openDirect('professions','/professions/'+packet.profession+'-workshop')).then(function () {
+           if (state.kind === 'workspace') requestNativeFocus(true);
+         });
+@@ -920,7 +947,7 @@
+ 
+   function isSourcePreview() {
+     const local = window.location.protocol === 'file:' || window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+-    return local && /\/frontend\/Data\/MeridianUI\/aetheriusui\/(?:index\.html)?$/i.test(window.location.pathname);
++    return local && /\/ui-core\/frontend\/(?:index\.html)?$/i.test(window.location.pathname);
+   }
+ 
+   function fixtureScriptPath(file) {
+@@ -1105,18 +1132,8 @@
+     toast: announce
+   });
+ 
+-  function setBeastForm(value) {
+-    beastForm = value === true;
+-    if (beastForm && state.kind === 'workspace' && beastBlocks(state.moduleId, state.route)) {
+-      setState({ kind: 'gameplay', selectedId: null });
+-      requestNativeFocus(false);
+-    }
+-    refreshAvailability();
+-  }
+-
+   function navigate(route) {
+     if (state.kind !== 'workspace' || !routeIsSafe(route, NAV.find(function (item) { return item.id === state.moduleId; }).route)) return;
+-    if (beastBlocks(state.moduleId, route)) { announce('Indisponível na forma de fera.'); return; }
+     state = { kind: 'workspace', moduleId: state.moduleId, route: route };
+     workspaceRoute.textContent = route;
+     reportInventoryPresence();
+@@ -1128,6 +1145,11 @@
+     catalog: NAV,
+     openModule: openModule,
+     openDirect: openDirect,
++    openFromTween: async function (id) {
++      if (!sessionId || lockedReason || !isAvailable(id)) return;
++      await openDirect(id);
++      if (state.kind === 'workspace' && state.moduleId === id) requestNativeFocus(true);
++    },
+     registerModule: registerModule,
+     unregisterModule: unregisterModule,
+     request: request,
+@@ -1135,7 +1157,6 @@
+     navigate: navigate,
+     components: components,
+     nativeFocusChanged: nativeFocusChanged,
+-    setBeastForm: setBeastForm,
+     nativeTab: handleTab,
+     closeEmotes: closeEmotes,
+     closeRefine: closeRefine,
+@@ -1148,8 +1169,8 @@
+   window.addEventListener('aetherius-ui-message', onBridgeMessage);
+   // CEF can focus its page during hidden initialization. The native Core owns
+   // visibility and starts the radial animation only after its focus is granted.
+-  if (window.location.protocol !== 'mod:') window.addEventListener('focus', onFocus);
+-  window.addEventListener('blur', onBlur);
++  if (!hosted) window.addEventListener('focus', onFocus);
++  if (!hosted) window.addEventListener('blur', onBlur);
+   window.addEventListener('resize', renderNodes);
+   document.getElementById('character-node').addEventListener('click', function () { openModule('character'); });
+   document.getElementById('close-shell').addEventListener('click', function () { if (state.kind === 'workspace') goBack(); else goBack(); });
+

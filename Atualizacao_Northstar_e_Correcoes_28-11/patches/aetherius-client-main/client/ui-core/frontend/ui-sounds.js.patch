@@ -1,0 +1,22 @@
+diff --git a/client/ui-core/frontend/ui-sounds.js b/client/ui-core/frontend/ui-sounds.js
+--- a/client/ui-core/frontend/ui-sounds.js
++++ b/client/ui-core/frontend/ui-sounds.js
+@@ -17,7 +17,7 @@
+    Além do clique: duplo clique, botão direito, troca em lista de seleção, barras deslizantes,
+    arrastar (refino, molde), roda do mouse que gira peça, envio de formulário e atalhos de
+    teclado que a tela usou (ESC, TAB, setas, Enter, letras: só toca se a tela tratou a tecla).
+-   Vale para a UI Meridian (aetheriusUiSend), a criação de personagem (aetheriusChargen) e o
++   Vale para a UI Core (aetheriusUiSend), a criação de personagem (aetheriusChargen) e o
+    navegador do SkyMP (skyrimPlatform.sendMessage).
+    Para escolher o som de um elemento: data-sound="<tipo>" (ou "none" para nenhum).
+    O mesmo texto vive em client/src/services/services/uiSoundScript.ts (o teste confere). */
+@@ -225,7 +225,7 @@
+ 
+   // Atalhos de teclado. Fica no fim da propagação (window, sem captura) e só toca quando a tela
+   // tratou a tecla (preventDefault): ESC/Backspace voltam, TAB troca, setas andam, o resto age.
+-  // Letras só nas nossas telas (UI Meridian, criação): no navegador do SkyMP o chat pode segurar
++  // Letras só nas nossas telas (UI Core, criação): no navegador do SkyMP o chat pode segurar
+   // teclas e não queremos barulho a cada letra.
+   window.addEventListener('keydown', function (event) {
+     if (!event.defaultPrevented || event.repeat || event.ctrlKey || event.altKey || event.metaKey) return;
+

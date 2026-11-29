@@ -1,0 +1,23 @@
+{
+  "id": "volkihar",
+  "name": "$VOLKIHAR",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DLC1VQ02", "stage": 180 }
+      ],
+      "maleTitle": "$COURTIER",
+      "femaleTitle": "$COURTIERESS"
+    },
+		{
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DLC1VQ08", "stage": 200 }
+      ],
+      "maleTitle": "$LORD",
+      "femaleTitle": "$LADY"
+    }
+  ],
+	"gameFactionCheck":"DLC1VampireFaction"
+}

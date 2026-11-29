@@ -1,0 +1,9 @@
+{
+	"worldName":"OLENVELD",
+	"worldID":"0x3ADAB",
+	"mapRegion":"seaofghosts",
+	"plugin":"Olenveld.esp",
+	"description":"Olenveld is an island off the coast of Skyrim, colloquially known as the Island of Death. In favorable conditions, it lies a day's sail from Winterhold. Once Tiber Septim's personal graveyard, the island has since disappeared from maps.",
+	"symbol":27,
+	"priority": 100
+}

@@ -1,0 +1,14 @@
+{
+	"worldName":"KINGDOM OF NORTHPOINT",
+	"worldID":"0xC25F60",
+	"mapRegion":"highrock",
+	"plugin":"Northpoint.esp",
+	"description":"Northpoint is one of the nine historic Breton kingdoms of High Rock, located at the northeastern tip of Rivenspire. The kingdom is a winter wonderland filled with snow, plague, and mystery.",
+	"symbol":2,
+	"priority": 25,
+	"clouds":"sky/Northpoint.nif",	
+	"mapCenter": {
+    "x": -200000.0,
+    "y": -145000.0
+  }
+}

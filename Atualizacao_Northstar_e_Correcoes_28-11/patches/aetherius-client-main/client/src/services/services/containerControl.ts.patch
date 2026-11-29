@@ -1,0 +1,23 @@
+diff --git a/client/src/services/services/containerControl.ts b/client/src/services/services/containerControl.ts
+--- a/client/src/services/services/containerControl.ts
++++ b/client/src/services/services/containerControl.ts
+@@ -42,7 +42,7 @@ function categoryOf(form: Form): string {
+ }
+ 
+ type Session = { localId: number; remoteId: number; isActor: boolean; openedAt: number; requested: boolean; cellId: number };
+-type Item = { id: number; name: string; count: number; category: string; weight: number; value: number; worn: boolean; previewToken: string };
++type Item = { id: number; name: string; count: number; category: string; weight: number; value: number; worn: boolean };
+ 
+ export class ContainerControl {
+   private current: Session | null = null;
+@@ -222,9 +222,6 @@ export class ContainerControl {
+         id: entry.baseId, name: form.getName() || name, count: entry.count,
+         category: categoryOf(form), weight: Math.round(form.getWeight() * 100) / 100,
+         value: form.getGoldValue(), worn: !!entry.worn || !!entry.wornLeft,
+-        // Aetherius (09/11): prévia 3D na tela de baú, mesmo token do inventário (a bridge aceita os
+-        // tokens que chegam nas respostas do módulo 'container' e resolve o modelo pelo FormID local).
+-        previewToken: `native-preview:${(entry.baseId >>> 0).toString(16)}`,
+       });
+     }
+     return Array.from(groups.values()).sort((a, b) => PT_BR_COLLATOR.compare(a.name, b.name));
+

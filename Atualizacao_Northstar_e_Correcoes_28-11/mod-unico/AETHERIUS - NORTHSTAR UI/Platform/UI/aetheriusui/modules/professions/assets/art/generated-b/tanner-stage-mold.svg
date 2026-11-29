@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="50%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7f4e"/>
+    </linearGradient>
+    <linearGradient id="hotBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f0b865"/>
+      <stop offset="100%" stop-color="#c97b32"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c070" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c88d44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c88d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#e3be7c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Subtle wooden workbench plank lines receding softly into black -->
+    <g stroke="#7d694b" stroke-width="1.0" opacity="0.34" stroke-linecap="round">
+      <line x1="22" y1="168" x2="412" y2="96"/>
+      <line x1="18" y1="244" x2="416" y2="164"/>
+      <line x1="18" y1="326" x2="418" y2="240"/>
+      <line x1="22" y1="414" x2="418" y2="324"/>
+      <line x1="36" y1="502" x2="414" y2="412"/>
+    </g>
+
+    <!-- Large raw leather hide laid flat across cutting surface -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 74 148 C 118 134, 152 104, 196 102 C 242 100, 294 120, 344 106 C 362 142, 378 194, 368 258 C 358 318, 384 374, 362 426 C 316 444, 268 474, 206 476 C 148 478, 102 454, 62 436 C 58 378, 72 332, 58 268 C 46 218, 56 178, 74 148 Z"
+            fill="url(#darkFill)" stroke="#c7ad7f" stroke-width="1.85"/>
+      <!-- Soft inner hide rim & natural grain creases -->
+      <path d="M 88 164 C 132 148, 164 126, 204 124 C 244 122, 288 138, 330 126" stroke="#8e7855" stroke-width="0.95" opacity="0.5"/>
+      <path d="M 86 422 C 132 438, 174 456, 224 456 C 276 456, 314 434, 348 416" stroke="#8e7855" stroke-width="0.95" opacity="0.45"/>
+
+      <!-- Armor chest pattern outline traced & cut on hide (echoing tanner-stage-chest silhouette) -->
+      <path d="M 118 202 L 166 184 Q 204 202 242 184 L 290 202 L 278 260 L 292 384 Q 204 422 116 384 L 130 260 Z"
+            fill="#14100b" stroke="#e4cb99" stroke-width="2.0"/>
+      <!-- Dashed chalk stitching/seam allowance guide inside mold -->
+      <path d="M 130 212 L 168 197 Q 204 214 240 197 L 278 212 L 267 262 L 279 374 Q 204 406 129 374 L 141 262 Z"
+            stroke="#c5a978" stroke-width="1.2" stroke-dasharray="6 5" opacity="0.82"/>
+      <!-- Center symmetry axis & chest dart curves -->
+      <line x1="204" y1="202" x2="204" y2="396" stroke="#9e855f" stroke-width="0.95" stroke-dasharray="8 6" opacity="0.55"/>
+      <path d="M 154 252 Q 204 282 254 252" stroke="#bda071" stroke-width="1.15" opacity="0.72"/>
+      <!-- Curled freshly-cut corner flap at lower-right showing leather edge -->
+      <path d="M 264 388 C 286 376, 304 358, 306 334 C 288 342, 272 362, 264 388 Z"
+            fill="#1f1912" stroke="#e8cfa0" stroke-width="1.65"/>
+
+      <!-- Sleek curved leatherworker's cutting knife angled cleanly along right cut seam -->
+      <g transform="translate(298, 286) rotate(32)">
+        <!-- Sharp curved skiving/cutting steel blade -->
+        <path d="M -52 -6 C -30 -18, 2 -14, 18 -4 L 18 8 C -4 10, -32 8, -52 -6 Z"
+              fill="#1b150e" stroke="#f2deb2" stroke-width="2"/>
+        <path d="M -46 -6 C -26 -14, -2 -10, 14 -3" stroke="#fff0ca" stroke-width="1.1" opacity="0.85"/>
+        <!-- Brass bolster -->
+        <rect x="18" y="-7" width="12" height="16" rx="1.5" fill="#1e1710" stroke="#dfc38e" stroke-width="1.6"/>
+        <!-- Ergonomic wood handle -->
+        <path d="M 30 -8 C 56 -12, 86 -12, 108 -6 C 115 -3, 115 5, 108 8 C 86 14, 56 14, 30 10 Z"
+              fill="url(#darkFill)" stroke="#d9b980" stroke-width="1.9"/>
+        <circle cx="52" cy="1" r="2.1" fill="#e8cfa0"/>
+        <circle cx="84" cy="1" r="2.1" fill="#e8cfa0"/>
+      </g>
+
+      <!-- Small wooden ruler & tailor's chalk resting at top-left -->
+      <g transform="translate(92, 152) rotate(-18)">
+        <rect x="-32" y="-10" width="112" height="18" rx="1.5" fill="url(#darkFill)" stroke="#c9a975" stroke-width="1.5"/>
+        <g stroke="#c9a975" stroke-width="1" opacity="0.75">
+          <line x1="-18" y1="-10" x2="-18" y2="-3"/><line x1="-4" y1="-10" x2="-4" y2="-5"/>
+          <line x1="10" y1="-10" x2="10" y2="-3"/><line x1="24" y1="-10" x2="24" y2="-5"/>
+          <line x1="38" y1="-10" x2="38" y2="-3"/><line x1="52" y1="-10" x2="52" y2="-5"/>
+          <line x1="66" y1="-10" x2="66" y2="-3"/>
+        </g>
+      </g>
+      <!-- Chalk piece -->
+      <polygon points="104,432 134,424 140,446 112,456" fill="#1c160f" stroke="#dfc596" stroke-width="1.5"/>
+    </g>
+
+  </g>
+</svg>

@@ -1,0 +1,32 @@
+[
+  {
+    "arquivo": "client/ui-core/scripts/sign-release.ps1",
+    "contem": "1.3.6.1.5.5.7.3.3",
+    "motivo": "OID de assinatura de código (Code Signing), não é IP"
+  },
+  {
+    "arquivo": "world.cjs.patch",
+    "contem": "previewToken = 'native-preview:'",
+    "motivo": "linha removida do preview 3D; identificador de forma, não segredo"
+  },
+  {
+    "arquivo": "aetherius-server-main.patch",
+    "contem": "previewToken = 'native-preview:'",
+    "motivo": "linha removida do preview 3D; identificador de forma, não segredo"
+  },
+  {
+    "arquivo": "meridian-ui.test.cjs.patch",
+    "contem": "previewToken: \"native-preview:0001a2b3\"",
+    "motivo": "fixture de teste removida; identificador de forma, não segredo"
+  },
+  {
+    "arquivo": "aetherius-server-main.patch",
+    "contem": "previewToken: \"native-preview:0001a2b3\"",
+    "motivo": "fixture de teste removida; identificador de forma, não segredo"
+  },
+  {
+    "arquivo": "Platform/UI/widgets.js",
+    "contem": "'current-password'",
+    "motivo": "valor do atributo HTML autocomplete do campo de senha; não é segredo"
+  }
+]

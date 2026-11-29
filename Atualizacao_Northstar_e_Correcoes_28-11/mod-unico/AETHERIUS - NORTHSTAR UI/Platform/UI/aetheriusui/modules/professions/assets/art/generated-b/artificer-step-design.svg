@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g stroke="#dfc79b" stroke-width="3.1" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+    <!-- Top handle pin -->
+    <line x1="48" y1="17" x2="48" y2="25"/>
+    <!-- Hinge head -->
+    <circle cx="48" cy="30" r="5.5" fill="rgba(223,199,155,0.18)"/>
+    <!-- Two compass legs -->
+    <path d="M 45 35 L 28 76"/>
+    <path d="M 51 35 L 68 76"/>
+    <!-- Crossbar arc / measuring guide -->
+    <path d="M 33 59 Q 48 65 63 59" stroke-width="2.3"/>
+    <!-- Drafting arc trace below -->
+    <path d="M 24 72 Q 48 82 72 72" stroke-width="1.8" stroke-dasharray="3.5 3.5" opacity="0.72"/>
+  </g>
+
+</svg>

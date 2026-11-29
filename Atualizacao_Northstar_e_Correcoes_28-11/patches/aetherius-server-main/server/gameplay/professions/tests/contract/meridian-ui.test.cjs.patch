@@ -1,0 +1,111 @@
+diff --git a/server/gameplay/professions/tests/contract/meridian-ui.test.cjs b/server/gameplay/professions/tests/contract/meridian-ui.test.cjs
+--- a/server/gameplay/professions/tests/contract/meridian-ui.test.cjs
++++ b/server/gameplay/professions/tests/contract/meridian-ui.test.cjs
+@@ -175,7 +175,7 @@ test("the forge UI confirms production only after the server completes the timin
+   const close = module.mount(container, context);
+   await flush();
+   assert.match(container.innerHTML, /Iniciar Fabricação/);
+-  assert.match(container.innerHTML, /data-action="preview-item"/);
++  assert.doesNotMatch(container.innerHTML, /data-action="preview-item"/);
+   assert.doesNotMatch(container.innerHTML, /Confirmar fabricação/);
+   await press("[data-forge-action]", { forgeAction: "begin", recipeId: "iron-sword" });
+   assert.match(container.innerHTML, /forge-zone/);
+@@ -384,7 +384,7 @@ test("Tailor and Artificer workshops play the precision minigames with their own
+     };
+     vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../integration/ui/modules/professions/professions-module.js"), "utf8"), { window });
+     const container = {
+-      classList: { add() {} }, addEventListener(type, handler) { listeners.set(type, handler); }, removeEventListener() {},
++      classList: { add() {}, toggle() {}, remove() {} }, addEventListener(type, handler) { listeners.set(type, handler); }, removeEventListener() {},
+       contains() { return true; }, querySelector() { return null; }, querySelectorAll() { return []; }, replaceChildren() { this.innerHTML = ""; },
+     };
+     const stages = { tailor: ["SPREAD_CLOTH", "MARK_PATTERN", "STITCH_SEAMS", "HEM"], artificer: ["PREPARE_BENCH", "ENGRAVE_DESIGN", "SET_PIECES", "POLISH"] }[profession];
+@@ -398,7 +398,7 @@ test("Tailor and Artificer workshops play the precision minigames with their own
+       async request(_module, action, payload) {
+         calls.push({ action, payload });
+         if (action === "craftingWorkshopSnapshot") return { ok: true, workshopId: "ws", profession: { rank: "novice" }, workflow: workflow(),
+-          recipes: [{ id: `${profession}.item`, name: "Peça", requiredRank: "novice", hasIngredients: true }] };
++          recipes: [{ id: `${profession}.item`, name: "Peça", requiredRank: "novice", hasIngredients: true, preparation: { owned: 0, count: profession === "tailor" ? 2 : 1, exempt: false } }] };
+         if (action === "craftingWorkshopBegin" || action === "craftingWorkshopAdvance" || action === "craftingWorkshopInput") index += 1;
+         return { ok: true, workflow: workflow() };
+       },
+@@ -410,6 +410,8 @@ test("Tailor and Artificer workshops play the precision minigames with their own
+     await press("[data-equipment-recipe]", { equipmentRecipe: `${profession}.item` });
+     assert.equal(calls.at(-1).payload.profession, profession);
+     assert.match(container.innerHTML, new RegExp(labels[0]));
++    assert.match(container.innerHTML, new RegExp(`0 / ${profession === "tailor" ? 2 : 1}`));
++    assert.match(container.innerHTML, /recipe-missing/);
+     await press("[data-action]", { action: "advance-equipment" });
+     assert.match(container.innerHTML, new RegExp(labels[1]));
+     index += 1;
+@@ -500,40 +502,7 @@ test("closing games render server zones: hem stitches, polish ring and the cooki
+   assert.match(box.innerHTML, /AVIVAR O FOGO/);
+ });
+ 
+-test("Visualizar Item (L) hides the bench and shows the selected output through the inventory 3D preview", async () => {
+-  let module;
+-  const listeners = new Map();
+-  const mounted = [];
+-  class Controller { mount(area, token) { mounted.push(token); } hide() { mounted.push("hide"); } dispose() {} }
+-  const window = {
+-    AetheriusUI: { registerModule(value) { module = value; } }, AetheriusInventoryPreviewController: Controller,
+-    setInterval() { return 1; }, clearInterval() {},
+-    addEventListener(type, handler) { listeners.set(type, handler); }, removeEventListener(type) { listeners.delete(type); },
+-  };
+-  vm.runInNewContext(fs.readFileSync(path.join(__dirname, "../../integration/ui/modules/professions/professions-module.js"), "utf8"), { window });
+-  const classes = new Set();
+-  const container = {
+-    classList: { add(...names) { names.forEach(n => classes.add(n)); }, remove(n) { classes.delete(n); } },
+-    addEventListener(type, handler) { if (type === "click") listeners.set("click", handler); }, removeEventListener() {},
+-    contains() { return true; }, querySelector() { return {}; }, querySelectorAll() { return []; }, replaceChildren() { this.innerHTML = ""; },
+-  };
+-  const close = module.mount(container, { route: "/professions/tailor-workshop", async request() {
+-    return { ok: true, workshopId: "ws", profession: { rank: "novice" },
+-      recipes: [{ id: "tailor.robe", name: "Túnica de linho", requiredRank: "novice", hasIngredients: true, previewToken: "native-preview:0001a2b3" }] };
+-  } });
+-  await new Promise(resolve => setImmediate(resolve));
+-  assert.match(container.innerHTML, /Visualizar Item<kbd>L<\/kbd>/);
+-  listeners.get("keydown")({ code: "KeyL", preventDefault() {}, target: {} });
+-  assert.ok(classes.has("is-previewing"));
+-  assert.match(container.innerHTML, /data-ws-preview/);
+-  assert.doesNotMatch(container.innerHTML, /ws-columns/);
+-  assert.deepEqual(mounted, ["native-preview:0001a2b3"]);
+-  listeners.get("keydown")({ code: "KeyL", preventDefault() {}, target: {} });
+-  assert.ok(!classes.has("is-previewing"));
+-  assert.match(container.innerHTML, /ws-columns/);
+-  assert.equal(mounted.at(-1), "hide");
+-  close();
+-});
++// Northstar: o preview 3D via Meridian ("Visualizar Item", workshopPreviewToken) foi removido sem substituto.
+ 
+ test("Ferreiro v2 UI renders exact SVG hammer circles, filters bellows pumps, avoids soft-locks and exposes unmount", async () => {
+   let module, clock = 10000, tickFn = null, cleared = false;
+@@ -627,7 +596,7 @@ test("Ferreiro v2 UI renders exact SVG hammer circles, filters bellows pumps, av
+   assert.equal((boxListeners.get("pointerdown") || new Set()).size, 0);
+ });
+ 
+-test("Curtidor v2 UI recovers from errors without attempt rotation, clears drag on L preview, and unmounts all pointer listeners", async () => {
++test("Curtidor v2 UI recovers from errors, leaves L free, and unmounts all pointer listeners", async () => {
+   let module, clock = 5000, cleared = false;
+   const winListeners = new Map(), boxListeners = new Map(), calls = [];
+   const window = {
+@@ -676,13 +645,14 @@ test("Curtidor v2 UI recovers from errors without attempt rotation, clears drag
+   assert.doesNotMatch(container.innerHTML, /Validando a peça/);
+   assert.match(container.innerHTML, /data-leather-canvas/);
+ 
+-  // Opening 3D preview via KeyL clears active leather.down so a different pointerId isn't blocked
++  // L is free and an unrelated pointer cannot replace the active drag.
+   pDown(1);
+-  for (const fn of winListeners.get("keydown") || []) fn({ code: "KeyL", preventDefault() {}, target: {} });
+-  for (const fn of winListeners.get("keydown") || []) fn({ code: "KeyL", preventDefault() {}, target: {} });
+-  await flush();
+-  pDown(2); clock += 800; pUp(2);
++  let prevented = false;
++  for (const fn of winListeners.get("keydown") || []) fn({ code: "KeyL", preventDefault() { prevented = true; }, target: {} });
++  assert.equal(prevented, false);
+   pDown(2); clock += 800; pUp(2);
++  pUp(1);
++  pDown(1); clock += 800; pUp(1);
+   await flush();
+   assert.equal(calls.filter(c => c.payload?.action === "stretch").length, 2);
+ 
+

@@ -1,0 +1,434 @@
+diff --git a/client/ui-core/modules/professions/professions-module.js b/client/ui-core/modules/professions/professions-module.js
+--- a/client/ui-core/modules/professions/professions-module.js
++++ b/client/ui-core/modules/professions/professions-module.js
+@@ -2,6 +2,12 @@
+   'use strict';
+   const ui = window.AetheriusUI;
+   if (!ui) throw new Error('PROFISSÕES requer Aetherius UI Core 1.x.');
++  // Northstar: receita escolhida no menu de criação nativo (shell → __aetheriusWorkshopPendingRecipe).
++  function takePendingRecipe() {
++    const id = window.__aetheriusWorkshopPendingRecipe;
++    window.__aetheriusWorkshopPendingRecipe = null;
++    return typeof id === 'string' && id ? id : null;
++  }
+ 
+   const professions = [
+     ['alchemist', 'Alquimista', 'Poções e preparados', 'Estuda ingredientes e combina suas propriedades para criar poções, venenos e preparados úteis em viagem ou combate.', ['Poções de cura', 'Resistências', 'Venenos']],
+@@ -260,7 +266,6 @@
+   const tierRoman = ['I', 'II', 'III', 'IV', 'V'];
+   const tierOf = recipe => tierRoman[Math.max(0, workshopRankIds.indexOf(recipeRank(recipe)))];
+   // L: free in every Aetherius system (artifacts/research/2026-11-22-hotkeys-census.md) and unbound in vanilla Skyrim. V is push-to-talk.
+-  const PREVIEW_KEY = { code: 'KeyL', label: 'L' };
+ 
+   const workshopMeta = {
+     blacksmith: {
+@@ -387,65 +392,11 @@
+     }
+ 
+     container.classList.add('aetherius-professions', 'craft-workshop', 'ws');
++    container.classList.toggle('ws-single-recipe', !!options.singleRecipe);
+     container.addEventListener('input', onSearch);
+ 
+-    // Visualizar Item: hides the bench and shows the selected output in 3D on the left, through the inventory's native preview.
+-    let lastArgs = null;
+-    let previewing = false;
+-    let previewer = null;
+-    const shell = typeof document !== 'undefined' ? document.getElementById?.('aetherius-shell') : null;
+-    const typing = target => target?.matches?.('input, textarea, [contenteditable="true"]');
+-
+-    function openPreview() {
+-      const recipe = lastArgs?.recipe;
+-      if (!recipe || previewing) return;
+-      previewing = true;
+-      const [, categoryLabel] = recipeCategory(professionId, recipe);
+-      const Controller = window.AetheriusInventoryPreviewController;
+-      const ready = typeof Controller === 'function';
+-      container.classList.add('is-previewing');
+-      shell?.classList.add('is-professions-preview');
+-      container.innerHTML = `<div class="ws-preview-stage" data-ws-preview>
+-        <div class="ws-preview-area" data-preview-area><span class="ws-preview-status" data-preview-status>${ready ? 'Carregando modelo…' : 'A prévia 3D não está disponível neste cliente.'}</span></div>
+-        <aside class="ws-preview-caption"><span class="ws-kicker">VISUALIZAR ITEM</span><strong>${esc(materialNames[recipe.output?.editorId] || recipe.output?.name || recipe.name)}</strong>
+-          <small>${esc(categoryLabel)} · TIER ${tierOf(recipe)}</small><p>Arraste para girar · role para aproximar</p>
+-          <button type="button" data-action="close-preview">Voltar à bancada<kbd>${PREVIEW_KEY.label}</kbd></button></aside></div>`;
+-      if (!ready) return;
+-      // The token is asked for on demand (workshopPreviewToken) so bench snapshots stay under the router payload limit.
+-      const mount = token => {
+-        if (!previewing || lastArgs?.recipe?.id !== recipe.id) return;
+-        const area = container.querySelector('[data-preview-area]');
+-        if (!token) { const status = area?.querySelector('[data-preview-status]'); if (status) status.textContent = 'A prévia 3D não está disponível para este item.'; return; }
+-        previewer = previewer || new Controller();
+-        previewer.mount(area, token);
+-      };
+-      if (recipe.previewToken || !options.fetchPreviewToken) { mount(recipe.previewToken || null); return; }
+-      Promise.resolve(options.fetchPreviewToken(recipe.id)).then(result => mount(result?.ok ? result.previewToken : null), () => mount(null));
+-    }
+-
+-    function closePreview() {
+-      if (!previewing) return;
+-      previewing = false;
+-      previewer?.hide();
+-      container.classList.remove('is-previewing');
+-      shell?.classList.remove('is-professions-preview');
+-      if (lastArgs) api.render(lastArgs);
+-    }
+-
+     const api = {
+-      get previewing() { return previewing; },
+-      onKey(event) {
+-        if (typing(event.target) || event.repeat) return false;
+-        if (event.code !== PREVIEW_KEY.code && !(previewing && event.code === 'Escape')) return false;
+-        event.preventDefault?.();
+-        if (previewing) closePreview(); else openPreview();
+-        return true;
+-      },
+       onFilterClick(event) {
+-        const previewAction = event.target.closest('[data-action]')?.dataset.action;
+-        if (previewAction === 'preview-item') { openPreview(); return true; }
+-        if (previewAction === 'close-preview') { closePreview(); return true; }
+-        if (previewing) return true;
+         const button = event.target.closest('[data-workshop-filter]');
+         if (!button || !container.contains(button)) return false;
+         filter = button.dataset.workshopFilter;
+@@ -457,17 +408,12 @@
+       },
+       dispose() {
+         container.removeEventListener('input', onSearch);
+-        previewer?.dispose?.();
+-        shell?.classList.remove('is-professions-preview');
+       },
+       /**
+        * stageIndex: current step (-1 idle, stages.length when ready). stages: [[id, label]].
+        * process: minigame markup (kept as is). action: primary button markup. secondary: extra buttons.
+        */
+       render(args) {
+-        lastArgs = args;
+-        // The bench stays hidden while the item is on display; the latest state is drawn on return.
+-        if (previewing) return;
+         const { view, recipes, recipe, busy, message, project, stages = null, stageIndex = -1, process = '', art, action = '', secondary = '', caption = '' } = args;
+         const rank = view?.profession?.rank;
+         const rankIndex = workshopRankIds.indexOf(rank);
+@@ -510,7 +456,9 @@
+             <strong class="${owned === null ? '' : owned >= required ? 'recipe-ready' : 'recipe-missing'}">${owned === null ? `× ${required}` : `${owned} / ${required}`}</strong></li>`;
+         }).join('');
+         const tools = meta.tools.map(([file, name]) => `<li><span class="ws-icon-box is-small">${artImg(file, 'ws-icon')}</span><span class="ws-req-name">${esc(name)}</span><span class="ws-check" aria-label="Disponível na bancada">✓</span></li>`).join('');
+-        const prep = meta.prep && (!recipe || stages) ? `<h4>${esc(meta.prep[0])}</h4><ul class="ws-req-list"><li><span class="ws-icon-box is-small">${artImg(meta.prep[1], 'ws-icon')}</span><span class="ws-req-name">${esc(meta.prep[2])}</span><strong>× ${meta.prep[3]}</strong></li></ul>` : '';
++        const prepInfo = recipe?.preparation;
++        const prepOwned = Number.isSafeInteger(prepInfo?.owned) ? prepInfo.owned : null;
++        const prep = meta.prep && (!recipe || stages) ? `<h4>${esc(meta.prep[0])}</h4><ul class="ws-req-list"><li><span class="ws-icon-box is-small">${artImg(meta.prep[1], 'ws-icon')}</span><span class="ws-req-name">${esc(meta.prep[2])}${prepInfo?.exempt ? ' (não exigido nesta receita)' : ''}</span><strong class="${prepOwned === null || prepInfo?.exempt ? '' : prepOwned >= prepInfo.count ? 'recipe-ready' : 'recipe-missing'}">${prepOwned === null ? `× ${meta.prep[3]}` : `${prepOwned} / ${prepInfo.count}`}</strong></li></ul>` : '';
+         const [, categoryLabel] = recipe ? recipeCategory(professionId, recipe) : [null, ''];
+         const outputName = materialNames[recipe?.output?.editorId] || recipe?.output?.name || recipe?.name;
+         // Aetherius (25/11): o que a comida faz ao ser consumida (servidor: efeitos do ALCH + fome/sede/calor do sobrevivência).
+@@ -528,7 +476,7 @@
+         const stageArtFile = art && (meta.stages[art] || meta.stages[stages?.[0]?.[0]]);
+         const stageHeading = stageIndex >= (stages?.length ?? 1) ? 'Peça pronta' : current ? `${stageNumber}. ${current[1]}` : 'Preparar os materiais';
+         const stageText = stageIndex >= (stages?.length ?? 1) ? '' : current ? meta.stageText[current[0]] || '' : '';
+-        const previewButton = recipe ? `<button type="button" class="ws-preview" data-action="preview-item" aria-keyshortcuts="${PREVIEW_KEY.label}"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7C3.6 2.6 6.6 1 10 1s6.4 1.6 9 6c-2.6 4.4-5.6 6-9 6S3.6 11.4 1 7Z"/><circle cx="10" cy="7" r="2.6"/></svg>Visualizar Item<kbd>${PREVIEW_KEY.label}</kbd></button>` : '';
++        const previewButton = '';
+         container.innerHTML = `<header class="ws-header">
+           <span class="ws-emblem">${emblemFrame}${artImg(meta.emblem, 'ws-emblem-glyph')}</span>
+           <div class="ws-heading"><span class="ws-kicker">${esc(label.toUpperCase())}</span><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p></div>
+@@ -537,12 +485,12 @@
+           <nav class="ws-header-links" aria-label="Bancada"><button type="button" data-action="refresh" ${busy ? 'disabled' : ''}>ATUALIZAR</button><button type="button" data-action="back">VOLTAR</button></nav>
+         </header>
+         <div class="ws-columns">
+-          <aside class="ws-panel ws-recipes" aria-label="Receitas">${cornerMarks}
++          ${options.singleRecipe ? '' : `<aside class="ws-panel ws-recipes" aria-label="Receitas">${cornerMarks}
+             ${panelTitle('Receitas')}
+             <label class="ws-search"><svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="7" cy="7" r="5"/><path d="M11 11l4 4"/></svg><input type="search" placeholder="Buscar receita…" aria-label="Buscar receita" data-workshop-search value="${esc(query)}"></label>
+             <div class="ws-filters" role="group" aria-label="Filtrar receitas">${filters.map(([id, name]) => `<button type="button" data-workshop-filter="${id}" aria-pressed="${filter === id}">${esc(name)}</button>`).join('')}</div>
+             <div class="ws-recipe-list" data-workshop-recipes>${rows}<p class="ws-empty" data-workshop-empty ${visible ? 'hidden' : ''}>${recipes.length ? 'Nenhuma receita corresponde à busca.' : busy ? 'Carregando receitas…' : 'Nenhuma receita disponível nesta bancada.'}</p></div>
+-          </aside>
++          </aside>`}
+           <section class="ws-panel ws-process" aria-label="Receita e processo">${cornerMarks}
+             <header class="ws-item">
+               <span class="ws-item-ring">${recipe ? artImg(recipeIcon(professionId, recipe), 'ws-icon') : ''}</span>
+@@ -649,14 +597,13 @@
+     const profile = precisionProfiles[professionId];
+     const usesCraftingApi = profile.api.snapshot === 'craftingWorkshopSnapshot';
+     const withProfession = payload => usesCraftingApi ? { profession: professionId, ...payload } : payload;
+-    const layout = createWorkshopLayout(container, professionId, {
+-      fetchPreviewToken: recipeId => context.request('professions', 'workshopPreviewToken', { profession: professionId, recipeId })
+-    });
++    let selectedRecipeId = takePendingRecipe();
++    const singleRecipeId = selectedRecipeId;
++    const layout = createWorkshopLayout(container, professionId, { singleRecipe: !!singleRecipeId });
+     let view = null;
+     let busy = false;
+     let message = '';
+     let disposed = false;
+-    let selectedRecipeId = null;
+     let moldPath = [];
+     let moldStartedAt = null;
+     let sewingTimeoutFor = null;
+@@ -664,6 +611,7 @@
+     let hem = { clicks: [], misses: 0, startedAt: 0 };
+     let polish = { path: [], startedAt: 0, sent: false };
+     let leather = { startedAt: null, down: null, strokes: [] };
++    let drag = null;
+     const stages = profile.stages;
+     const traceStage = stages[1][0];
+     const rhythmStage = stages[2][0];
+@@ -725,7 +673,7 @@
+ 
+     function polishPoint(event) {
+       if (disposed) return;
+-      const svg = event.target.closest('[data-polish-canvas]');
++      const svg = drag?.svg.matches('[data-polish-canvas]') ? drag.svg : null;
+       const workflow = view?.workflow;
+       const challenge = workflow?.challenge;
+       if (!svg || !container.contains(svg) || busy || polish.sent || challenge?.kind !== 'polish-circles') return;
+@@ -736,7 +684,6 @@
+       const t = now - polish.startedAt;
+       const previous = polish.path[polish.path.length - 1];
+       if ((previous && t - previous.t < 50) || polish.path.length >= challenge.maxPoints) return;
+-      if (event.type === 'pointerdown') svg.setPointerCapture?.(event.pointerId);
+       polish.path.push({ ...point, t });
+       const progress = simulatePolish(challenge, polish.path);
+       const thickness = challenge.thickness * Math.max(challenge.floor, challenge.shrinkPerTurn ** progress.turns);
+@@ -844,11 +791,14 @@
+ 
+     function render() {
+       if (disposed) return;
++      // The stage markup is replaced on retries and transitions. Release any
++      // active drag before detaching its canvas.
++      endDrag();
+       const recipes = [...(view?.equipmentRecipes || []), ...(view?.recipes || [])];
+       const workflow = view?.workflow;
+       if (workflow) selectedRecipeId = workflow.recipeId;
+-      const recipe = recipes.find(item => item.id === selectedRecipeId) || recipes[0];
+-      selectedRecipeId = recipe?.id;
++      const recipe = recipes.find(item => item.id === selectedRecipeId) || (singleRecipeId ? undefined : recipes[0]);
++      if (recipe) selectedRecipeId = recipe.id;
+       const isEquipment = !!recipe && profile.needsWorkflow(recipe);
+       const locked = isRankLocked(recipe, view?.profession?.rank);
+       const complete = workflow?.stage === 'FINAL_COMMIT';
+@@ -903,11 +853,11 @@
+ 
+     async function refresh() {
+       if (busy || disposed) return;
+-      cancelLeather();
++      endDrag();
+       busy = true; message = ''; render();
+       try {
+         const result = await pullSnapshot();
+-        if (!result?.ok) throw Object.assign(new Error(result?.message || ''), { code: result?.code });
++        if (!result?.ok) throw Object.assign(new Error(result?.message || result?.error?.message || result?.code || result?.error?.code || ''), { code: result?.code || result?.error?.code });
+       } catch (error) {
+         message = error?.message || 'A sessão da oficina expirou. ' + profile.fallback;
+       } finally { busy = false; render(); }
+@@ -915,13 +865,13 @@
+ 
+     async function sendAction(name, payload) {
+       if (busy || disposed) return;
+-      cancelLeather();
++      endDrag();
+       busy = true; message = ''; render();
+       try {
+         const result = await context.request('professions', name, withProfession(payload));
+         // A rejected trace still returns the server's retry state; keep it so the next attempt is correct.
+         if (!result?.ok && result?.workflow) updateWorkflow(result.workflow);
+-        if (!result?.ok) throw Object.assign(new Error(result?.message || ''), { code: result?.code });
++        if (!result?.ok) throw Object.assign(new Error(result?.message || result?.error?.message || result?.code || result?.error?.code || ''), { code: result?.code || result?.error?.code });
+         message = result.message || 'Etapa registrada pelo servidor.';
+         updateWorkflow(result.workflow);
+         if (payload.action === 'mold' && result.workflow?.stage === traceStage) await pullSnapshot();
+@@ -951,7 +901,7 @@
+     }
+     function leatherDown(event) {
+       if (disposed) return;
+-      const svg = event.target.closest('[data-leather-canvas]'), challenge = view?.workflow?.challenge;
++      const svg = drag?.svg.matches('[data-leather-canvas]') ? drag.svg : null, challenge = view?.workflow?.challenge;
+       if (!svg || !container.contains(svg) || busy || leather.down || !['leather-stretch', 'leather-carve'].includes(challenge?.kind)) return;
+       const point = localPoint(svg, event);
+       if (!point) return;
+@@ -959,16 +909,14 @@
+       const at = eventNow(event);
+       if (leather.startedAt === null) leather.startedAt = at;
+       leather.down = { ...point, t: Math.max(0, at - leather.startedAt), pointerId: event.pointerId, last: { ...point, t: Math.max(0, at - leather.startedAt) }, cur: point };
+-      svg.setPointerCapture?.(event.pointerId);
+       leatherLive(svg, leather.down);
+     }
+ 
+-    function leatherUp(event) {
++    function leatherUp(event, svg) {
+       if (!leather.down || event.pointerId !== leather.down.pointerId) return;
+       const down = leather.down;
+       leather.down = null;
+       if (disposed || busy) return;
+-      const svg = event.target?.closest?.('[data-leather-canvas]') || container.querySelector('[data-leather-canvas]');
+       const workflow = view?.workflow, c = workflow?.challenge;
+       if (!svg || !container.contains(svg) || !['leather-stretch', 'leather-carve'].includes(c?.kind)) return;
+       const point = localPoint(svg, event);
+@@ -1005,7 +953,7 @@
+ 
+     function leatherMove(event) {
+       if (disposed) return;
+-      const svg = event.target.closest('[data-leather-canvas]'), c = view?.workflow?.challenge;
++      const svg = drag?.svg, c = view?.workflow?.challenge;
+       if (!svg || !leather.down || !['leather-stretch', 'leather-carve'].includes(c?.kind) || event.pointerId !== leather.down.pointerId) return;
+       const target = c.targets[leather.strokes.length];
+       if (!target) return;
+@@ -1040,7 +988,7 @@
+ 
+     function addMoldPoint(event) {
+       if (disposed) return;
+-      const svg = event.target?.closest?.('[data-mold-canvas]');
++      const svg = drag?.svg.matches('[data-mold-canvas]') ? drag.svg : null;
+       if (!svg || !container.contains(svg) || busy || view?.workflow?.stage !== traceStage) return;
+       const transform = svg.getScreenCTM();
+       if (!transform) return;
+@@ -1062,7 +1010,6 @@
+       if (previous && (dt <= 0 || (dt < 100 && (dist < 0.015 || (dt < 30 && dist < 0.05))))) return;
+       if (moldPath.length >= 400) return;
+       moldPath.push(point);
+-      if (event.type === 'pointerdown') svg.setPointerCapture?.(event.pointerId);
+       const trace = container.querySelector('[data-mold-trace]');
+       if (trace) trace.setAttribute('points', moldCoordinates(moldPath));
+       const counter = container.querySelector('[data-mold-points]');
+@@ -1156,7 +1103,7 @@
+     }
+ 
+     function onWorkshopClick(event) {
+-      if (layout.onFilterClick(event)) { if (layout.previewing) cancelLeather(); return; }
++      if (layout.onFilterClick(event)) return;
+       const selected = event.target.closest('[data-select-recipe]');
+       if (selected && container.contains(selected)) {
+         selectedRecipeId = selected.dataset.selectRecipe; render(); return;
+@@ -1192,38 +1139,56 @@
+     }
+     function onPointerDown(event) {
+       if (disposed || event.button !== 0) return;
++      const svg = event.target.closest('[data-mold-canvas], [data-leather-canvas], [data-polish-canvas]');
++      if (!svg) { hemClick(event); return; }
++      if (busy || drag || !container.contains(svg)) return;
++      event.preventDefault();
++      drag = { svg, id: event.pointerId };
++      // The container survives layout.render(), unlike a stage canvas.
++      container.setPointerCapture?.(event.pointerId);
+       addMoldPoint(event);
+       leatherDown(event);
+-      hemClick(event);
+       polishPoint(event);
+     }
+     function onPointerMove(event) {
+-      if (disposed || !(event.buttons & 1)) return;
++      if (!drag || event.pointerId !== drag.id) return;
++      if (!(event.buttons & 1)) { endDrag(); return; }
+       leatherMove(event);
+       addMoldPoint(event);
+       polishPoint(event);
+     }
+-    function cancelLeather() { leather.down = null; }
++    function releaseDrag() {
++      const current = drag;
++      drag = null;
++      if (current && container.hasPointerCapture?.(current.id)) container.releasePointerCapture(current.id);
++    }
++    function endDrag(event) {
++      if (event?.pointerId !== undefined && event.pointerId !== drag?.id) return;
++      releaseDrag();
++      leather.down = null;
++    }
+     function onPointerUp(event) {
+-      if (event.button !== undefined && event.button !== 0) return;
++      if (!drag || event.pointerId !== drag.id || event.button !== 0) return;
++      const { svg } = drag;
+       addMoldPoint(event); // Keep the final segment when no pointermove arrived before release.
+-      leatherUp(event);
++      releaseDrag();
++      leatherUp(event, svg);
+     }
+     container.addEventListener('click', onWorkshopClick);
+     container.addEventListener('pointerdown', onPointerDown);
+     container.addEventListener('pointermove', onPointerMove);
+-    container.addEventListener('pointerup', onPointerUp);
+-    container.addEventListener('pointercancel', cancelLeather);
+-    container.addEventListener('lostpointercapture', cancelLeather);
++    container.addEventListener('lostpointercapture', endDrag);
+     window.addEventListener?.('pointerup', onPointerUp);
+-    window.addEventListener?.('pointercancel', cancelLeather);
+-    window.addEventListener?.('blur', cancelLeather);
++    window.addEventListener?.('pointercancel', endDrag);
++    window.addEventListener?.('blur', endDrag);
+     function handleFinishKey(event) {
+       if (disposed) return;
+-      if (layout.onKey(event)) { cancelLeather(); return; }
+-      if (layout.previewing) return;
+-      if (event.code !== 'Space' || view?.workflow?.stage !== finishStage || view.workflow.challenge?.kind !== 'finish-timing' || event.defaultPrevented
+-        || event.target?.matches?.('input, textarea, [contenteditable="true"]')) return;
++      if (event.code !== 'Space' || event.defaultPrevented
++        || event.target?.closest?.('input, textarea, select, [contenteditable]')) return;
++      if (view?.workflow?.stage !== finishStage || view.workflow.challenge?.kind !== 'finish-timing') {
++        if (!event.target?.closest?.('button, summary, [role="button"]')) event.preventDefault();
++        return;
++      }
+       event.preventDefault();
+       if (!busy && !event.repeat) void sendAction(profile.api.input, { action: 'finish', expectedStage: finishStage });
+     }
+@@ -1233,17 +1198,15 @@
+     challengeClock = window.setInterval(updateChallengeClock, 50);
+     return disposable(() => {
+       disposed = true;
+-      cancelLeather();
++      endDrag();
+       layout.dispose();
+       container.removeEventListener('click', onWorkshopClick);
+       container.removeEventListener('pointerdown', onPointerDown);
+       container.removeEventListener('pointermove', onPointerMove);
+-      container.removeEventListener('pointerup', onPointerUp);
+-      container.removeEventListener('pointercancel', cancelLeather);
+-      container.removeEventListener('lostpointercapture', cancelLeather);
++      container.removeEventListener('lostpointercapture', endDrag);
+       window.removeEventListener?.('pointerup', onPointerUp);
+-      window.removeEventListener?.('pointercancel', cancelLeather);
+-      window.removeEventListener?.('blur', cancelLeather);
++      window.removeEventListener?.('pointercancel', endDrag);
++      window.removeEventListener?.('blur', endDrag);
+       if (challengeClock !== null) window.clearInterval(challengeClock);
+       window.removeEventListener('keydown', handleFinishKey);
+       container.replaceChildren();
+@@ -1252,11 +1215,10 @@
+ 
+   function mountForgeWorkshop(container, context, professionId) {
+     const profile = forgeProfiles[professionId];
+-    const layout = createWorkshopLayout(container, professionId, {
+-      fetchPreviewToken: recipeId => context.request('professions', 'workshopPreviewToken', { profession: professionId, recipeId })
+-    });
++    let selectedRecipeId = takePendingRecipe();
++    const singleRecipeId = selectedRecipeId;
++    const layout = createWorkshopLayout(container, professionId, { singleRecipe: !!singleRecipeId });
+     let view = null;
+-    let selectedRecipeId = null;
+     let busy = false;
+     let message = '';
+     let disposed = false;
+@@ -1580,8 +1542,8 @@
+       if (forge) selectedRecipeId = forge.recipeId;
+       syncHeat();
+       forgeSyncGame();
+-      const recipe = recipes.find(item => item.id === selectedRecipeId) || recipes[0];
+-      selectedRecipeId = recipe?.id;
++      const recipe = recipes.find(item => item.id === selectedRecipeId) || (singleRecipeId ? undefined : recipes[0]);
++      if (recipe) selectedRecipeId = recipe.id;
+       const locked = isRankLocked(recipe, view?.profession?.rank);
+       const disabled = busy || (!forge && recipe?.hasIngredients === false) ? 'disabled' : '';
+       let steps = '';
+@@ -1694,7 +1656,7 @@
+     }
+ 
+     function onWorkshopClick(event) {
+-      if (layout.onFilterClick(event)) { if (layout.previewing) cancelForgePointer(); return; }
++      if (layout.onFilterClick(event)) return;
+       if (event.target.closest('[data-forge-bellows]')) { forgePumpBellows(); return; }
+       if (event.target.closest('[data-season-serve]') && forgeGame?.entries.length && !forgeGame.sent) { forgeGame.sent = true; void interactWithForge('season'); return; }
+       if (event.target.closest('[data-season-reset]') && forgeGame && !forgeGame.sent) { forgeGame.entries = []; forgeGame.start = 0; message = ''; render(); return; }
+@@ -1719,8 +1681,6 @@
+     const releaseFire = () => setFire(false);
+     const heatKey = event => {
+       if (disposed) return;
+-      if (event.type === 'keydown' && layout.onKey(event)) { cancelForgePointer(); return; }
+-      if (layout.previewing) return;
+       if (event.code === 'Space' && event.type === 'keydown' && forgeGame?.c.kind === 'forge-bellows' && !event.repeat
+         && !event.target?.matches?.('input, textarea, [contenteditable="true"]')) {
+         event.preventDefault();
+

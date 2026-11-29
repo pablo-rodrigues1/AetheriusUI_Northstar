@@ -1,0 +1,22 @@
+diff --git a/client/residences/style.css b/client/residences/style.css
+--- a/client/residences/style.css
++++ b/client/residences/style.css
+@@ -1,7 +1,7 @@
+ /* Classes / estudo UI/UX de 03/11/2026. Escopo local: não altera CORE, HUD ou chat. */
+ #aetherius-residences {
+   --ar-bg:rgba(0,0,0,.73); --ar-panel:rgba(255,255,255,.015); --ar-line:rgba(255,255,255,.11);
+-  --ar-text:#f0f1f1; --ar-secondary:#d4d8db; --ar-muted:#b7bec2; --ar-accent:#69cf99; --ar-action:#4fc787; --ar-control-line:rgba(255,255,255,.22);
++  --ar-text:#f0f1f1; --ar-secondary:#d4d8db; --ar-muted:#b7bec2; --ar-accent:#e6e6e6; --ar-action:#e6e6e6; --ar-control-line:rgba(255,255,255,.22);
+   position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+   width:640px; box-sizing:border-box; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px);
+   display:flex; flex-direction:column; z-index:100001; pointer-events:auto;
+@@ -23,7 +23,7 @@
+ #aetherius-residences button:disabled { cursor:not-allowed; opacity:.4; }
+ #aetherius-residences :focus-visible { outline:2px solid var(--ar-accent); outline-offset:3px; }
+ #aetherius-residences .ar-price { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 16px; background:var(--ar-panel); text-align:left; }
+-#aetherius-residences .ar-price:not(:disabled) { color:var(--ar-accent); border-color:rgba(105,207,153,.45); }
++#aetherius-residences .ar-price:not(:disabled) { color:var(--ar-accent); border-color:rgba(230, 230, 230,.45); }
+ #aetherius-residences .ar-price:hover:not(:disabled) { border-color:var(--ar-accent); background:rgba(255,255,255,.04); }
+ #aetherius-residences .ar-price strong { color:inherit; font-weight:600; font-variant-numeric:tabular-nums; }
+ #aetherius-residences .ar-primary { background:#101010; border-color:var(--ar-accent); color:var(--ar-action); }
+

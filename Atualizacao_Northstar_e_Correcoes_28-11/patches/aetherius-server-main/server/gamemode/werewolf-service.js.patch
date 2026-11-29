@@ -1,0 +1,12 @@
+diff --git a/server/gamemode/werewolf-service.js b/server/gamemode/werewolf-service.js
+--- a/server/gamemode/werewolf-service.js
++++ b/server/gamemode/werewolf-service.js
+@@ -241,6 +241,7 @@ function install(mp, {
+       } catch (error) { log.warn?.('[werewolf] Propriedade de stamp indisponível; diário durável permanece autoridade:', error.message); }
+     }
+     session.phase = 'beast';
++    mp.__aetheriusMapCorruption?.record(id, 'transformation', session.transformIntent.stamp);
+     // A duração conta a partir da troca de raça (que pode vir antes do limite, pelo aviso do cliente).
+     if (!session.button) session.until = now() + (session.durationMs || durationMs);
+     session.burstUntil = burst ? now() + burstMs : 0;
+

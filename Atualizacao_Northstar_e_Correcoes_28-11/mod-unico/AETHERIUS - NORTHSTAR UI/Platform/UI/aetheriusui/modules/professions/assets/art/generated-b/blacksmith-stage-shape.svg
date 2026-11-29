@@ -1,0 +1,211 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="50%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7f4e"/>
+    </linearGradient>
+    <linearGradient id="hotBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f0b865"/>
+      <stop offset="100%" stop-color="#c97b32"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c070" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c88d44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c88d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#e3be7c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Subtle medieval stone forge archway background -->
+    <g stroke="#8e7855" stroke-width="1.15" opacity="0.34" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 38 430 L 38 168 Q 52 84 216 42 Q 380 84 394 168 L 394 430"/>
+      <path d="M 56 420 L 56 174 Q 72 104 216 64 Q 360 104 376 174 L 376 420"/>
+      <!-- Arch voussoir joints -->
+      <line x1="78" y1="128" x2="96" y2="140"/>
+      <line x1="128" y1="84" x2="140" y2="100"/>
+      <line x1="216" y1="42" x2="216" y2="64"/>
+      <line x1="304" y1="84" x2="292" y2="100"/>
+      <line x1="354" y1="128" x2="336" y2="140"/>
+      <!-- Back wall masonry courses -->
+      <line x1="76" y1="154" x2="356" y2="154" opacity="0.6"/>
+      <line x1="68" y1="205" x2="364" y2="205" opacity="0.6"/>
+      <line x1="66" y1="258" x2="366" y2="258" opacity="0.55"/>
+      <line x1="66" y1="312" x2="366" y2="312" opacity="0.5"/>
+      <line x1="142" y1="154" x2="142" y2="205" opacity="0.5"/>
+      <line x1="268" y1="154" x2="268" y2="205" opacity="0.5"/>
+      <line x1="184" y1="205" x2="184" y2="258" opacity="0.5"/>
+      <line x1="308" y1="205" x2="308" y2="258" opacity="0.5"/>
+      <!-- Flagstone workshop floor lines -->
+      <path d="M 28 455 L 140 422 M 292 422 L 404 455 M 44 505 L 155 470 M 278 470 L 392 505" opacity="0.5"/>
+    </g>
+
+    <!-- Warm forge glow behind impact point -->
+    <circle cx="222" cy="240" r="108" fill="url(#amberHalo)"/>
+
+    <!-- Wooden anvil stump -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 106 388 C 108 352, 324 352, 326 388 L 332 518 C 316 542, 116 542, 100 518 Z"
+            fill="url(#darkFill)" stroke="#c9a76e" stroke-width="1.9"/>
+      <!-- Stump top elliptical grain -->
+      <ellipse cx="216" cy="388" rx="110" ry="30" fill="#14100b" stroke="#d9b980" stroke-width="1.8"/>
+      <ellipse cx="216" cy="388" rx="88" ry="22" stroke="#8e7754" stroke-width="0.9" opacity="0.5"/>
+      <!-- Iron binding hoop around stump -->
+      <path d="M 104 434 C 145 458, 287 458, 328 434" stroke="#d4b37a" stroke-width="2.1"/>
+      <path d="M 104 446 C 145 470, 287 470, 328 446" stroke="#c3a068" stroke-width="1.7"/>
+      <circle cx="154" cy="451" r="2.2" fill="#e5ca98"/>
+      <circle cx="216" cy="458" r="2.2" fill="#e5ca98"/>
+      <circle cx="278" cy="451" r="2.2" fill="#e5ca98"/>
+      <!-- Bark & crack lines -->
+      <line x1="116.0" y1="402.0" x2="116.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="127.0" y1="402.0" x2="127.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="138.0" y1="402.0" x2="138.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="149.0" y1="402.0" x2="149.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="160.0" y1="402.0" x2="160.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="171.0" y1="402.0" x2="171.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="182.0" y1="402.0" x2="182.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="193.0" y1="402.0" x2="193.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="204.0" y1="402.0" x2="204.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="215.0" y1="402.0" x2="215.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="226.0" y1="402.0" x2="226.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="237.0" y1="402.0" x2="237.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="248.0" y1="402.0" x2="248.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="259.0" y1="402.0" x2="259.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="270.0" y1="402.0" x2="270.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="281.0" y1="402.0" x2="281.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="292.0" y1="402.0" x2="292.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="303.0" y1="402.0" x2="303.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+    <line x1="314.0" y1="402.0" x2="314.0" y2="498.0" stroke="#8f7854" stroke-width="0.9" opacity="0.38" stroke-linecap="round"/>
+      <path d="M 152 414 L 158 434 M 272 412 L 266 436 M 192 465 L 188 525 M 248 466 L 254 522" stroke="#b99864" stroke-width="1.2" opacity="0.65"/>
+    </g>
+
+    <!-- Heavy medieval blacksmith anvil (dark body, crisp aged-gold outlines) -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Anvil base / feet -->
+      <path d="M 134 385 L 146 356 L 204 344 L 274 352 L 306 376 L 288 396 L 236 404 L 188 398 Z"
+            fill="url(#darkFill)" stroke="#d7b67c" stroke-width="1.9"/>
+      <!-- Arched waist cutouts -->
+      <path d="M 164 388 Q 190 356 218 394" fill="#0d0a07" stroke="#c9a66d" stroke-width="1.5"/>
+      <path d="M 244 396 Q 272 364 294 384" fill="#0d0a07" stroke="#c9a66d" stroke-width="1.5"/>
+      <!-- Anvil waist & column -->
+      <path d="M 156 358 C 168 334, 174 316, 168 294 L 286 286 C 280 314, 284 336, 298 364 L 236 378 L 156 358 Z"
+            fill="url(#darkFill)" stroke="#d7b67c" stroke-width="1.85"/>
+      <!-- Conical horn extending left -->
+      <path d="M 154 276 C 120 278, 84 292, 62 308 C 84 322, 124 326, 166 322 L 182 296 Z"
+            fill="url(#darkFill)" stroke="#e2c691" stroke-width="2"/>
+      <path d="M 80 307 C 108 313, 134 314, 158 311" stroke="#9d8560" stroke-width="1.0" opacity="0.65"/>
+      <path d="M 96 297 C 118 296, 138 294, 154 292" stroke="#9d8560" stroke-width="0.9" opacity="0.5"/>
+      <!-- Anvil shoulder & flat face (isometric top) -->
+      <path d="M 152 274 L 260 244 L 348 262 L 242 302 Z"
+            fill="#19140e" stroke="#e8cfa0" stroke-width="2.1"/>
+      <!-- Right side & front vertical edge of anvil face -->
+      <path d="M 152 274 L 242 302 L 242 328 L 166 306 Z"
+            fill="url(#darkFill)" stroke="#d3b176" stroke-width="1.8"/>
+      <path d="M 242 302 L 348 262 L 342 288 L 242 328 Z"
+            fill="url(#darkFill)" stroke="#cfa96e" stroke-width="1.8"/>
+      <!-- Hardy & pritchel holes on tail -->
+      <polygon points="292,262 304,259 312,262 300,266" fill="#090705" stroke="#c8a56c" stroke-width="1.2"/>
+      <ellipse cx="322" cy="264" rx="3.2" ry="1.8" fill="#090705" stroke="#c8a56c" stroke-width="1.1"/>
+      <line x1="220.0" y1="296.0" x2="212.0" y2="362.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="228.8" y1="293.0" x2="220.8" y2="359.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="237.5" y1="290.0" x2="229.5" y2="356.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="246.2" y1="287.0" x2="238.2" y2="353.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="255.0" y1="284.0" x2="247.0" y2="350.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="263.8" y1="281.0" x2="255.8" y2="347.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="272.5" y1="278.0" x2="264.5" y2="344.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="281.2" y1="275.0" x2="273.2" y2="341.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    <line x1="290.0" y1="272.0" x2="282.0" y2="338.0" stroke="#9e855f" stroke-width="0.85" opacity="0.35" stroke-linecap="round"/>
+    </g>
+
+    <!-- Sword hilt & tongs holding blade across anvil -->
+    <g stroke="#d4b37a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+      <!-- Wrapped sword tang/grip & crossguard at left -->
+      <path d="M 66 238 L 136 259 L 132 271 L 62 248 Z" fill="url(#darkFill)" stroke="#dfc490" stroke-width="1.8"/>
+      <circle cx="58" cy="242" r="7.5" fill="url(#darkFill)" stroke="#e8cfa0" stroke-width="1.8"/>
+      <path d="M 134 236 L 144 239 L 130 294 L 120 290 Z" fill="url(#darkFill)" stroke="#ebd5a7" stroke-width="2"/>
+    </g>
+
+    <!-- Single glowing heated sword blade resting flat across anvil face -->
+    <g filter="url(#warmGlow)">
+      <path d="M 148 261 L 318 308 L 352 326 L 312 323 L 144 273 Z"
+            fill="url(#hotBlade)" stroke="#fff2ca" stroke-width="1.7" stroke-linejoin="round"/>
+      <!-- Center fuller ridge -->
+      <line x1="154" y1="268" x2="328" y2="318" stroke="#fff7df" stroke-width="1.2" opacity="0.85"/>
+    </g>
+
+    <!-- Blacksmith hammer poised / striking above the heated blade -->
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Wooden handle angled toward upper right -->
+      <path d="M 242 206 L 368 130 C 376 126, 383 136, 376 143 L 250 222 Z"
+            fill="url(#darkFill)" stroke="#dfc490" stroke-width="2"/>
+      <path d="M 262 204 L 362 142 M 272 208 L 356 156" stroke="#9e845d" stroke-width="0.9" opacity="0.6"/>
+      <!-- Heavy iron hammer head -->
+      <path d="M 200 182 L 244 176 L 260 186 L 254 264 L 222 272 L 198 260 Z"
+            fill="url(#darkFill)" stroke="#ead2a4" stroke-width="2.1"/>
+      <!-- Top & side bevel planes of hammer head -->
+      <polyline points="200,182 224,192 260,186" stroke="#e8cfa0" stroke-width="1.6"/>
+      <line x1="224" y1="192" x2="222" y2="272" stroke="#d5b47a" stroke-width="1.6"/>
+      <!-- Handle eye visible on side -->
+      <ellipse cx="211" cy="224" rx="5.5" ry="11" fill="#1d1710" stroke="#cfa96e" stroke-width="1.3"/>
+      <!-- Warm reflected glow on striking face -->
+      <path d="M 202 260 L 222 271 L 252 264" stroke="#ffdf9e" stroke-width="2.3" filter="url(#fineGlow)"/>
+    </g>
+
+    <!-- Crisp golden-amber forging sparks spraying from impact point -->
+    <g filter="url(#fineGlow)" stroke="#ffd98a" stroke-linecap="round">
+      <line x1="212" y1="258" x2="188" y2="226" stroke-width="1.6"/>
+      <line x1="204" y1="264" x2="168" y2="244" stroke-width="1.3"/>
+      <line x1="232" y1="260" x2="270" y2="232" stroke-width="1.5"/>
+      <line x1="242" y1="270" x2="286" y2="254" stroke-width="1.2"/>
+      <line x1="218" y1="248" x2="198" y2="198" stroke-width="1.1" opacity="0.8"/>
+      <line x1="238" y1="252" x2="278" y2="208" stroke-width="1.1" opacity="0.75"/>
+      <circle cx="178" cy="212" r="2.1" fill="#ffe6ad"/>
+      <circle cx="160" cy="236" r="1.7" fill="#ffd98a"/>
+      <circle cx="192" cy="184" r="1.5" fill="#ffd98a"/>
+      <circle cx="282" cy="222" r="2.0" fill="#ffe6ad"/>
+      <circle cx="296" cy="248" r="1.6" fill="#ffd98a"/>
+      <circle cx="268" cy="192" r="1.4" fill="#ffd98a"/>
+      <circle cx="182" cy="164" r="1.2" fill="#e8cfa0" opacity="0.75"/>
+    </g>
+
+  </g>
+</svg>

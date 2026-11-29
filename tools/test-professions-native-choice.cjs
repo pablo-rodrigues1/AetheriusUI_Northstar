@@ -1,0 +1,20 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const path = require('node:path');
+const source = fs.readFileSync(path.join(__dirname, '../overlay/aetherius-client-main/client/ui-core/modules/professions/professions-module.js'), 'utf8');
+for (const profession of ['blacksmith', 'artificer', 'tanner', 'tailor', 'cook']) test('native choice survives loading: ' + profession, async () => {
+  let def, resolveSnapshot;
+  const win = { __aetheriusWorkshopPendingRecipe: 'wanted', AetheriusUI: { registerModule(d) { def = d; } }, setInterval() { return 1; }, clearInterval() {}, addEventListener() {}, removeEventListener() {} };
+  vm.runInNewContext(source, { window: win, Math, Date, String, Number, Promise });
+  const el = { innerHTML: '', classList: { add() {}, toggle() {} }, addEventListener() {}, removeEventListener() {}, querySelector() { return null; }, querySelectorAll() { return []; }, replaceChildren() {}, contains() { return true; } };
+  const pending = new Promise(resolve => { resolveSnapshot = resolve; });
+  const cleanup = def.mount(el, { route: '/professions/' + profession + '-workshop', request() { return pending; } });
+  assert.doesNotMatch(el.innerHTML, /data-workshop-search/);
+  resolveSnapshot({ ok: true, workshopId: 'ws', profession: { rank: 'novice' }, recipes: [{ id: 'other', name: 'Outro', requiredRank: 'novice', hasIngredients: true }, { id: 'wanted', name: 'Escolhido', requiredRank: 'novice', hasIngredients: true }] });
+  await new Promise(resolve => setImmediate(resolve));
+  assert.match(el.innerHTML, /<h3>Escolhido<\/h3>/);
+  assert.doesNotMatch(el.innerHTML, /data-select-recipe/);
+  cleanup.unmount();
+});

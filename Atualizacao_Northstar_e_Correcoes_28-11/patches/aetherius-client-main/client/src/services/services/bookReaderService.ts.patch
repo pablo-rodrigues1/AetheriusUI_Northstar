@@ -1,0 +1,30 @@
+diff --git a/client/src/services/services/bookReaderService.ts b/client/src/services/services/bookReaderService.ts
+--- a/client/src/services/services/bookReaderService.ts
++++ b/client/src/services/services/bookReaderService.ts
+@@ -38,7 +38,6 @@ const BLOCKING_MENUS: readonly string[] = [
+   "Journal Menu",
+   "MapMenu",
+   "TweenMenu",
+-  "MeridianUI_FocusMenu",
+ ];
+ 
+ interface PendingBookOpen {
+@@ -165,7 +164,7 @@ export class BookReaderService extends ClientListener {
+ 
+     if (
+       this.sp.Ui.isMenuOpen("Book Menu" as Menu) ||
+-      this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu" as Menu) ||
++      this.sp.storage.aetheriusUiFocused === true ||
+       this.sp.Utility.isInMenuMode()
+     ) {
+       return true;
+@@ -366,7 +365,7 @@ export class BookReaderService extends ClientListener {
+     }
+ 
+     if (
+-      this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu" as Menu) ||
++      this.sp.storage.aetheriusUiFocused === true ||
+       this.sp.browser.isFocused()
+     ) {
+       if (!pending.releaseFocusSent) {
+

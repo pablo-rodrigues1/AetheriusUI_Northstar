@@ -1,0 +1,49 @@
+{
+  "id": "stormcloaks",
+  "name": "$STORMCLOAKS",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CW01B", "stage": 200 }
+      ],
+      "maleTitle": "$UNBLOODED",
+      "femaleTitle": "$UNBLOODED"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWSiegeObj", "stage": 9000 }
+      ],
+      "maleTitle": "$ICE_VEINS",
+      "femaleTitle": "$ICE_VEINS"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission04", "stage": 200 }
+      ],
+      "maleTitle": "$BONE_BREAKER",
+      "femaleTitle": "$BONE_BREAKER"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission07", "stage": 200 },
+        { "quest": "CWFortSiegeFort", "stage": 9000 }
+      ],
+      "maleTitle": "$SNOW_HAMMER",
+      "femaleTitle": "$SNOW_HAMMER"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission03", "stage": 200 },
+        { "quest": "CWFortSiegeFort", "stage": 9000 }
+      ],
+      "maleTitle": "$STORMBLADE",
+      "femaleTitle": "$STORMBLADE"
+    }
+  ],
+	"gameFactionCheck":"CWSonsFaction"
+}

@@ -1,0 +1,49 @@
+diff --git a/server/gamemode/professions/item-catalog-adapter.cjs b/server/gamemode/professions/item-catalog-adapter.cjs
+--- a/server/gamemode/professions/item-catalog-adapter.cjs
++++ b/server/gamemode/professions/item-catalog-adapter.cjs
+@@ -179,13 +179,32 @@ function mapUiCategory(row) {
+  * Loads all 25 artisan JSON files from <root>/config/catalogo-itens/.
+  * Returns null if config/catalogo-itens/ is not present so callers can fall back to legacy catalogs.
+  */
++/**
++ * Northstar (27/11): config/receitas-sem-cobj.json lista os itens sem receita nativa (COBJ), que a
++ * AetheriusUIBridge cria em memória. ITEM_AND_RECIPE_ENABLED = false tira o item e a receita do jogo.
++ * Lido ao carregar o catálogo (reinício do servidor), sem recompilar. Arquivo ausente ou inválido = nada
++ * desligado. Devolve o conjunto de recipeIds desligados.
++ */
++function loadDisabledNoCobjRecipes(root) {
++  const file = join(root, 'config', 'receitas-sem-cobj.json');
++  if (!existsSync(file)) return new Set();
++  try {
++    const doc = JSON.parse(readFileSync(file, 'utf8'));
++    return new Set((doc.itens || []).filter(i => i && i.ITEM_AND_RECIPE_ENABLED === false).map(i => i.recipeId));
++  } catch (error) {
++    console.error(`[professions] receitas-sem-cobj.json inválido, ignorado: ${error.message}`);
++    return new Set();
++  }
++}
++
+ function loadItemCatalogRecipes(root) {
+   const dir = join(root, 'config', 'catalogo-itens');
+   if (!existsSync(join(dir, 'Ferreiro_Novato.json'))) return null;
+ 
+   const recipes = [];
+   const skippedIssues = [];
+-  const stats = { total: 0, enabled: 0, loaded: 0, disabled: 0, missingStation: 0, missingInputs: 0 };
++  const stats = { total: 0, enabled: 0, loaded: 0, disabled: 0, disabledNoCobj: 0, missingStation: 0, missingInputs: 0 };
++  const disabledNoCobj = loadDisabledNoCobjRecipes(root);
+ 
+   for (const [profession, profLabel] of Object.entries(PROFESSION_FILES)) {
+     for (const rank of RANKS) {
+@@ -198,6 +217,10 @@ function loadItemCatalogRecipes(root) {
+           stats.disabled += 1;
+           continue;
+         }
++        if (disabledNoCobj.has(row.recipeId)) {
++          stats.disabledNoCobj += 1;
++          continue;
++        }
+         stats.enabled += 1;
+         if (!row.station || !row.station.stableFormKey) {
+           stats.missingStation += 1;
+

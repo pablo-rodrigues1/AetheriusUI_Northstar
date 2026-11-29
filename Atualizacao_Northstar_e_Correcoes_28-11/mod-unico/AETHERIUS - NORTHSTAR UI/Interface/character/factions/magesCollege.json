@@ -1,0 +1,47 @@
+{
+  "id": "magesCollege",
+  "name": "$COLLEGE_WH",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MG01", "stage": 200 }
+      ],
+      "maleTitle": "$STUDENT",
+      "femaleTitle": "$STUDENT"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MG03", "stage": 200 }
+      ],
+      "maleTitle": "$SCHOLAR",
+      "femaleTitle": "$SCHOLAR"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MG05", "stage": 200 }
+      ],
+      "maleTitle": "$WIZARD",
+      "femaleTitle": "$WIZARD"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MG07", "stage": 200 }
+      ],
+      "maleTitle": "$MASTER-WIZARD",
+      "femaleTitle": "$MASTER-WIZARD"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MG08", "stage": 200 }
+      ],
+      "maleTitle": "$ARCHMAGE",
+      "femaleTitle": "$ARCHMAGE"
+    }
+  ],
+	"gameFactionCheck":"CollegeofWinterholdFaction"
+}

@@ -1,0 +1,12 @@
+diff --git a/server/gamemode/supernatural/veil-ritual.js b/server/gamemode/supernatural/veil-ritual.js
+--- a/server/gamemode/supernatural/veil-ritual.js
++++ b/server/gamemode/supernatural/veil-ritual.js
+@@ -133,6 +133,7 @@ function install(mp, { commands, interval = true, now = monotonicMs, log = conso
+       }
+       const gained = receipt === 'confirmed' ? mp.__aetheriusVeilBond?.credit(id, active.mode) : null;
+       if (Number.isFinite(gained) && gained > 0) {
++        mp.__aetheriusMapCorruption?.record(id, 'ritual', active.id);
+         finish(id, session, active, 'completed', null, gained);
+         try { mp.__aetheriusVeilBond.tick(); } catch {}
+       } else finish(id, session, active, 'failed', 'uncertain');
+

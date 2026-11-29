@@ -1,0 +1,16 @@
+{
+	"factionId":"stormcloaks",
+	"loc":"RiftHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionRift",
+	"survival": {
+		"1":"freezing",
+		"2":"cold",
+		"3":"warm",
+		"4":"cold"
+	}
+}

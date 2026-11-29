@@ -1,0 +1,22 @@
+diff --git a/client/src/services/services/helmetToggleService.ts b/client/src/services/services/helmetToggleService.ts
+--- a/client/src/services/services/helmetToggleService.ts
++++ b/client/src/services/services/helmetToggleService.ts
+@@ -10,7 +10,7 @@ import { keybind } from "../../aetherius/keybinds";
+ const HEAD_SLOTS = [0x1, 0x2]; // 30 Head, 31 Hair (capuzes)
+ const STORAGE_KEY = "aetheriusHelmetToggle";
+ const COOLDOWN_MS = 600;
+-const BLOCKING_MENUS = ["Console", "Loading Menu", "Main Menu", "RaceSex Menu", "MeridianUI_FocusMenu"];
++const BLOCKING_MENUS = ["Console", "Loading Menu", "Main Menu", "RaceSex Menu"];
+ 
+ export class HelmetToggleService extends ClientListener {
+   private keyDown = false;
+@@ -28,7 +28,7 @@ export class HelmetToggleService extends ClientListener {
+     this.keyDown = down;
+     if (!pressed || Date.now() - this.lastToggle < COOLDOWN_MS) return;
+     try {
+-      if (this.sp.browser.isFocused() || Utility.isInMenuMode() || BLOCKING_MENUS.some((menu) => Ui.isMenuOpen(menu))) return;
++      if (this.sp.storage.aetheriusUiFocused === true || this.sp.browser.isFocused() || Utility.isInMenuMode() || BLOCKING_MENUS.some((menu) => Ui.isMenuOpen(menu))) return;
+       const phase = (this.sp.storage["skyDeathInputState"] as { phase?: string } | undefined)?.phase;
+       if (phase === "DOWNED" || phase === "GHOST") return;
+       const player = Game.getPlayer();
+

@@ -1,0 +1,16 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Isolamento das views</title>
+<script>
+  let blocked = false;
+  try {
+    void window.parent.document;
+  } catch (error) {
+    blocked = error.name === 'SecurityError';
+  }
+  window.parent.postMessage({
+    channel: 'aetherius-cef-host',
+    op: 'isolation',
+    isolated: blocked && typeof window.skyrimPlatform === 'undefined'
+  }, '*');
+</script>

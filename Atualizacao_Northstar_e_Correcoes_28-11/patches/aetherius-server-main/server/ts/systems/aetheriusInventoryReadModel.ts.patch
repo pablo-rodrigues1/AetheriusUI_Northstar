@@ -1,0 +1,13 @@
+diff --git a/server/ts/systems/aetheriusInventoryReadModel.ts b/server/ts/systems/aetheriusInventoryReadModel.ts
+--- a/server/ts/systems/aetheriusInventoryReadModel.ts
++++ b/server/ts/systems/aetheriusInventoryReadModel.ts
+@@ -118,7 +118,7 @@ export function registerInventoryReadModel(router: UiServerRouter, host: Record<
+       const craftedDesc = spec
+         ? (globalThis as { aetheriusFormatCraftedAlchemyDescription?: (s: unknown) => string }).aetheriusFormatCraftedAlchemyDescription?.(spec)
+         : null;
+-      return { schemaVersion: 1, revision: model.revision, item, description: craftedDesc || reason, previewToken: magic ? null : `native-preview:${item.key}` };
++      return { schemaVersion: 1, revision: model.revision, item, description: craftedDesc || reason };
+     }));
+   }
+   return () => { disposers.forEach(dispose => dispose()); revisions.clear(); records.clear(); };
+

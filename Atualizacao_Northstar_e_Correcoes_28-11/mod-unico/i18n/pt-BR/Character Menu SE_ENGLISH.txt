@@ -1,0 +1,150 @@
+$CONSTELLATION	CONSTELAÇÃO
+$CHARACTER	PERSONAGEM
+$FACTIONS	FACÇÕES
+$STATS	ATRIBUTOS
+$DETAIL_BUTTON_SHOW	Mostrar detalhes
+$DETAIL_BUTTON_HIDE	Ocultar detalhes
+$OPEN_SKILLS_MENU	Abrir habilidades
+$CHANGE_PLAYER_TITLE	Mudar título
+$SPEC	ESPECIALIZAÇÃO
+$TITLE_CONNECTOR	de
+$NO_FACTION	Nenhuma facção ainda
+$UNIT_TIME	pts/s
+$POINTS	pts
+
+$HEAL_RATE	Regeneração de Vida
+$MAGICKA_RATE	Regeneração de Magia
+$STAMINA_RATE	Regeneração de Vigor
+$MOVE_SPEED	Velocidade de Movimento
+$WEAPON_SPEED	Velocidade da Arma
+$MAGIC_RESIST	Resistência à Magia
+$FIRE_RESIST	Resistência a Fogo
+$FROST_RESIST	Resistência a Gelo
+$SHOCK_RESIST	Resistência a Choque
+$POISON_RESIST	Resistência a Veneno
+$DISEASE_RESIST	Resistência a Doenças
+
+$Acrobat	Acrobata
+$Agent	Agente
+$Archer	Arqueiro
+$Assassin	Assassino
+$Barbarian	Bárbaro
+$Bard	Bardo
+$Battlemage	Mago de Batalha
+$Crusader	Cruzado
+$Healer	Curandeiro
+$Knight	Cavaleiro
+$Mage	Mago
+$Monk	Monge
+$Nightblade	Lâmina Noturna
+$Pilgrim	Peregrino
+$Rogue	Vigarista
+$Scout	Batedor
+$Sorcerer	Feiticeiro
+$Spellsword	Espada Arcana
+$Thief	Ladrão
+$Warrior	Guerreiro
+$Witchhunter	Caçador de Bruxas
+
+$Doomstone_Warrior	O Guerreiro
+$Doomstone_Mage	O Mago
+$Doomstone_Thief	O Ladrão
+$Doomstone_Lover	A Amante
+$Doomstone_Lord	O Lorde
+$Doomstone_Lady	A Dama
+$Doomstone_Steed	O Corcel
+$Doomstone_Apprentice	O Aprendiz
+$Doomstone_Atronach	O Atronach
+$Doomstone_Ritual	O Ritual
+$Doomstone_Shadow	A Sombra
+$Doomstone_Tower	A Torre
+$Doomstone_Serpent	A Serpente
+
+$Stealth	Furtividade
+$Combat	Combate
+$Magic	Magia
+
+$Acrobat_Description	Usa a agilidade e a resistência a seu favor. Não tem medo de saltar longas distâncias.
+$Agent_Description	Encantador quando visto e quase invisível nas sombras.
+$Archer_Description	Atirador hábil no combate à distância. Derruba a maioria dos inimigos antes que eles saquem a espada.
+$Assassin_Description	Ágil e silencioso, move-se na escuridão para atacar os desatentos. Nenhuma fechadura o detém.
+$Barbarian_Description	Brutos temíveis que espalham pavor no coração dos inimigos. Rápidos e poderosos como uma tempestade. Dispensam armaduras pesadas e confiam em esmagar os oponentes.
+$Bard_Description	Inteligente e sociável, prefere resolver as coisas primeiro com palavras e depois com a espada.
+$Battlemage_Description	Resolve a maioria dos conflitos com magia ou espada. Uma mistura mortal de estudioso e soldado.
+$Crusader_Description	Combatente que une força bruta e conhecimento medicinal. Engana a morte após cada luta, confiando na restauração para lutar de novo.
+$Healer_Description	Combate venenos e doenças. A antiga arte da restauração é sua aliada, e a arte mortal da destruição, sua arma.
+$Knight_Description	O mais nobre dos combatentes. Forte de corpo e de caráter.
+$Mage_Description	Prefere usar seu vasto conhecimento das artes mágicas, empunhando um poder maior que a lâmina mais afiada.
+$Monk_Description	Rápido e astuto de mãos vazias, forte de espírito. Prefere resolver conflitos com flechas ou punhos.
+$Nightblade_Description	Magia e sombra são suas amigas. Move-se rápido na escuridão, usando magia a seu favor.
+$Pilgrim_Description	Gente robusta, versada nos tomos antigos. Prospera negociando no mercado ou persuadindo os fracos de mente.
+$Rogue_Description	Usa a velocidade em vez da força bruta. Persuasivo na conversa, tem a língua afiada como uma lâmina.
+$Scout_Description	Prefere o campo à vida na cidade. Tem o dom de se esquivar, defender e proteger com grande habilidade.
+$Sorcerer_Description	Supera os guerreiros mais bem equipados confiando nas artes místicas. Diferente de outros magos, tem vigor para vestir as armaduras mais pesadas.
+$Spellsword_Description	Mais ágil que o feiticeiro e mais apto à magia que o cavaleiro, seus ataques são imprevisíveis. Estudioso do combate e da magia.
+$Thief_Description	Lucrar com a perda alheia é sua paixão. Veloz nas sombras e esperto no comércio. Fechaduras são inimigas, e gazuas, suas espadas.
+$Warrior_Description	Sem medo das armas leves, avança na luta sem se importar com ferimentos. Mestre das armas corpo a corpo, confia pouco nas artes mágicas.
+$Witchhunter_Description	Rápido e esperto com magias, usa a distância como aliada. Adversários lentos viram alvo para suas flechas.
+
+$COMPANIONS	Companheiros
+$COHORT	Recruta
+$COMPANION	Companheiro
+$SHIELD_BROTHER	Irmão de Escudo
+$SHIELD_SISTER	Irmã de Escudo
+$HARBINGER	Arauto
+
+$THIEVES	Guilda dos Ladrões
+$AGENT	Agente
+$GUILD_MASTER	Mestre da Guilda
+$NIGHTINGALES	Rouxinóis
+
+$COLLEGE_WH	Colégio de Winterhold
+$STUDENT	Estudante
+$SCHOLAR	Erudito
+$WIZARD	Feiticeiro
+$MASTER-WIZARD	Mestre Feiticeiro
+$ARCHMAGE	Arquimago
+
+$DARK_BROTHERHOOD	Irmandade Sombria
+$APPRENTICE	Aprendiz
+$ASSASSIN	Assassino
+$SILENCER	Silenciador
+$LISTENER	Ouvinte
+
+$EMPIRE	Legião Imperial
+$AUXILIARY	Auxiliar
+$QUAESTOR	Questor
+$PRAEFECT	Prefeito
+$TRIBUNE	Tribuno
+$LEGATE	Legado
+
+$STORMCLOAKS	Mantos da Tormenta
+$UNBLOODED	Sem Sangue
+$ICE_VEINS	Veias de Gelo
+$BONE_BREAKER	Quebra-Ossos
+$SNOW_HAMMER	Martelo de Neve
+$STORMBLADE	Lâmina da Tormenta
+
+$GREYBEARDS	Barbas-Grisalhas
+$DRAGONBORN	Dragonborn
+$YSMIR	Ysmir
+
+$BARDS_COLLEGE	Colégio dos Bardos
+$BARD	Bardo
+$ARCHBARD	Arquibardo
+
+$DAWNGUARD	Guarda da Aurora
+$HUNTER	Caçador
+$HUNTRESS	Caçadora
+$PALADIN	Paladino
+
+$VOLKIHAR	Clã Volkihar
+$COURTIER	Cortesão
+$COURTIERESS	Cortesã
+$LORD	Lorde
+$LADY	Dama
+
+$PENITUS	Penitus Oculatus
+
+$TELVANNI	Casa Telvanni
+$HONOR_MEMBER	Membro Honorário

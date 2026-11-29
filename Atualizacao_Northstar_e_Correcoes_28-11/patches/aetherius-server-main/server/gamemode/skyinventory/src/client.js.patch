@@ -1,0 +1,22 @@
+diff --git a/server/gamemode/skyinventory/src/client.js b/server/gamemode/skyinventory/src/client.js
+--- a/server/gamemode/skyinventory/src/client.js
++++ b/server/gamemode/skyinventory/src/client.js
+@@ -180,7 +180,7 @@ function visual(ctx) {
+         const localClosed=row.id===0x14&&sp.storage.aetheriusInventoryOpen!==true;
+         const show=row.open&&!localClosed&&!higher&&a&&!a.isDead()&&a.is3DLoaded()&&!a.isSwimming()&&!a.isOnMount()&&!expired;
+         // Aetherius: o inventário é o da UI CORE (o bridge esconde o InventoryMenu do jogo).
+-        const menuReady=row.id!==0x14||(sp.storage.aetheriusInventoryOpen===true&&sp.Ui.isMenuOpen('MeridianUI_FocusMenu'));
++        const menuReady=row.id!==0x14||(sp.storage.aetheriusInventoryOpen===true&&sp.storage.aetheriusUiFocused===true);
+         if(!show){if(row.applied||row.bag||row.controls||row.aiDriven)erase(row,!higher&&!a?.isDead(),higher||a?.isDead()===true);cleanup(row,a,now);if(row.id!==0x14&&!row.controls&&!row.aiDriven&&now>=(row.cleanupUntil||0)&&((!row.open&&!row.yielded)||expired))delete rows[row.id];continue;}
+         if(row.id===0x14&&now>=(row.poseAt||0)&&typeof sp.NetImmerse?.hasNode==='function'){
+           row.poseAt=now+200;
+@@ -338,7 +338,7 @@ function input(ctx,visual){
+     const player=sp.Game.getPlayer(),phase=sp.storage.skyDeathInputState?.phase;
+     const panel=sp.storage.skyTentEditorActive===true||sp.storage.skyInventoryBlocked===true||sp.storage.skyNoticesFocused===true||sp.storage.skyHousesFocused===true||sp.storage.skyHousesModel?.open===true||sp.storage.skySocialFocused===true||sp.storage.skyRobberyFocused===true;
+     // Aetherius: inventário e favoritos da UI CORE no lugar do InventoryMenu do jogo.
+-    const now=Date.now(),rawMenu=sp.storage.aetheriusInventoryOpen===true&&sp.Ui.isMenuOpen('MeridianUI_FocusMenu');
++    const now=Date.now(),rawMenu=sp.storage.aetheriusInventoryOpen===true&&sp.storage.aetheriusUiFocused===true;
+     let animationBusy=false;try{animationBusy=player?.getAnimationVariableBool?.('bEasState')===true;}catch{}
+     if(animationBusy)view.yieldToAnimation(0x14,'animation-state:EAS',true);
+     let handoff=sp.storage.skyInventoryHandoff;
+

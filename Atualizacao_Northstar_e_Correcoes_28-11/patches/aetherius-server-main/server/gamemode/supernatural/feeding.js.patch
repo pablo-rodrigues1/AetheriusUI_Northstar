@@ -1,0 +1,12 @@
+diff --git a/server/gamemode/supernatural/feeding.js b/server/gamemode/supernatural/feeding.js
+--- a/server/gamemode/supernatural/feeding.js
++++ b/server/gamemode/supernatural/feeding.js
+@@ -231,6 +231,7 @@ function install(mp,{commands,policy,settings=config,interval=true,now=Date.now,
+ 
+     try { mp.__aetheriusVeilVisuals?.recordFeeding?.(vampire, row.grantId); }
+     catch (error) { log.warn?.('[feeding] aparência após crédito:', error.message); }
++    mp.__aetheriusMapCorruption?.record(vampire, 'feeding', row.id);
+ 
+     try {
+       notice(victim, 'Minha cabeça está confusa... Há um vazio em minha memória. Não consigo me lembrar do que aconteceu nos últimos instantes.');
+

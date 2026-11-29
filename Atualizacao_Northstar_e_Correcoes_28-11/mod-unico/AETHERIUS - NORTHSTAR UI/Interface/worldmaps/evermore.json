@@ -1,0 +1,10 @@
+{
+	"worldName":"KINGDOM OF EVERMORE",
+	"worldID":"0xD62",
+	"mapRegion":"highrock",
+	"plugin":"arnima.esm",
+	"description":"One of the nine Breton kingdoms of High Rock, Evermore is nestled among the rugged mountains of the Wrothgarian Range. A land of towering fortresses, proud knightly orders, and centuries-old rivalries, it has weathered countless wars.",
+	"symbol":2,
+	"priority": 20,
+	"clouds":"DLC02/Sky/DLC2WorldMapCloudBank_Low.nif"
+}

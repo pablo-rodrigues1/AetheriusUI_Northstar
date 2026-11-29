@@ -1,0 +1,13 @@
+diff --git a/server/gameplay/professions/integration/host/install.cjs b/server/gameplay/professions/integration/host/install.cjs
+--- a/server/gameplay/professions/integration/host/install.cjs
++++ b/server/gameplay/professions/integration/host/install.cjs
+@@ -27,7 +27,7 @@ async function install({ mp, pg, commands, bundle, env = process.env, log = cons
+     request(context, action, payload) {
+       if (stopped) return Promise.resolve({ ok: false, code: 'BRIDGE_DISPOSED' });
+       const handler = handlers.get(`professions:${action}`);
+-      if (!handler && world) return world.handle(context, action, payload).catch(error => ({ok:false,code:error.code||'WORLD_REQUEST_FAILED'}));
++      if (!handler && world) return world.handle(context, action, payload).catch(error => ({ok:false,code:error.code||'WORLD_REQUEST_FAILED',message:error.publicMessage||'Não foi possível concluir esta atividade agora.'}));
+       return handler ? inSession(context,()=>handler(context, payload)) : Promise.resolve({ ok: false, code: reason });
+     },
+     runActivity: (context, request) => bridge?.runActivity(context, request) ?? Promise.resolve({ ok: false, code: reason }),
+

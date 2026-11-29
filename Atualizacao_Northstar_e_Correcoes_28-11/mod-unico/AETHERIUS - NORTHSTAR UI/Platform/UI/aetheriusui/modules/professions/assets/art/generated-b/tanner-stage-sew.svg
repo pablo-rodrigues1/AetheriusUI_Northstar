@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="50%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7f4e"/>
+    </linearGradient>
+    <linearGradient id="hotBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f0b865"/>
+      <stop offset="100%" stop-color="#c97b32"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c070" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c88d44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c88d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#e3be7c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Right (underneath) shaped leather armor panel -->
+      <path d="M 196 116 C 266 108, 336 132, 378 168 L 364 468 C 314 484, 248 486, 188 474 Z"
+            fill="url(#darkFill)" stroke="#c7ab7c" stroke-width="1.9"/>
+      <!-- Beveled decorative crease along right panel -->
+      <path d="M 244 134 C 296 134, 336 154, 360 180 L 348 446 C 310 460, 266 462, 232 456"
+            stroke="#947e5a" stroke-width="1.1" opacity="0.58"/>
+      <path d="M 284 226 C 314 236, 336 254, 344 278 M 278 332 C 308 342, 332 356, 342 378"
+            stroke="#8a7452" stroke-width="0.95" opacity="0.48"/>
+
+      <!-- Left (overlapping) shaped leather armor panel -->
+      <path d="M 56 164 C 106 132, 166 118, 224 128 C 232 238, 230 356, 214 480 C 154 478, 96 460, 52 432 Z"
+            fill="url(#darkFill)" stroke="#e4cb98" stroke-width="2.1"/>
+      <!-- Thick cut leather edge thickness strip along overlap -->
+      <path d="M 224 128 C 232 238, 230 356, 214 480" stroke="#f0d9ab" stroke-width="2.4"/>
+      <path d="M 218 130 C 226 238, 224 356, 208 478" stroke="#9e855f" stroke-width="1.1" opacity="0.65"/>
+      <!-- Left panel embossed trim & soft leather folds -->
+      <path d="M 76 176 C 118 152, 162 142, 194 148 L 184 456 C 142 452, 102 438, 72 418"
+            stroke="#947e5a" stroke-width="1.15" opacity="0.58"/>
+      <path d="M 88 264 C 122 276, 152 282, 174 280 M 84 356 C 118 366, 148 370, 170 366"
+            stroke="#8a7452" stroke-width="0.95" opacity="0.48"/>
+
+      <!-- Completed stitches & remaining punched holes -->
+      <circle cx="202.0" cy="176.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="224.0" cy="181.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 202.0 176.0 Q 213.0 174.0 224.0 181.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="204.1" cy="202.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="226.1" cy="207.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 204.1 202.0 Q 215.1 200.0 226.1 207.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="205.9" cy="228.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="227.9" cy="233.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 205.9 228.0 Q 216.9 226.0 227.9 233.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="207.2" cy="254.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="229.2" cy="259.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 207.2 254.0 Q 218.2 252.0 229.2 259.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="207.9" cy="280.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="229.9" cy="285.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 207.9 280.0 Q 218.9 278.0 229.9 285.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="207.9" cy="306.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="229.9" cy="311.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 207.9 306.0 Q 218.9 304.0 229.9 311.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/><circle cx="207.2" cy="332.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><circle cx="229.2" cy="337.0" r="2.2" fill="#0d0a07" stroke="#c7a976" stroke-width="1.1"/><path d="M 207.2 332.0 Q 218.2 330.0 229.2 337.0" stroke="#edd6a8" stroke-width="2.2" stroke-linecap="round"/>
+      <circle cx="206.0" cy="360.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="228.0" cy="365.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="203.0" cy="386.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="225.0" cy="391.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="200.0" cy="412.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="222.0" cy="417.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="197.0" cy="438.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/><circle cx="219.0" cy="443.0" r="2.3" fill="#0a0806" stroke="#b99a69" stroke-width="1.2"/>
+
+      <!-- Graceful curved leatherworking steel needle piercing active stitch hole cleanly -->
+      <g filter="url(#fineGlow)">
+        <path d="M 192 346 L 318 258 C 324 254, 330 260, 324 266 L 200 356 L 182 356 Z"
+              fill="#edd6a8" stroke="#18120c" stroke-width="1.4"/>
+        <!-- Needle eye at upper-right end -->
+        <ellipse cx="316" cy="264" rx="2.0" ry="5.5" transform="rotate(52 316 264)" fill="#120e09"/>
+      </g>
+
+      <!-- Clean S-curve waxed thread trailing from needle eye down to spool (no messy tangle) -->
+      <path d="M 318 265 C 354 282, 364 334, 332 376 C 304 412, 286 432, 298 456"
+            stroke="#f2deb2" stroke-width="2.3" filter="url(#fineGlow)"/>
+      <path d="M 206 348 C 178 362, 152 356, 144 338"
+            stroke="#dfc593" stroke-width="2.0" opacity="0.88"/>
+
+      <!-- Wooden thread spool resting at lower-right -->
+      <g transform="translate(314, 468) rotate(-22)">
+        <ellipse cx="0" cy="-24" rx="24" ry="9" fill="#18130d" stroke="#d9b980" stroke-width="1.7"/>
+        <path d="M -18 -21 L -18 21 C -18 26, 18 26, 18 21 L 18 -21 Z" fill="url(#darkFill)" stroke="#c9a46a" stroke-width="1.6"/>
+        <path d="M -18 -12 C -6 -8, 6 -8, 18 -12 M -18 -4 C -6 0, 6 0, 18 -4 M -18 4 C -6 8, 6 8, 18 4 M -18 12 C -6 16, 6 16, 18 12"
+              stroke="#e5ca98" stroke-width="1.25" opacity="0.82"/>
+        <ellipse cx="0" cy="24" rx="24" ry="9" fill="url(#darkFill)" stroke="#d9b980" stroke-width="1.7"/>
+      </g>
+    </g>
+
+  </g>
+</svg>

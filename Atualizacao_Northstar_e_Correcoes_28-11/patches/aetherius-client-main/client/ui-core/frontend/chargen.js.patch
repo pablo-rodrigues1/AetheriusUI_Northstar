@@ -1,0 +1,12 @@
+diff --git a/client/ui-core/frontend/chargen.js b/client/ui-core/frontend/chargen.js
+--- a/client/ui-core/frontend/chargen.js
++++ b/client/ui-core/frontend/chargen.js
+@@ -1,6 +1,6 @@
+ (() => {
+   'use strict';
+-  const root = document.getElementById('meridian-creator');
++  const root = document.getElementById('aetherius-creator');
+   const $ = selector => root.querySelector(selector);
+   const $$ = selector => [...root.querySelectorAll(selector)];
+   const state = { races: [], categories: [], sliders: [], category: null, name: '', sex: 'male', hidden: false };
+

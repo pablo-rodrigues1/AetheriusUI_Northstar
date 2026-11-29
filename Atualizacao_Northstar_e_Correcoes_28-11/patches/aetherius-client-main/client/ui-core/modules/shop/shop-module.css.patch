@@ -1,0 +1,20 @@
+diff --git a/client/ui-core/modules/shop/shop-module.css b/client/ui-core/modules/shop/shop-module.css
+--- a/client/ui-core/modules/shop/shop-module.css
++++ b/client/ui-core/modules/shop/shop-module.css
+@@ -1,5 +1,5 @@
+ /* Aetherius Loja 0.5.1 — palette from UI/UX - Melhorias, 2026-11-03. All product styles scoped to the mounted shop. */
+-#aetherius-shop{--shop-bg:rgba(0,0,0,.73);--shop-surface:rgba(255,255,255,.025);--shop-line:#ffffff1c;--shop-text:#f0f1f1;--shop-secondary:#d4d8db;--shop-muted:#b7bec2;--shop-green:#69cf99;--shop-control-line:rgba(255,255,255,.22);--shop-hover:rgba(255,255,255,.04);--shop-selected:rgba(255,255,255,.06);--shop-danger:#d98a7c;--shop-gap:18px;--shop-radius:4px;color-scheme:dark;background:var(--shop-bg);color:var(--shop-text);font:15px/1.5 AetheriusFutura,'Segoe UI',Arial,sans-serif;border-radius:8px;overflow:hidden;isolation:isolate}
++#aetherius-shop{--shop-bg:rgba(0,0,0,.73);--shop-surface:rgba(255,255,255,.025);--shop-line:#ffffff1c;--shop-text:#f0f1f1;--shop-secondary:#d4d8db;--shop-muted:#b7bec2;--shop-green:#e6e6e6;--shop-control-line:rgba(255,255,255,.22);--shop-hover:rgba(255,255,255,.04);--shop-selected:rgba(255,255,255,.06);--shop-danger:#d98a7c;--shop-gap:18px;--shop-radius:4px;color-scheme:dark;background:var(--shop-bg);color:var(--shop-text);font:15px/1.5 AetheriusFutura,'Segoe UI',Arial,sans-serif;border-radius:8px;overflow:hidden;isolation:isolate}
+ #aetherius-shop *{box-sizing:border-box}
+ #aetherius-shop [hidden]{display:none!important}
+ #aetherius-shop h1,#aetherius-shop h2,#aetherius-shop h3,#aetherius-shop p{margin:0}
+@@ -128,7 +128,7 @@
+ #aetherius-shop details.shop-note p{margin-top:8px}
+ 
+ /* The Classes palette applies only while Shop is mounted; CORE owns navigation. */
+-#aetherius-shell.is-shop-workspace{--accent:#69cf99;--text:#f0f1f1;--muted:#b7bec2;--launcher-cream:#f0f1f1;--launcher-green-line:#ffffff1c;--launcher-green-deep:#ffffff1c}
++#aetherius-shell.is-shop-workspace{--accent:#e6e6e6;--text:#f0f1f1;--muted:#b7bec2;--launcher-cream:#f0f1f1;--launcher-green-line:#ffffff1c;--launcher-green-deep:#ffffff1c}
+ #aetherius-shell.is-shop-workspace .world-shade{background:rgba(0,0,0,.12)}
+ #aetherius-shell.is-shop-workspace .workspace-frame{background:transparent;border-color:transparent;box-shadow:0 22px 60px rgba(0,0,0,.32)}
+ #aetherius-shell.is-shop-workspace .workspace-topline{background:rgba(0,0,0,.73);border-color:#ffffff1c}
+

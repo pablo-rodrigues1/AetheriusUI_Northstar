@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no" ?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" version="1.1" width="511" height="511" viewBox="0 0 511 511" xml:space="preserve">
+<desc>Created with Fabric.js 3.6.6</desc>
+<defs>
+</defs>
+<g transform="matrix(1 0 0 1 257 256)"  >
+<g style=""   >
+		<g transform="matrix(1 0 0 1 -1.7 101.1)" id="Layer_1"  >
+<radialGradient id="SVGID_SVGID_1__10" gradientUnits="userSpaceOnUse" gradientTransform="matrix(1 0 0 1 0 0)"  cx="253.9225" cy="356.758" r="123.4621" fx="253.6356" fy="331.2965">
+<stop offset="1.501762%" style="stop-color:rgb(191,255,198);stop-opacity: 0.7"/>
+<stop offset="20.549999999999997%" style="stop-color:rgb(134,223,156);stop-opacity: 0.6737"/>
+<stop offset="46.23%" style="stop-color:rgb(62,183,103);stop-opacity: 0.6383"/>
+<stop offset="64.73%" style="stop-color:rgb(17,159,70);stop-opacity: 0.6128"/>
+<stop offset="74.03999999999999%" style="stop-color:rgb(0,149,57);stop-opacity: 0.6"/>
+</radialGradient>
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: url(#SVGID_SVGID_1__10); fill-rule: nonzero; opacity: 0.5;"  transform=" translate(-253.8, -356.6)" d="M 284 269.5 L 129 256.6 l -15.5 56.7 l 11 54 l 41.8 59.6 l 32.6 22.5 l 50 11.1 l 51.1 -10.4 l 25.3 -10.6 c 0 0 37.7 -16.8 62.7 -85 c 1.6 -4.4 6.1 -45.9 6.1 -45.9 l -11.7 -55.9 L 284 269.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -10.63 235.09)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-244.87, -490.59)" d="M 254.6 474.6 c -1.1 1.2 -0.4 18.9 -0.5 20.8 c 0 0 2.6 3.9 2.6 3.9 c -0.4 2.1 -2.9 5.7 -4.3 7.3 c -2.8 0.8 -8.6 1.5 -11.5 1.2 c -2.7 -0.9 -6.1 -3 -7.8 -5.3 c -0.3 -2.8 0.6 -6.7 2.6 -8.6 c -0.2 -5.1 -0.7 -15.5 -1 -20.6" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 6.5 186.21)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-262, -441.71)" d="M 157 419.1 c 0 0 -1.4 5.4 -1.4 5.4 l 6.8 12.8 c 3.3 8.9 6 10.5 12.9 16.1 c 24.5 9.6 54.8 19.1 81.4 16.9 c 0 0 26.3 0 26.3 0 c 12.4 -2.4 36.8 -9.3 48.4 -14.1 c 0 0 21.8 -15.1 21.8 -15.1 c 4.4 -2.1 12.6 -19.1 15.2 -23 c 0 0 -2.6 -5.3 -2.6 -5.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 52.32 202.6)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-307.82, -458.1)" d="M 255 478.2 c 26.8 3.3 53.3 -5.5 77.4 -15.9 c 6.3 -6.2 19.2 -18.8 25.5 -25 v 11.3 c 3.5 2.5 2.6 3.9 2.7 7.6 c -2.8 4.1 -4.6 3.5 -8.9 4.1 c -3.1 -0.1 -5.5 0.2 -7.8 -2.4 c 0.4 -1.3 1.6 -3.9 2.4 -5.1 c 0 0 0 -2.5 0 -2.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -47.35 211.65)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-208.15, -467.15)" d="M 234 476.6 c -17.6 -1.5 -38.9 -5.5 -51.7 -18.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -120.1 84.25)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-135.4, -339.75)" d="M 157.7 419.9 c -31.5 -27 -39.8 -49.6 -49.2 -88.7 c 5 -20.9 5.6 -55.6 16.7 -74.6 c 2.3 0.6 10.9 1 11.8 3.9 c -11.1 10.3 -13 45.6 -15.7 59.5 c 0 0 -0.3 18.2 -0.3 18.2 l 7.3 29.6 l 9.5 18.6 c 3.1 4.6 23.6 31.3 24.5 36.5 L 157.7 419.9 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 24.25 103.06)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-279.75, -358.56)" d="M 158.7 418.2 c 40.9 51.4 114.1 50.5 170 26.8 c 0 0 21.6 -14.8 21.6 -14.8 l 16.2 -20.9 c 4.4 -6.6 15.3 -22.2 19.1 -29.1 c 0 0 11.6 -32 11.6 -32 s 3.6 -23.9 3.6 -23.9 s -3 -27.6 -3 -27.6 c -2.2 -15.4 -4.4 -27.1 -14.1 -40.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -4.47 -205.15)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-251.03, -50.35)" d="M 234.6 79.4 c -13.6 -9 -19.4 -20.3 -17.9 -36.6 c 5.2 -9.1 8 -13 16.8 -19.1 c 0 0 12.3 -2.4 12.3 -2.4 l 14.3 3.5 c 13 8.1 16.8 13 25 25.5 c -1.4 10.8 4.3 17.5 -4.8 27" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 2.59 -187.55)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-258.09, -67.95)" d="M 236.2 80.7 V 66.9 l 4.1 -6.6 c 0 0 8.6 -3.7 8.6 -3.7 c 10.2 -0.9 14 -3.4 24.1 1.8 c 7.7 8.4 7.9 9.9 5.9 21" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0.9 -139.52)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-256.4, -115.98)" d="M 236.2 96.3 v 20.1 c -3.3 -0.2 -9.6 -0.1 -12.5 1.8 c 0 0 0 8.1 0 8.1 h -15.2 c -2.3 0.7 -6.3 1.7 -10.5 2 c 0 0 -1.1 15.8 -1.1 15.8 c -7.7 12.1 -18.8 30.8 -32.5 37 c -0.7 0 -15.7 2.6 -15.7 2.6 c -3.6 4.3 -10.8 13.1 -14.3 17.5 c 28.9 22.1 106.4 23.4 143.1 22.6 c 13.2 -1.7 37.7 -4.2 50.7 -6.4 c 14.8 -2 38.7 -5.6 50.2 -16.2 c 0 0 0 -4.4 0 -4.4 l -13.6 -14.7 l -8.4 -3.1 l -11.6 -3.7 c 0 0 -9.1 -6.6 -9.1 -6.6 c -3.8 -4.8 -14.2 -18 -15.2 -24.1 c 0 0 -1.6 -12.7 -1.6 -12.7 s -4.5 -5.5 -4.5 -5.5 c -3.7 0 -17.5 -1.6 -20.9 -1.8 c 0 0 -0.2 -5 -0.2 -5 c -3.1 -1.5 -9.7 -4.1 -12.9 -5 c 0 0 -0.7 -18.6 -0.7 -18.6 s 10.5 -6.8 10.5 -6.8 l 7.7 -12.5 l 3.4 -10.3 c -2.1 -19.9 -1.8 -23.9 -13.6 -41.2 c 0 0 -18.2 -12.9 -18.2 -12.9 S 249.4 8 249.4 8 l -14.5 1.8 c -8.5 3.9 -23.4 11.5 -29.3 19.5 c -3.6 12.5 -5.2 19.2 -1.8 32 c 6.1 14 7.3 17.6 18.9 28.3 c 1.1 0.5 16.2 10.6 17.3 9.1 c 0 0 3 -4.3 3 -4.3 c 0.2 -3.9 1.5 -11.4 -2.3 -14" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 2.2 -132.1)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-257.7, -123.4)" d="M 226.6 122.1 c 0 0 19.1 2.6 19.1 2.6 l 22.2 -1.3 c 3.2 -0.1 18.3 0.6 20.9 -1.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -89.25 -56.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-166.25, -198.65)" d="M 147.4 191 c 4.2 1.2 8.2 2.6 12.1 4.4 c 2.2 1.1 4.2 2.6 6.4 3.6 c 6.4 2.7 13.1 4.4 19.9 6 c 0 0 -0.1 0.8 -0.1 0.8 c -7.2 0.7 -14.6 0.8 -21.7 -0.7 c -2.7 -0.6 -5.7 -1 -8.3 -2.2 c -2.6 -1.3 -4.9 -3.4 -6.6 -5.8 c -1.1 -1.7 -2 -3.5 -2.4 -5.6 C 146.8 191.5 147.4 191 147.4 191 L 147.4 191 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 89.82 -59.1)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-345.32, -196.4)" d="M 320.4 206.3 c 8.9 -2.4 20.1 -5.2 28.7 -8.2 c 1.8 -0.7 3.6 -1.5 5.4 -2.3 c 3.5 -1.6 7.1 -2.6 10.7 -3.7 l -1.5 1.8 c 1.3 -2.3 3.5 -5.4 4.3 -7.9 c 0 0 0.8 -0.2 0.8 -0.2 c 2 3.2 1.5 7.3 1 10.9 c -3.7 3.2 -8.1 5.7 -12.8 6.6 c -2.1 0.4 -4.1 0.7 -6.1 1.1 c -10 1.8 -20.2 2.5 -30.3 2.6 C 320.5 207.1 320.4 206.3 320.4 206.3 L 320.4 206.3 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 23.65 -80.31)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-279.15, -175.19)" d="M 280.4 154.5 c 2.6 -0.6 4.6 -0.1 5.7 -3.2 c -0.2 -2.8 -2.9 -3.5 -4.9 -4.6 c -3.9 0 -12.2 0 -16.1 0 c -2.3 1.1 -7.9 1.9 -8.1 5.4 c 1 4.6 5.3 4.6 9 4.4 c 0.7 6.2 3.1 15.8 -0.9 21.3 c -3.6 4.3 -21.2 18.7 -14.6 24.1 c 9.9 1.6 54.2 4.8 58.6 -5.2 c 1.3 -4.6 -5 -7 -8 -9.2 c -2.8 -2.5 -19.9 -14.3 -20.1 -18.5 c 0 0 -0.6 -10.8 -0.6 -10.8 C 280.3 157.4 278.7 155.1 280.4 154.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 23.51 -66.5)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-279.01, -189)" d="M 282.8 190.3 c -1.5 -0.6 -3 -1.3 -4.4 -2 c 0 0 0.7 0.1 0.7 0.1 c -3 1.4 -6.1 2.7 -9.2 3.9 l 1.4 -1.4 c -0.2 1 -0.6 2.6 -0.5 3.3 c 0 -0.7 -0.6 -1.5 -1.2 -1.8 c 0 0 0.2 0.1 0.2 0.1 c 2.1 0.7 4.2 1.4 6.3 2.1 c 0 0 -1.5 -0.2 -1.5 -0.2 c 2.1 -0.5 4.2 -0.9 6.3 -1.3 c 2.1 -0.4 4.2 -0.8 6.4 -1.1 l -2.4 2.2 c 0.5 -2.2 1.1 -4.4 1.7 -6.5 l 0.9 2.8 c -2.2 -2.1 -4.4 -4.3 -6.6 -6.5 c 0 0 0.9 0.5 0.9 0.5 c -5.4 -1.9 -10.8 -4 -16 -6.6 c 5.9 0.3 11.7 1.2 17.5 2.2 c 2.6 2 5.3 4.1 7.8 6.2 c 0 0 1.2 1 1.2 1 l -0.4 1.8 c -0.6 2.8 -1.2 5.7 -1.9 8.5 c -4.9 0.9 -9.8 1.7 -14.7 2.4 c 0 0 -0.9 0.1 -0.9 0.1 l -0.6 -0.3 c -2.1 -0.9 -4.3 -1.9 -6.4 -2.9 c -1.9 -0.8 -1.9 -2.6 -1.4 -4.3 c 0.4 -1.4 1 -2.7 1.5 -4.1 c 3.7 -0.7 7.5 -1.4 11.3 -1.8 C 280.3 187.9 281.6 189 282.8 190.3 L 282.8 190.3 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -94.76 -28.13)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-160.74, -227.37)" d="M 147.5 210 c -0.7 5.3 -2.9 12.7 -3 16.7 c 0 -0.1 -0.3 -0.4 -0.1 -0.2 c 0.2 0.2 1.3 1.2 1.5 1.4 c 4.2 3.3 9.2 5.3 14.5 6.3 c 4.9 1.1 9.5 2.9 14.1 5 c 2.3 1.1 4.7 2.4 6.9 4.2 c 0 0 -0.2 0.8 -0.2 0.8 c -5.4 0.9 -10.5 0.7 -15.8 -0.1 c -5.3 -0.8 -10.2 -3.4 -14.8 -6.1 c -3.7 -2.1 -7.4 -5.1 -9.9 -8.6 c -0.2 -0.3 -0.4 -0.7 -0.5 -1 c -0.2 -0.7 -0.1 -1.5 0 -1.9 c 0.6 -3.4 2.1 -6.4 3.4 -9.5 c 0.9 -2 2.3 -5 3.1 -7 C 146.7 209.9 147.5 210 147.5 210 L 147.5 210 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 120 -42.7)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-375.5, -212.8)" d="M 374 205.3 c 1.6 2.2 3 4.5 4.1 6.9 c 0.5 1.1 1.8 2.2 1.5 3.6 c -0.4 1.8 -1.3 3 -2.9 4.4 c 0 0 -0.8 0.1 -0.8 0.1 c -2 -0.7 -3.2 -1.6 -4.2 -3.1 c -0.3 -0.6 -0.4 -1.2 -0.3 -1.9 c 0.4 -1.3 0.5 -2.6 0.6 -3.9 c 0.3 -2 0.6 -4 1.2 -6 C 373.2 205.4 374 205.3 374 205.3 L 374 205.3 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 1.68 -22.2)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-257.18, -233.3)" d="M 137.6 206.7 c -15.6 3 -25.8 8.6 -34.3 22.5 c 0 0 3.9 7.2 3.9 7.2 c 5.6 4.3 24.9 14.1 31.6 16 c 51.5 8.7 112.5 9.9 164.9 9.1 c 30.2 -4.4 67.3 -5.4 94.5 -19.7 c 2 -1.1 9.5 -7.5 9.5 -7.5 c 1.4 -4.2 4.8 -9.1 2.7 -14.1 c 0 0 -8.4 -7.4 -8.4 -7.4 c -6.3 -1.9 -21.3 -7.4 -27.7 -7.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -141.9 -11.25)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-113.6, -244.25)" d="M 103.3 229.2 c 0.4 3.4 1.5 8.9 3.4 11.9 c 4.5 5.7 11.4 13.9 17.2 18.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 19.1 -8.52)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-274.6, -246.98)" d="M 137.8 260.8 c 51.6 9.3 109.1 14.4 161.5 11.2 c 22 -1.7 56.1 -4.1 76.7 -12.6 c 6.2 -2.3 18.8 -7.1 24.9 -9.7 c 0 0 6.4 -7.3 6.4 -7.3 c 0.2 -2.5 6.2 -19.2 3.3 -21.4" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 140.25 17.95)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-395.75, -273.45)" d="M 393.1 252.9 c 3.5 11.2 5.4 29.3 5.3 41.1" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 44.7 -16.32)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-300.2, -239.18)" d="M 228.9 248.5 c 18.3 -0.1 36.6 -0.6 54.8 -2.1 c 12.1 -0.9 24.1 -2.3 35.9 -4.8 c 17.7 -3.7 35.1 -6.5 51.5 -15 c 0 0 0.5 0.6 0.5 0.6 c -8.4 9.4 -20.5 14.9 -32.4 18.5 c -11.9 3.7 -24.4 4.5 -36.8 5.3 c -12.3 0.8 -24.6 0.9 -36.9 0.6 c -12.3 -0.4 -24.5 -1.1 -36.7 -2.3 L 228.9 248.5 L 228.9 248.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -76.45 204.65)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-179.05, -460.15)" d="M 173 454.2 l -2.2 5.1 c 1.9 4.8 3 4.9 7.5 6.8 c 5.1 -1.5 6.8 -0.2 9 -5.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 22.81 -168.15)" id="Layer_1"  >
+<path style="stroke: rgb(0,0,0); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-278.31, -87.35)" d="M 279.3 79.4 c -1.7 10.6 -3.2 3.7 -0.5 15.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 0.7 -118.25)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(0,0,0); fill-rule: nonzero; opacity: 1;"  transform=" translate(-256.2, -137.25)" d="M 203.1 132.9 c 4.3 0.8 9.6 1.9 13.4 2.7 c 5 0.3 17 1.1 21.2 1.5 c 9 -0.4 19.7 -0.5 27.9 -1 c 9.5 -1.3 19 -1.7 28.6 -1.6 c 2.8 0.1 6.9 0.1 9.6 0.3 c 0 0 -0.5 0.1 -0.5 0.1 c 1.9 -0.7 3.8 -1.4 5.8 -2 l 0.3 0.5 c -1.6 1.3 -3.3 2.5 -5 3.7 c 0 0 -0.4 0.1 -0.4 0.1 c -9.3 1.9 -18.9 3.3 -28.4 4 c -3.2 0.2 -6.5 0.3 -9.8 0.4 c -9.4 -0.5 -18.8 -0.6 -28.1 -1 l -0.2 0 l 0 0 l -10.6 -1.6 l -10.6 -1.6 c -4.5 -1.3 -8.9 -2.6 -13.3 -4 C 203 133.5 203.1 132.9 203.1 132.9 L 203.1 132.9 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -12.9 238.3)" id="Layer_1"  >
+<polyline style="stroke: rgb(0,0,0); stroke-width: 2; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-4.1,0.4 -0.6,-0.4 4.1,0 " />
+</g>
+		<g transform="matrix(1 0 0 1 -15.93 231.09)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-239.57, -486.59)" d="M 249.3 470.6 c -1.1 1.2 -0.4 18.9 -0.5 20.8 c 0 0 2.6 3.9 2.6 3.9 c -0.4 2.1 -2.9 5.7 -4.3 7.3 c -2.8 0.8 -8.6 1.5 -11.5 1.2 c -2.7 -0.9 -6.1 -3 -7.8 -5.3 c -0.3 -2.8 0.6 -6.7 2.6 -8.6 c -0.2 -5.1 -0.7 -15.5 -1 -20.6" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 1.1 182.21)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-256.6, -437.71)" d="M 151.6 415.1 c 0 0 -1.4 5.4 -1.4 5.4 l 6.8 12.8 c 3.3 8.9 6 10.5 12.9 16.1 c 24.5 9.6 54.8 19.1 81.4 16.9 c 0 0 26.3 0 26.3 0 c 12.4 -2.4 36.8 -9.3 48.4 -14.1 c 0 0 21.8 -15.1 21.8 -15.1 c 4.4 -2.1 12.6 -19.1 15.2 -23 c 0 0 -2.6 -5.3 -2.6 -5.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 46.92 198.7)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-302.42, -454.2)" d="M 249.6 474.3 c 26.8 3.3 53.3 -5.5 77.4 -15.9 c 6.3 -6.2 19.2 -18.8 25.5 -25 v 11.3 c 3.5 2.5 2.6 3.9 2.7 7.6 c -2.8 4.1 -4.6 3.5 -8.9 4.1 c -3.1 -0.1 -5.5 0.2 -7.8 -2.4 c 0.4 -1.3 1.6 -3.9 2.4 -5.1 c 0 0 0 -2.5 0 -2.5" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -52.65 207.65)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-202.85, -463.15)" d="M 228.7 472.6 c -17.6 -1.5 -38.9 -5.5 -51.7 -18.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -125.5 80.25)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-130, -335.75)" d="M 152.3 415.9 c -31.5 -27 -39.8 -49.6 -49.2 -88.7 c 5 -20.9 5.6 -55.6 16.7 -74.6 c 2.3 0.6 10.9 1 11.8 3.9 c -11.1 10.3 -13 45.6 -15.7 59.5 c 0 0 -0.3 18.2 -0.3 18.2 l 7.3 29.6 l 9.5 18.6 c 3.1 4.6 23.6 31.3 24.5 36.5 L 152.3 415.9 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 18.85 99.16)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-274.35, -354.66)" d="M 153.3 414.3 c 40.9 51.4 114.1 50.5 170 26.8 c 0 0 21.6 -14.8 21.6 -14.8 l 16.2 -20.9 c 4.4 -6.6 15.3 -22.2 19.1 -29.1 c 0 0 11.6 -32 11.6 -32 s 3.6 -23.9 3.6 -23.9 s -3 -27.6 -3 -27.6 c -2.2 -15.4 -4.4 -27.1 -14.1 -40.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -9.87 -209.05)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-245.63, -46.45)" d="M 229.2 75.5 c -13.6 -9 -19.4 -20.3 -17.9 -36.6 c 5.2 -9.1 8 -13 16.8 -19.1 c 0 0 12.3 -2.4 12.3 -2.4 l 14.3 3.5 c 13 8.1 16.8 13 25 25.5 c -1.4 10.8 4.3 17.5 -4.8 27" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -2.81 -191.45)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-252.69, -64.05)" d="M 230.8 76.8 V 63 l 4.1 -6.6 c 0 0 8.6 -3.7 8.6 -3.7 c 10.2 -0.9 14 -3.4 24.1 1.8 c 7.7 8.4 7.9 9.9 5.9 21" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -4.5 -143.47)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 7; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-251, -112.03)" d="M 230.8 92.3 v 20.1 c -3.3 -0.2 -9.6 -0.1 -12.5 1.8 c 0 0 0 8.1 0 8.1 h -15.2 c -2.3 0.7 -6.3 1.7 -10.5 2 c 0 0 -1.1 15.8 -1.1 15.8 c -7.7 12.1 -18.8 30.8 -32.5 37 c -0.7 0 -15.7 2.6 -15.7 2.6 c -3.6 4.3 -10.8 13.1 -14.3 17.5 c 28.9 22.1 106.4 23.4 143.1 22.6 c 13.2 -1.7 37.7 -4.2 50.7 -6.4 c 14.8 -2 38.7 -5.6 50.2 -16.2 c 0 0 0 -4.4 0 -4.4 l -13.6 -14.7 l -8.4 -3.1 l -11.6 -3.7 c 0 0 -9.1 -6.6 -9.1 -6.6 c -3.8 -4.8 -14.2 -18 -15.2 -24.1 c 0 0 -1.6 -12.7 -1.6 -12.7 s -4.5 -5.5 -4.5 -5.5 c -3.7 0 -17.5 -1.6 -20.9 -1.8 c 0 0 -0.2 -5 -0.2 -5 c -3.1 -1.5 -9.7 -4.1 -12.9 -5 c 0 0 -0.7 -18.6 -0.7 -18.6 s 10.5 -6.8 10.5 -6.8 l 7.7 -12.5 l 3.4 -10.3 c -2.1 -19.9 -1.8 -23.9 -13.6 -41.2 c 0 0 -18.2 -12.9 -18.2 -12.9 S 244 4.1 244 4.1 l -14.5 1.8 c -8.5 3.9 -23.4 11.5 -29.3 19.5 c -3.6 12.5 -5.2 19.2 -1.8 32 c 6.1 14 7.3 17.6 18.9 28.3 c 1.1 0.5 16.2 10.6 17.3 9.1 c 0 0 3 -4.3 3 -4.3 c 0.2 -3.9 1.5 -11.4 -2.3 -14" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -3.1 -136)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-252.4, -119.5)" d="M 221.3 118.2 c 0 0 19.1 2.6 19.1 2.6 l 22.2 -1.3 c 3.2 -0.1 18.3 0.6 20.9 -1.3" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -94.55 -60.85)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-160.95, -194.65)" d="M 142.1 187 c 4.2 1.2 8.2 2.6 12.1 4.4 c 2.2 1.1 4.2 2.6 6.4 3.6 c 6.4 2.7 13.1 4.4 19.9 6 c 0 0 -0.1 0.8 -0.1 0.8 c -7.2 0.7 -14.6 0.8 -21.7 -0.7 c -2.7 -0.6 -5.7 -1 -8.3 -2.2 c -2.6 -1.3 -4.9 -3.4 -6.6 -5.8 c -1.1 -1.7 -2 -3.5 -2.4 -5.6 C 141.5 187.6 142.1 187 142.1 187 L 142.1 187 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 84.42 -63)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-339.92, -192.5)" d="M 315 202.4 c 8.9 -2.4 20.1 -5.2 28.7 -8.2 c 1.8 -0.7 3.6 -1.5 5.4 -2.3 c 3.5 -1.6 7.1 -2.6 10.7 -3.7 l -1.5 1.8 c 1.3 -2.3 3.5 -5.4 4.3 -7.9 c 0 0 0.8 -0.2 0.8 -0.2 c 2 3.2 1.5 7.3 1 10.9 c -3.7 3.2 -8.1 5.7 -12.8 6.6 c -2.1 0.4 -4.1 0.7 -6.1 1.1 c -10 1.8 -20.2 2.5 -30.3 2.6 C 315.1 203.1 315 202.4 315 202.4 L 315 202.4 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 18.25 -83.31)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-273.75, -172.19)" d="M 275 151.5 c 2.6 -0.6 4.6 -0.1 5.7 -3.2 c -0.2 -2.8 -2.9 -3.5 -4.9 -4.6 c -3.9 0 -12.2 0 -16.1 0 c -2.3 1.1 -7.9 1.9 -8.1 5.4 c 1 4.6 5.3 4.6 9 4.4 c 0.7 6.2 3.1 15.8 -0.9 21.3 c -3.6 4.3 -21.2 18.7 -14.6 24.1 c 9.9 1.6 54.2 4.8 58.6 -5.2 c 1.3 -4.6 -5 -7 -8 -9.2 c -2.8 -2.5 -19.9 -14.3 -20.1 -18.5 c 0 0 -0.6 -10.8 -0.6 -10.8 C 274.9 154.4 273.3 152.2 275 151.5 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 18.11 -70.4)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-273.61, -185.1)" d="M 277.4 186.4 c -1.5 -0.6 -3 -1.3 -4.4 -2 l 0.7 0.1 c -3 1.4 -6.1 2.7 -9.2 3.9 l 1.4 -1.4 c -0.2 1 -0.6 2.6 -0.5 3.3 c 0 -0.7 -0.6 -1.5 -1.2 -1.8 c 0 0 0.2 0.1 0.2 0.1 c 2.1 0.7 4.2 1.4 6.3 2.1 c 0 0 -1.5 -0.2 -1.5 -0.2 c 2.1 -0.5 4.2 -0.9 6.3 -1.3 c 2.1 -0.4 4.2 -0.8 6.4 -1.1 l -2.4 2.2 c 0.5 -2.2 1.1 -4.4 1.7 -6.5 l 0.9 2.8 c -2.2 -2.1 -4.4 -4.3 -6.6 -6.5 c 0 0 0.9 0.5 0.9 0.5 c -5.4 -1.9 -10.8 -4 -16 -6.6 c 5.9 0.3 11.7 1.2 17.5 2.2 c 2.6 2 5.3 4.1 7.8 6.2 c 0 0 1.2 1 1.2 1 s -0.4 1.8 -0.4 1.8 c -0.6 2.8 -1.2 5.7 -1.9 8.5 c -4.9 0.9 -9.8 1.7 -14.7 2.4 c 0 0 -0.9 0.1 -0.9 0.1 l -0.6 -0.3 c -2.1 -0.9 -4.3 -1.9 -6.4 -2.9 c -1.9 -0.8 -1.9 -2.6 -1.4 -4.3 c 0.4 -1.4 1 -2.7 1.5 -4.1 c 3.7 -0.7 7.5 -1.4 11.3 -1.8 C 275 183.9 276.2 185.1 277.4 186.4 L 277.4 186.4 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -100.06 -32.13)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-155.44, -223.37)" d="M 142.2 206 c -0.7 5.3 -2.9 12.7 -3 16.7 c 0 -0.1 -0.3 -0.4 -0.1 -0.2 c 0.2 0.2 1.3 1.2 1.5 1.4 c 4.2 3.3 9.2 5.3 14.5 6.3 c 4.9 1.1 9.5 2.9 14.1 5 c 2.3 1.1 4.7 2.4 6.9 4.2 c 0 0 -0.2 0.8 -0.2 0.8 c -5.4 0.9 -10.5 0.7 -15.8 -0.1 c -5.3 -0.8 -10.2 -3.4 -14.8 -6.1 c -3.7 -2.1 -7.4 -5.1 -9.9 -8.6 c -0.2 -0.3 -0.4 -0.7 -0.5 -1 c -0.2 -0.7 -0.1 -1.5 0 -1.9 c 0.6 -3.4 2.1 -6.4 3.4 -9.5 c 0.9 -2 2.3 -5 3.1 -7 C 141.4 205.9 142.2 206 142.2 206 L 142.2 206 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 114.6 -46.6)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-370.1, -208.9)" d="M 368.6 201.4 c 1.6 2.2 3 4.5 4.1 6.9 c 0.5 1.1 1.8 2.2 1.5 3.6 c -0.4 1.8 -1.3 3 -2.9 4.4 c 0 0 -0.8 0.1 -0.8 0.1 c -2 -0.7 -3.2 -1.6 -4.2 -3.1 c -0.3 -0.6 -0.4 -1.2 -0.3 -1.9 c 0.4 -1.3 0.5 -2.6 0.6 -3.9 c 0.3 -2 0.6 -4 1.2 -6 C 367.9 201.5 368.6 201.4 368.6 201.4 L 368.6 201.4 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -3.72 -26.2)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-251.78, -229.3)" d="M 132.2 202.7 c -15.6 3 -25.8 8.6 -34.3 22.5 c 0 0 3.9 7.2 3.9 7.2 c 5.6 4.3 24.9 14.1 31.6 16 c 51.5 8.7 112.5 9.9 164.9 9.1 c 30.2 -4.4 67.3 -5.4 94.5 -19.7 c 2 -1.1 9.5 -7.5 9.5 -7.5 c 1.4 -4.2 4.8 -9.1 2.7 -14.1 c 0 0 -8.4 -7.4 -8.4 -7.4 c -6.3 -1.9 -21.3 -7.4 -27.7 -7.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -147.3 -15.25)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-108.2, -240.25)" d="M 97.9 225.2 c 0.4 3.4 1.5 8.9 3.4 11.9 c 4.5 5.7 11.4 13.9 17.2 18.2" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 13.7 -12.42)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-269.2, -243.08)" d="M 132.4 256.9 c 51.6 9.3 109.1 14.4 161.5 11.2 c 22 -1.7 56.1 -4.1 76.7 -12.6 c 6.2 -2.3 18.8 -7.1 24.9 -9.7 c 0 0 6.4 -7.3 6.4 -7.3 c 0.2 -2.5 6.2 -19.2 3.3 -21.4" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 134.85 13.95)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-390.35, -269.45)" d="M 387.7 248.9 c 3.5 11.2 5.4 29.3 5.3 41.1" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 39.4 -20.22)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-294.9, -235.28)" d="M 223.6 244.6 c 18.3 -0.1 36.6 -0.6 54.8 -2.1 c 12.1 -0.9 24.1 -2.3 35.9 -4.8 c 17.7 -3.7 35.1 -6.5 51.5 -15 c 0 0 0.5 0.6 0.5 0.6 c -8.4 9.4 -20.5 14.9 -32.4 18.5 c -11.9 3.7 -24.4 4.5 -36.8 5.3 c -12.3 0.8 -24.6 0.9 -36.9 0.6 c -12.3 -0.4 -24.5 -1.1 -36.7 -2.3 L 223.6 244.6 L 223.6 244.6 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -81.75 200.75)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-173.75, -456.25)" d="M 167.7 450.3 l -2.2 5.1 c 1.9 4.8 3 4.9 7.5 6.8 c 5.1 -1.5 6.8 -0.2 9 -5.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 17.51 -172.05)" id="Layer_1"  >
+<path style="stroke: rgb(255,255,255); stroke-width: 6; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  transform=" translate(-273.01, -83.45)" d="M 274 75.5 c -1.7 10.6 -3.2 3.7 -0.5 15.9" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -4.61 -122.15)" id="Layer_1"  >
+<path style="stroke: none; stroke-width: 1; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 4; fill: rgb(255,255,255); fill-rule: nonzero; opacity: 1;"  transform=" translate(-250.89, -133.35)" d="M 197.8 129 c 4.3 0.8 9.6 1.9 13.4 2.7 c 5 0.3 17 1.1 21.2 1.5 c 9 -0.4 19.7 -0.5 27.9 -1 c 9.5 -1.3 19 -1.7 28.6 -1.6 c 2.8 0.1 6.9 0.1 9.6 0.3 c 0 0 -0.5 0.1 -0.5 0.1 c 1.9 -0.7 3.8 -1.4 5.8 -2 l 0.3 0.5 c -1.6 1.3 -3.3 2.5 -5 3.7 c 0 0 -0.4 0.1 -0.4 0.1 c -9.3 1.9 -18.9 3.3 -28.4 4 c -3.2 0.2 -6.5 0.3 -9.8 0.4 c -9.4 -0.5 -18.8 -0.6 -28.1 -1 c 0 0 -0.2 0 -0.2 0 l 0 0 l -10.6 -1.6 c 0 0 -10.6 -1.6 -10.6 -1.6 c -4.5 -1.3 -8.9 -2.6 -13.3 -4 C 197.6 129.5 197.8 129 197.8 129 L 197.8 129 z" stroke-linecap="round" />
+</g>
+		<g transform="matrix(1 0 0 1 -19.2 236.4)" id="Layer_1"  >
+<polyline style="stroke: rgb(255,255,255); stroke-width: 2; stroke-dasharray: none; stroke-linecap: butt; stroke-dashoffset: 0; stroke-linejoin: miter; stroke-miterlimit: 10; fill: none; fill-rule: nonzero; opacity: 1;"  points="-4.1,0.4 -0.7,-0.4 4.1,0 " />
+</g>
+</g>
+</g>
+</svg>

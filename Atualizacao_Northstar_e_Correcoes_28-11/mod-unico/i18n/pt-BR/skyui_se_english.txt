@@ -1,0 +1,325 @@
+$ALL	TUDO
+$FILTER	FILTRAR
+$STOLEN	ROUBADO
+$EQUIPPED	EQUIPADO
+$ENCHANTED	ENCANTADO
+$V/W	V/P
+$VALUE/WEIGHT	VALOR/PESO
+$SPELL COST	CUSTO
+$FIRST WORD	1ª PALAVRA
+$SECOND WORD	2ª PALAVRA
+$THIRD WORD	3ª PALAVRA
+$SCHOOL	ESCOLA
+$SKILL LEVEL	NÍVEL
+$TIME LEFT	RESTANTE
+$SOURCE	ORIGEM
+$FAVORITE	FAVORITO
+$TYPE	TIPO
+$MATERIAL	MATERIAL
+$MAT	MAT
+$CLASS	CLASSE
+$MAGNITUDE	MAGNITUDE
+$MAG	MAG
+$DURATION	DURAÇÃO
+$DUR	DUR
+$TIME	TEMPO
+$DAM	DAN
+$WGT	PESO
+$VAL	VAL
+$ARM	ARM
+$WEAPONS	ARMAS
+$AMMO	MUNIÇÃO
+$EFFECT	EFEITO
+$Armor	Armadura
+$None	Nenhum
+$Light	Leve
+$Heavy	Pesada
+$Clothing	Roupas
+$Jewelry	Joias
+$Body	Corpo
+$Head	Cabeça
+$Hands	Mãos
+$Forearms	Antebraços
+$Feet	Pés
+$Calves	Panturrilhas
+$Shield	Escudo
+$Amulet	Amuleto
+$Ring	Anel
+$Mask	Máscara
+$Circlet	Diadema
+$Ears	Orelhas
+$Tail	Cauda
+$Grand	Grandiosa
+$Greater	Grande
+$Common	Comum
+$Lesser	Menor
+$Petty	Ínfima
+$Weapon	Arma
+$Melee	Corpo a corpo
+$Sword	Espada
+$Dagger	Adaga
+$War Axe	Machado de Guerra
+$Mace	Maça
+$Greatsword	Montante
+$Warhammer	Martelo de Guerra
+$Battleaxe	Machado de Batalha
+$Bow	Arco
+$Staff	Cajado
+$Crossbow	Besta
+$Spear	Lança
+$Pickaxe	Picareta
+$Wood Axe	Machado de Lenha
+$Arrow	Flecha
+$Bolt	Virote
+$Potion	Poção
+$Poison	Veneno
+$Food	Comida
+$Drink	Bebida
+$Scroll	Pergaminho
+$Book	Livro
+$Spell Tome	Tomo de Magia
+$Recipe	Receita
+$Note	Nota
+$Map	Mapa
+$Ingredient	Ingrediente
+$Misc	Diversos
+$Lockpick	Gazua
+$Gem	Gema
+$Tool	Ferramenta
+$Remains	Restos
+$Leather	Couro
+$Strips	Tiras
+$Hide	Pele
+$Ore	Minério
+$Ingot	Lingote
+$Claw	Garra
+$Clutter	Bugigangas
+$Torch	Tocha
+$Key	Chave
+$Soul Gem	Gema da Alma
+$Firewood	Lenha
+$Gold	Ouro
+$Artifact	Artefato
+$Toy	Brinquedo
+$House Part	Peça de Casa
+$Spell	Magia
+$Alteration	Alteração
+$Destruction	Destruição
+$Illusion	Ilusão
+$Restoration	Restauração
+$Other	Outros
+$Magical	Mágico
+$Daedric	Daédrico
+$Dragonplate	Placas de Dragão
+$Nightingale	Rouxinol
+$Ebony	Ébano
+$Dragonscale	Escamas de Dragão
+$Orcish	Órquico
+$Steel Plate	Placas de Aço
+$Glass	Vidro
+$Elven Gilded	Élfico Dourado
+$Dwarven	Anão
+$Scaled	Escamado
+$Steel	Aço
+$Brotherhood	Irmandade
+$Elven	Élfico
+$Iron Banded	Ferro Reforçado
+$Leather	Couro
+$Imperial	Imperial
+$Studded	Tachonado
+$Fur	Pele
+$Iron	Ferro
+$Stormcloak	Manto da Tormenta
+$Silver	Prata
+$Wood	Madeira
+$Nordic	Nórdico
+$Bonemold	Osso Moldado
+$Chitin	Quitina
+$Morag Tong	Morag Tong
+$Stalhrim	Stalhrim
+$Deathbrand	Marca da Morte
+$Draugr	Draugr
+$Draugr Honed	Draugr Afiado
+$Falmer	Falmer
+$Falmer Honed	Falmer Afiado
+$Forsworn	Renegado
+$Dawnguard	Guarda da Aurora
+$Falmer Hardened	Falmer Endurecido
+$Hunter	Caçador
+$Vampire	Vampiro
+$Aetherium	Etério
+$Dragonbone	Osso de Dragão
+$MOD CONFIGURATION	CONFIGURAÇÃO DE MODS
+$Default	Padrão
+$Defaults	Padrões
+$Search	Buscar
+$Magic	Magia
+$Inventory	Inventário
+$Switch Tab	Trocar aba
+$Equip Mode	Modo de equipar
+$Column	Coluna
+$Order	Ordem
+$Open Slider	Abrir controle
+$Open Menu	Abrir menu
+$Toggle	Alternar
+$Pick Color	Escolher cor
+$Input Text	Digitar texto
+$Remap	Remapear
+$Unmap	Desmapear
+$Find Location	Localizar
+$General	Geral
+$Favorite Groups	Grupos de Favoritos
+$Advanced	Avançado
+$Item List	Lista de Itens
+$Font Size	Tamanho da Fonte
+$Quantity Menu Min. Count	Qtd. mín. para menu de quantidade
+$Category Icon Theme	Tema dos ícones de categoria
+$Disable Icon Colors	Desativar cores dos ícones
+$Previous Column	Coluna anterior
+$Next Column	Próxima coluna
+$Item Card	Cartão do Item
+$3D Item	Item 3D
+$Align	Alinhar
+$Horizontal Offset	Deslocamento horizontal
+$Vertical Offset	Deslocamento vertical
+$Horizontal Anchor	Âncora horizontal
+$Vertical Anchor	Âncora vertical
+$Orientation	Orientação
+$Icon Size	Tamanho do ícone
+$Icon Group Count	Ícones por grupo
+$Minimum Time Left	Tempo restante mínimo
+$Scale	Escala
+$Disable Positioning	Desativar posicionamento
+$SWF Version Checking	Verificar versão dos SWF
+$Active Effects HUD	HUD de Efeitos Ativos
+$Left	Esquerda
+$Right	Direita
+$Center	Centro
+$Top	Topo
+$Bottom	Base
+$On	Ligado
+$Off	Desligado
+$Enabled	Ativado
+$Vertical	Vertical
+$Horizontal	Horizontal
+$SKI_INFO1{}	Padrão: {}
+$SKI_INFO2{}	Quantidade de itens necessária para abrir o menu de quantidade, ou 0 para desativar.\nPadrão: {}
+$SKI_INFO3{}	SWFs incompatíveis ou desatualizados podem quebrar o SkyUI. Isto só desativa o aviso!\nPadrão: {}
+$SKI_INFO4{}	Desativa o posicionamento do item 3D.\nPadrão: {}
+$SKI_INFO5{}	Oculta efeitos com tempo restante maior que este. 0 mostra todos.\nPadrão: {}
+$SKI_INFO6	Cada grupo pode ser configurado individualmente.
+$SKI_INFO7{}	Desequipar toda a armadura antes de usar o grupo?\nPadrão: {}
+$SKI_INFO8{}	Desequipar as duas mãos antes de usar o grupo?\nPadrão: {}
+$SKI_INFO9{}	Desequipar a munição antes de usar o grupo?\nPadrão: {}
+$SKI_MSG1	Este controle exige um mapeamento de teclado.
+$SKI_MSG2{}	Esta tecla já está mapeada para:\n{}\n\nTem certeza de que deseja continuar?
+$GEAR	EQUIPAMENTO
+$AID	AUXÍLIO
+$SHOUTS	GRITOS
+$GROUP	GRUPO
+$Group {}	Grupo {}
+$Show Button Help	Mostrar ajuda dos botões
+$Preferences	Preferências
+$Confirm Group	Confirmar grupo
+$Select Group	Selecionar grupo
+$Group	Agrupar
+$Ungroup	Desagrupar
+$Set Group Icon	Definir ícone do grupo
+$Set Main Hand	Definir mão principal
+$Save Equip State	Salvar equipamento
+$Group Use	Usar grupo
+$Toggle Focus	Alternar foco
+$Unequip Armor	Desequipar armadura
+$Unequip Hands	Desequipar mãos
+$Unequip Ammo	Desequipar munição
+$Map Menu	Mapa
+$Favorites Menu	Favoritos
+$Inventory Menu	Inventário
+$Magic Menu	Magia
+$Barter Menu	Comércio
+$Container Menu	Recipiente
+$Crafting Menu	Criação
+$Gift Menu	Presentes
+$EXPPROT	CALOR
+$EXPPROTLOW	Calor
+$RAINPROT	COBERTURA
+$RAINPROTLOW	Cobertura
+$Javelin	Dardo
+$Pike	Pique
+$Halberd	Alabarda
+$Rapier	Rapieira
+$Quarterstaff	Bastão
+$Whip	Chicote
+$Katana	Katana
+$Scythe	Foice
+$Gun	Arma de fogo
+$MCMMenuName	SkyUI
+$SLOT	ESPAÇO
+$TOTAL WEIGHT	PESO TOTAL
+$T.WGT	P.TOT
+$TOTAL VALUE	VALOR TOTAL
+$T.VAL	V.TOT
+$BASE DAMAGE	DANO BASE
+$B.DAM	D.BAS
+$REACH	ALCANCE
+$RCH	ALC
+$SPEED	VELOCIDADE
+$SPD	VEL
+$STAGGER	ATORDOAR
+$STGR	ATD
+$WRM	CAL
+$IJBag	Bolsa
+$IJEarrings	Brincos
+$IJEar Cuffs	Argolas de Orelha
+$IJBracelet	Pulseira
+$IJCrown	Coroa
+$IJTorc	Torque
+$IJChoker	Gargantilha
+$IJNecklace	Colar
+$FSForget	Esquecer
+$CraftBlacksmith	Forja de Ferreiro
+$CraftAnvil	Bigorna
+$CraftSmelter	Fundição
+$CraftArmorSmithing	Forja de Armaduras
+$CraftWeaponSmithing	Forja de Armas
+$CraftTanningRack	Curtume
+$CraftCookingSpit	Espeto
+$CraftCookingPot	Caldeirão
+$CraftPot	Panela
+$Load:	Carga:
+$Weight	Peso
+$Value	Valor
+$TotalMCM	Total MCM:
+$SaveGameMissingCreationsCheck Missing Creation Check
+$Mod Manager	Gerenciador de Mods
+-------------SkyUI AIO Survival(SAS)------------------
+$Greater Powers can only be used once a day!	Poderes maiores só podem ser usados uma vez por dia!
+$Lesser Power	Poder Menor
+$Greater Power	Poder Maior
+$Ready	Pronto
+$COOLDOWN	RECARGA
+
+$HUNGER	FOME
+$HNGR	FOME
+$THIRST	SEDE
+$TRST	SEDE
+$WARMTH	CALOR
+$WRMT	CAL
+$COVR	COBR
+$FORTIFY WARMTH	FORTIFICAR CALOR
+$F.WRMT	F.CAL
+$RESTORE COLD	RESTAURAR FRIO
+$R.COLD	R.FRIO
+
+$SLOT	ESPAÇO
+$TOTAL WEIGHT	PESO TOTAL
+$T.WGT	P.TOT
+
+$BASE ARM	ARMADURA BASE
+$B.ARM	A.BAS
+
+$BASE DAMAGE	DANO BASE
+$B.DAM	D.BAS
+$REACH	ALCANCE
+$RCH	ALC
+$SPEED	VELOCIDADE

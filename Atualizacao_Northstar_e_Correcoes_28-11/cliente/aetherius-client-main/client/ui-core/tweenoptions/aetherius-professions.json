@@ -1,0 +1,7 @@
+{
+  "papyrus_event": "AetheriusTween_professions",
+  "menuName": "PROFISSÕES",
+  "icon": "aetherius_professions",
+  "priority": 63,
+  "category": "left"
+}

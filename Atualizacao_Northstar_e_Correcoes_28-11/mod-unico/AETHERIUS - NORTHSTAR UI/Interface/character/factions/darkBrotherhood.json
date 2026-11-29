@@ -1,0 +1,39 @@
+{
+  "id": "darkBrotherhood",
+  "name": "$DARK_BROTHERHOOD",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DB02", "stage": 200 }
+      ],
+      "maleTitle": "$APPRENTICE",
+      "femaleTitle": "$APPRENTICE"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DB03", "stage": 200 }
+      ],
+      "maleTitle": "$ASSASSIN",
+      "femaleTitle": "$ASSASSIN"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DB07", "stage": 200 }
+      ],
+      "maleTitle": "$SILENCER",
+      "femaleTitle": "$SILENCER"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DB11", "stage": 200 }
+      ],
+      "maleTitle": "$LISTENER",
+      "femaleTitle": "$LISTENER"
+    }
+  ],
+	"gameFactionCheck":"DarkBrotherhoodFaction"
+}

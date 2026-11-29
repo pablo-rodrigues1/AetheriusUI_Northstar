@@ -1,0 +1,24 @@
+{
+  "id": "greybeards",
+  "name": "$GREYBEARDS",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MQ105", "stage": 160 }
+      ],
+      "maleTitle": "$DRAGONBORN",
+      "femaleTitle": "$DRAGONBORN",
+			"rankDisplayOnly":true
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MQ105Ustengrav", "stage": 60 }
+      ],
+      "maleTitle": "$YSMIR",
+      "femaleTitle": "$YSMIR",
+			"rankDisplayOnly":true
+    }
+  ]
+}

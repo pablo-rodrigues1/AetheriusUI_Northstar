@@ -1,0 +1,121 @@
+diff --git a/server/gamemode/phase0-basic.js b/server/gamemode/phase0-basic.js
+--- a/server/gamemode/phase0-basic.js
++++ b/server/gamemode/phase0-basic.js
+@@ -473,6 +473,20 @@ async function boot() {
+     }
+ 
+     await moduleRegistry.bootAll();
++    // Northstar: authenticated customPacket request for the native political map.
++    const politicalMap = require(path.join(gamemodeDir, 'sky-houses', 'src', 'political-map'));
++    const politicalRequests = new Map();
++    uiEventRouter.register('politicalmap', (actorId, event) => {
++      if (event.type !== 'politicalmap:request') return false;
++      const houses = mp.__skyHouses;
++      if (!houses || !(mp.get(0, 'onlinePlayers') || []).includes(actorId)) return true;
++      const now = Date.now();
++      for (const [id, at] of politicalRequests) if (now - at >= 500) politicalRequests.delete(id);
++      if (politicalRequests.has(actorId)) return true;
++      politicalRequests.set(actorId, now);
++      politicalMap.send(mp, actorId, politicalMap.packet(houses, mp.__aetheriusMapCorruption?.snapshot()));
++      return true;
++    });
+     // Install after the owners of SkyDeath/SkySocial hooks. Never pre-claim their event names.
+     if (typeof mp !== 'undefined') {
+       const supernatural = require(path.join(gamemodeDir, 'supernatural-service')).install(mp, {
+@@ -482,6 +496,30 @@ async function boot() {
+       require(path.join(gamemodeDir, 'supernatural', 'blood-reserve')).install(mp, { commands });
+       require(path.join(gamemodeDir, 'supernatural', 'vampire-sun')).install(mp);
+       require(path.join(gamemodeDir, 'supernatural', 'blood-presentation')).install(mp);
++      // Northstar (27/11): ficha do Character Menu nativo (adaptadores de classe, sobrenatural, profissão...).
++      try {
++        const sheet = require(path.join(gamemodeDir, 'northstar', 'character-sheet.cjs')).install(mp);
++        const removeCharacter = commands.removeActiveCharacter;
++        const removeWithSheet = function (actorId, ...args) {
++          try { return removeCharacter.call(this, actorId, ...args); }
++          finally { sheet.characterLeft(actorId); }
++        };
++        commands.removeActiveCharacter = removeWithSheet;
++        const shutdownAll = moduleRegistry.shutdownAll;
++        const stopSheet = () => {
++          sheet.stop();
++          if (commands.removeActiveCharacter === removeWithSheet) commands.removeActiveCharacter = removeCharacter;
++          if (moduleRegistry.shutdownAll === shutdownWithSheet) moduleRegistry.shutdownAll = shutdownAll;
++          process.removeListener('exit', stopSheet);
++        };
++        const shutdownWithSheet = async function (...args) {
++          try { return await shutdownAll.apply(this, args); }
++          finally { stopSheet(); }
++        };
++        moduleRegistry.shutdownAll = shutdownWithSheet;
++        process.once('exit', stopSheet);
++      }
++      catch (err) { console.error('[northstar] ficha do Character Menu desligada:', err.message); }
+       require(path.join(gamemodeDir, 'supernatural', 'blood-effects')).install(mp);
+       try {
+         require(path.join(gamemodeDir, 'supernatural', 'veil-bond')).install(mp, { commands }).tick();
+@@ -498,6 +536,11 @@ async function boot() {
+       } catch (error) { console.error('[veil] Aparência indisponível:', error.message); }
+       try { require(path.join(gamemodeDir, 'supernatural', 'feeding')).install(mp, { commands }); }
+       catch (error) { console.error('[feeding] BLOQUEADO (journal/configuração inválidos; requer conferência):', error.message); }
++      try {
++        require(path.join(gamemodeDir, 'sky-houses', 'src', 'map-corruption')).install(mp, () => {
++          if (mp.__skyHouses) politicalMap.broadcast(mp, mp.__skyHouses);
++        });
++      } catch (error) { console.error('[corrupção] Configuração inválida:', error.message); }
+       try { require(path.join(gamemodeDir, 'supernatural', 'forced-werewolf')).install(mp, { commands }); }
+       catch (error) { console.error('[werewolf-forced] Desativado (registro/configuração inválidos):', error.message); }
+       for (const id of mp.get(0, 'onlinePlayers') || []) supernatural.onCharacterActive(id);
+@@ -608,43 +651,7 @@ ${text}` : text);
+     }
+   }
+ 
+-  // Aetherius (19/11): diagnóstico do Meridian (queda de FPS com menus abertos). O client
+-  // (meridianDiagnosticsService.ts) manda o resumo do MeridianUI.log, o .ini ativo e o FPS com e sem
+-  // menu; aqui vira uma linha JSON por relatório em logs/diagnostico-meridian.jsonl.
+-  const meridianDiagAt = new Map();
+-  function saveMeridianDiagnostic(actorId, packet) {
+-    try {
+-      const now = Date.now();
+-      if (now - (meridianDiagAt.get(actorId) || 0) < 60000) return;
+-      meridianDiagAt.set(actorId, now);
+-      const str = (v, max = 300) => typeof v === 'string' ? v.slice(0, max) : null;
+-      const num = v => Number.isFinite(v) ? v : null;
+-      const fps = f => f && typeof f === 'object' ? { fps: num(f.fps), seconds: num(f.seconds), slowFrames: num(f.slowFrames), worstMs: num(f.worstMs) } : null;
+-      const log = packet.meridianLog && typeof packet.meridianLog === 'object' ? packet.meridianLog : {};
+-      const layers = {};
+-      for (const [k, v] of Object.entries(log.renderLayers || {}).slice(0, 6)) if (/^[A-Za-z]{1,24}$/.test(k) && Number.isInteger(v)) layers[k] = v;
+-      let name = null, profileId = null;
+-      try { name = str(mp.get(actorId, 'appearance')?.name, 60); } catch { }
+-      try { profileId = num(mp.get(actorId, 'profileId')); } catch { }
+-      const entry = {
+-        at: new Date(now).toISOString(), actorId: actorId.toString(16), profileId, name,
+-        report: num(packet.report), playedMinutes: num(packet.playedMinutes),
+-        fpsMenuOpen: fps(packet.fpsMenuOpen), fpsMenuClosed: fps(packet.fpsMenuClosed),
+-        meridian: {
+-          found: log.found === true, adapter: str(log.adapter), transport: str(log.transport), compositor: str(log.compositor),
+-          resolution: str(log.resolution, 60), keyedProbe: str(log.keyedProbe), syncCopyFallback: log.syncCopyFallback === true,
+-          renderLayers: layers, iniOverrides: str(log.iniOverrides), gpuCopyTimeouts: num(log.gpuCopyTimeouts),
+-          gpuDeviceRemoved: num(log.gpuDeviceRemoved), errors: num(log.errors), tooLargeBytes: num(log.tooLargeBytes), error: str(log.error, 200),
+-        },
+-        ini: Array.isArray(packet.meridianIni) ? packet.meridianIni.filter(l => typeof l === 'string').slice(0, 12).map(l => l.slice(0, 80)) : null,
+-      };
+-      const dir = path.resolve(gamemodeDir, '..', 'logs');
+-      fs.mkdirSync(dir, { recursive: true });
+-      fs.appendFileSync(path.join(dir, 'diagnostico-meridian.jsonl'), JSON.stringify(entry) + '\n');
+-    } catch (err) {
+-      console.error('[diag-meridian] falha ao gravar:', err.message);
+-    }
+-  }
++
+ 
+   mp.on('customPacket', (userId, content) => {
+     try {
+@@ -654,7 +661,6 @@ ${text}` : text);
+       const uiEvent = JSON.parse(content);
+       // Aetherius (06/11): diagnóstico F10 de interiores (client cellDiagnosticsService) -> logs/diag-celula/.
+       if (uiEvent?.customPacketType === 'aetheriusDiagCell') { saveCellDiagnostic(actorId, uiEvent); return; }
+-      if (uiEvent?.customPacketType === 'aetheriusDiagMeridian') { saveMeridianDiagnostic(actorId, uiEvent); return; }
+       if (uiEvent?.customPacketType === 'aetheriusSecModules') { securityModules?.handle(actorId, uiEvent); return; }
+       if (uiEvent?.customPacketType === 'aetheriusDiag') { globalThis.aetheriusDiag?.handlePacket(actorId, uiEvent); return; }
+       // admin:request/clientResult, enemy:level (a cada troca de mira), os pedidos da UI do TAB e os de clima/hora não vão pro log:
+

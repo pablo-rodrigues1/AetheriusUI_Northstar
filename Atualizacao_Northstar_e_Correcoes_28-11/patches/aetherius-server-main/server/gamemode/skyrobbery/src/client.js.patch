@@ -1,0 +1,13 @@
+diff --git a/server/gamemode/skyrobbery/src/client.js b/server/gamemode/skyrobbery/src/client.js
+--- a/server/gamemode/skyrobbery/src/client.js
++++ b/server/gamemode/skyrobbery/src/client.js
+@@ -42,7 +42,7 @@ function input(ctx,config,render,applyPose){
+   let up=sp.storage.skyRobberyHandsUp===true,poseApplied=false,lastBeat=0,lastV=0,lastB=0,vDown=false,bDown=false,escDown=false,raising=false,raiseAt=0;
+   const alive=()=>!sp.storage.skyDeathInputState?.phase||sp.storage.skyDeathInputState.phase==='ALIVE';
+   // Aetherius (06/11): digitando num painel (F7, UI CORE), as letras chegavam aqui pelo teclado físico ("helmet" disparou atalhos). Ignora as teclas de ação enquanto outro painel tem o teclado.
+-  const uiTyping=()=>{try{if(sp.storage.skyRobberyFocused===true)return false;return sp.browser?.isFocused?.()===true||sp.Ui?.isMenuOpen?.('MeridianUI_FocusMenu')===true;}catch{return false;}};
++  const uiTyping=()=>{try{if(sp.storage.skyRobberyFocused===true)return false;return sp.browser?.isFocused?.()===true||sp.storage?.aetheriusUiFocused===true;}catch{return false;}};
+   const close=()=>{send('close');sp.storage.skyRobberyFocused=false;sp.browser?.setFocused(sp.storage.skySocialFocused===true);const m=sp.storage.skyRobberyModel;if(m)sp.browser?.executeJavaScript('('+render.toString()+')('+JSON.stringify({...m,session:null})+');');};
+   const lowerHands=()=>{up=false;raising=false;poseApplied=false;sp.storage.skyRobberyHandsUp=false;send('hands',{up:false});applyPose(sp,sp.Game.getPlayer(),false);};
+   const toggleHands=()=>{
+

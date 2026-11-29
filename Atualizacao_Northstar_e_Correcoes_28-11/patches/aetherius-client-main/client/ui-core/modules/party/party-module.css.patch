@@ -1,0 +1,16 @@
+diff --git a/client/ui-core/modules/party/party-module.css b/client/ui-core/modules/party/party-module.css
+--- a/client/ui-core/modules/party/party-module.css
++++ b/client/ui-core/modules/party/party-module.css
+@@ -11,9 +11,9 @@
+ .party-introduction h2 { font-size: 30px; margin: 8px 0; }
+ .aetherius-party button,.aetherius-party input,.aetherius-party select { font: inherit; color: #f1f2f3; border: 1px solid #ffffff50; background: #101512; padding: 10px 14px; border-radius: 2px; }
+ .aetherius-party button { cursor: pointer; font-size: 14px; }
+-.aetherius-party button:hover { border-color: #69cf99; }
++.aetherius-party button:hover { border-color: #e6e6e6; }
+ .aetherius-party button:disabled { opacity: .5; cursor: default; }
+-.aetherius-party :focus-visible { outline: 2px solid #69cf99; outline-offset: 3px; }
++.aetherius-party :focus-visible { outline: 2px solid #e6e6e6; outline-offset: 3px; }
+ .aetherius-party .party-toolbar { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px; align-items: center; }
+ .aetherius-party .party-members article { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; padding: 20px 0; border-bottom: 1px solid #ffffff25; }
+ .aetherius-party .party-members article > div { flex: 1 1 220px; }
+

@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Prévia — template CEF Northstar</title>
+<!-- Mesmo tema dos menus aetheriusui, direto do overlay. Sem a pasta fonts/ ao lado do theme.css,
+     a prévia cai em Georgia; no jogo a Sovngarde vem do pacote. -->
+<link rel="stylesheet" href="../../overlay/aetherius-client-main/client/ui-core/frontend/theme.css">
+<link rel="stylesheet" href="exemplo-module.css">
+<style>
+  /* Só para a prévia: simula o jogo atrás do menu. */
+  body { margin: 0; min-height: 100vh; background: linear-gradient(135deg, #39403a, #8a8f86 60%, #c9c3b4); }
+  .preview-states { position: fixed; left: 12px; bottom: 8px; z-index: 50; font: 12px sans-serif; color: #000; }
+  .preview-states a { color: #000; margin-right: 10px; }
+</style>
+</head>
+<body>
+<div class="shell is-open is-workspace">
+  <div class="world-shade"></div>
+  <section class="workspace-view">
+    <div class="workspace-frame">
+      <div class="workspace-main">
+        <header class="workspace-topline">
+          <div class="workspace-heading"><h1 id="workspace-title">EXEMPLO</h1><span class="workspace-route">/exemplo</span></div>
+          <div class="workspace-actions"><span class="key-hints"><kbd>TAB</kbd> Fechar <kbd>ESC</kbd> Voltar</span></div>
+        </header>
+        <div id="module-content" class="module-content" tabindex="-1"></div>
+      </div>
+    </div>
+  </section>
+</div>
+<p class="preview-states">Estados:
+  <a href="?">normal</a><a href="?estado=falta">falta material</a><a href="?estado=recusa">recusa do servidor</a>
+  <a href="?estado=vazio">vazio</a><a href="?estado=erro">erro</a><a href="?estado=lento">carregando</a>
+</p>
+<script>
+  // Simulação do CORE UI e do servidor. No jogo, window.AetheriusUI vem do shell.js e
+  // context.request vai ao servidor; aqui as respostas são fixas.
+  (function () {
+    const estado = new URLSearchParams(location.search).get('estado') || '';
+    const model = {
+      kicker: 'FERREIRO', title: 'Bancada de Criação',
+      description: 'Transforme matérias-primas em equipamentos e ferramentas.',
+      rank: { name: 'Novato', numeral: 'I', progress: 22, caption: 'Ferreiro · 120 XP' },
+      items: estado === 'vazio' ? [] : [
+        { id: 'espada', name: 'Espada de Ferro', type: 'Arma', tier: 'I', requirements: [
+          { name: 'Lingote de Ferro', have: 8, need: 3 }, { name: 'Tiras de Couro', have: estado === 'falta' ? 0 : 4, need: 1 }] },
+        { id: 'adaga', name: 'Adaga de Ferro', type: 'Arma', tier: 'I', requirements: [
+          { name: 'Lingote de Ferro', have: 8, need: 1 }, { name: 'Tiras de Couro', have: 4, need: 1 }] }
+      ]
+    };
+    const wait = ms => new Promise(resolve => setTimeout(resolve, ms));
+    async function request(system, action, payload) {
+      await wait(estado === 'lento' ? 600000 : 250);
+      if (estado === 'erro') return { ok: false, message: 'A sessão expirou. Interaja novamente com a bancada.' };
+      if (action === 'snapshot') return { ok: true, model };
+      if (action === 'confirm' && estado === 'recusa') return { ok: false, code: 'insufficient_materials', message: 'Faltam 2 Pano de linho para o preparo do molde.' };
+      if (action === 'confirm') return { ok: true, message: 'Fabricação iniciada: ' + payload.id + '.' };
+      return { ok: false, code: 'unknown_action' };
+    }
+    window.AetheriusUI = {
+      registerModule(definition) {
+        const controller = new AbortController();
+        const container = document.getElementById('module-content');
+        const area = document.createElement('div');
+        container.append(area);
+        definition.mount(area, Object.freeze({
+          moduleId: definition.id, route: definition.rootRoute, sdkVersion: '1.0.0', signal: controller.signal,
+          request: (system, action, payload) => request(system, action, payload)
+        }));
+        addEventListener('keydown', event => { if (event.key === 'Escape') controller.abort(); });
+        // ?clicar=1 aperta o botão principal sozinho (para capturas automáticas da prévia).
+        if (new URLSearchParams(location.search).has('clicar')) setTimeout(() => container.querySelector('.is-primary')?.click(), 600);
+      }
+    };
+  })();
+</script>
+<script src="exemplo-module.js"></script>
+</body>
+</html>

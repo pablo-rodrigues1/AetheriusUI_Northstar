@@ -1,0 +1,622 @@
+/* Aetherius / Servidor. Scoped to preserve login, chat and HUD. */
+#aetherius-admin {
+  --bg:rgba(10,14,14,.68); --panel:rgba(16,24,24,.35); --line:#293c37;
+  --text:#e8e9e2; --muted:#a4b0aa; --faint:#889a90; --accent:#51bf8a; --accent-soft:rgba(81,191,138,.12);
+  position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  width:1160px; max-width:calc(100vw - 40px); height:780px; max-height:calc(100vh - 40px);
+  z-index:100000; display:grid; grid-template-rows:90px minmax(0,1fr) 40px;
+  color:var(--text); background:var(--bg); border:1px solid var(--line); border-radius:9px;
+  box-shadow:0 22px 60px rgba(0,0,0,.4); font:calc(16px + var(--aap-text-extra, 0px))/1.5 'Segoe UI',Arial,sans-serif; text-align:left; color-scheme:dark;
+}
+#aetherius-admin[hidden], #aetherius-admin [hidden] { display:none!important; }
+#aetherius-admin * { box-sizing:border-box; }
+#aetherius-admin button, #aetherius-admin input, #aetherius-admin select, #aetherius-admin textarea { font:inherit; }
+#aetherius-admin button { cursor:pointer; color:var(--text); background:rgba(255,255,255,.025); border:1px solid var(--line); border-radius:3px 5px 3px 4px; padding:8px 12px; line-height:1.4; transition:background-color .12s,border-color .12s,color .12s; }
+#aetherius-admin button:hover:not(:disabled) { background:rgba(255,255,255,.075); border-color:#737c76; }
+#aetherius-admin button:disabled { cursor:not-allowed; opacity:.4; }
+#aetherius-admin :focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+#aetherius-admin input, #aetherius-admin select, #aetherius-admin textarea { width:100%; min-width:0; color:var(--text); background:rgba(0,0,0,.34); border:1px solid #454c47; border-radius:3px 4px 2px 3px; padding:9px 10px; }
+#aetherius-admin input::placeholder, #aetherius-admin textarea::placeholder { color:#929894; }
+#aetherius-admin textarea { resize:vertical; min-height:78px; max-height:150px; }
+#aetherius-admin h1, #aetherius-admin h2, #aetherius-admin h3, #aetherius-admin p { margin:0; }
+#aetherius-admin h1 { font:700 22px/1.3 Georgia,'Times New Roman',serif; letter-spacing:.025em; color:var(--accent); }
+#aetherius-admin h2 { font:700 22px/1.3 Georgia,'Times New Roman',serif; color:var(--accent); }
+#aetherius-admin h3 { font-size:calc(14px + var(--aap-text-extra, 0px)); font-weight:500; }
+#aetherius-admin small, #aetherius-admin .muted { font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); }
+#aetherius-admin .aap-icon { width:24px; height:24px; flex:0 0 auto; fill:none; stroke:currentColor; stroke-width:1.15; stroke-linecap:round; stroke-linejoin:round; }
+#aetherius-admin .aap-icon path:nth-child(2) { opacity:.75; stroke-width:.85; }
+#aetherius-admin .aap-with-icon { display:inline-flex; align-items:center; justify-content:center; gap:7px; }
+#aetherius-admin .aap-with-icon>.aap-icon { width:17px; height:17px; }
+#aetherius-admin .aap-header { padding:14px 24px; display:flex; justify-content:space-between; align-items:center; gap:16px; position:relative; }
+#aetherius-admin .aap-header::after { content:''; position:absolute; bottom:0; left:22px; right:22px; height:1px; background:linear-gradient(90deg,transparent,var(--line) 3%,var(--line) 97%,transparent); transform:rotate(-.08deg); }
+#aetherius-admin .aap-brand { display:flex; align-items:center; gap:17px; min-width:0; }
+#aetherius-admin .aap-logo { width:53px; height:57px; object-fit:contain; flex:0 0 auto; }
+#aetherius-admin .aap-eyebrow { display:block; margin-bottom:5px; font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.19em; color:var(--muted); }
+#aetherius-admin .aap-header-actions { display:flex; align-items:center; gap:10px; }
+#aetherius-admin .aap-header-actions>button { margin-left:8px; background:none; border-color:transparent; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-badge { padding:3px 8px; border:1px solid var(--line); border-radius:3px 2px 4px 2px; color:#c9ceca; font-size:calc(14px + var(--aap-text-extra, 0px)); white-space:nowrap; }
+#aetherius-admin .aap-demo { border:0; color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-layout { min-height:0; display:grid; grid-template-columns:240px minmax(0,1fr); }
+#aetherius-admin .aap-sidebar { display:flex; flex-direction:column; gap:14px; min-height:0; min-width:0; padding:23px 17px 16px; border-right:1px solid var(--line); background:rgba(0,0,0,.12); }
+#aetherius-admin .aap-line { display:flex; justify-content:space-between; align-items:center; gap:10px; }
+#aetherius-admin .aap-sidebar>.aap-line h3 { text-transform:uppercase; font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.12em; color:#c9ceca; }
+#aetherius-admin .aap-search { display:flex; gap:5px; }
+#aetherius-admin .aap-search input { font-size:calc(14px + var(--aap-text-extra, 0px)); padding:9px 7px; }
+#aetherius-admin .aap-search button { padding:7px; }
+#aetherius-admin .aap-search button span { position:absolute; width:1px; height:1px; overflow:hidden; clip:rect(0,0,0,0); }
+#aetherius-admin .aap-player-list { list-style:none; padding:0; margin:0; overflow-y:auto; flex:1; min-height:0; }
+#aetherius-admin .aap-player { text-align:left; width:100%; display:flex; align-items:center; gap:10px; background:none; border:1px solid transparent; border-bottom-color:rgba(200,210,203,.07); padding:11px 8px; margin-bottom:4px; }
+#aetherius-admin .aap-player>.aap-icon { color:#8e9791; width:26px; height:26px; }
+#aetherius-admin .aap-player-copy { display:flex; flex-direction:column; min-width:0; gap:3px; }
+#aetherius-admin .aap-player-copy>span { overflow-wrap:anywhere; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-player-copy small { font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.025em; }
+#aetherius-admin .aap-player[aria-pressed="true"] { background:var(--accent-soft); border-color:rgba(230, 230, 230,.48); }
+#aetherius-admin .aap-player[aria-pressed="true"]>.aap-icon, #aetherius-admin .aap-player[aria-pressed="true"] .aap-player-copy>span { color:var(--accent); }
+#aetherius-admin .aap-sidebar>.aap-with-icon { font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-main { min-height:0; min-width:0; display:flex; flex-direction:column; }
+#aetherius-admin .aap-nav { display:flex; gap:4px; padding:12px 20px 0; flex-shrink:0; border-bottom:1px solid var(--line); }
+#aetherius-admin .aap-nav button { display:flex; align-items:center; justify-content:center; gap:8px; position:relative; padding:10px 11px 14px; background:none; border:0; border-radius:0; font-size:calc(14px + var(--aap-text-extra, 0px)); color:#afb6b0; white-space:nowrap; }
+#aetherius-admin .aap-nav button>.aap-icon { width:23px; height:23px; }
+#aetherius-admin .aap-nav button[aria-selected="true"] { color:var(--accent); }
+#aetherius-admin .aap-nav button[aria-selected="true"]::after { content:''; position:absolute; bottom:-1px; left:8px; right:8px; height:3px; background:var(--accent); clip-path:polygon(0 35%,42% 0,100% 30%,98% 68%,29% 100%,1% 80%); }
+#aetherius-admin .aap-content { flex:1; min-height:0; min-width:0; overflow:auto; padding:25px 26px; display:flex; flex-direction:column; }
+#aetherius-admin .aap-content>* { flex-shrink:0; }
+#aetherius-admin .aap-title { margin-bottom:21px; }
+#aetherius-admin .aap-title p { margin-top:5px; color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-target { display:flex; align-items:center; gap:12px; padding:11px 13px; border:1px solid var(--line); border-radius:3px 5px 3px 4px; background:rgba(255,255,255,.015); margin-bottom:20px; min-height:59px; }
+#aetherius-admin .aap-target>div { flex:1; min-width:0; }
+#aetherius-admin .aap-target>.aap-icon { color:var(--muted); }
+#aetherius-admin .aap-target strong { font-size:calc(14px + var(--aap-text-extra, 0px)); font-weight:500; }
+#aetherius-admin .aap-target small { display:block; margin-top:2px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-target button { font-size:calc(14px + var(--aap-text-extra, 0px)); background:none; border-color:transparent; }
+#aetherius-admin .aap-target-selected { border-left-color:var(--accent); }
+#aetherius-admin .aap-target-selected>.aap-icon { color:var(--accent); }
+#aetherius-admin .aap-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#aetherius-admin .aap-actions { grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; }
+#aetherius-admin button.aap-action { position:relative; min-height:62px; padding:12px 14px; display:flex; align-items:center; gap:13px; text-align:left; font-size:calc(16px + var(--aap-text-extra, 0px)); font-weight:500; background:rgba(255,255,255,.025); border-color:transparent; border-radius:4px 2px 5px 3px; }
+#aetherius-admin button.aap-action::before { content:''; position:absolute; inset:-1px; pointer-events:none; background:currentColor; opacity:.42; -webkit-mask:url('./assets/ink-frame.svg') center/100% 100% no-repeat; mask:url('./assets/ink-frame.svg') center/100% 100% no-repeat; }
+#aetherius-admin button.aap-action>.aap-icon { width:30px; height:30px; color:#c5cec7; }
+#aetherius-admin button.aap-action:hover:not(:disabled) { background:rgba(255,255,255,.07); border-color:transparent; }
+#aetherius-admin button.aap-action:hover:not(:disabled)::before { opacity:.8; }
+#aetherius-admin button.aap-action.aap-action-waiting { opacity:.32; }
+#aetherius-admin button.aap-action.aap-action-denied { opacity:.45; border-style:dashed; }
+#aetherius-admin .aap-summary { margin-top:auto; padding-top:22px; font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); line-height:1.6; }
+#aetherius-admin .aap-summary p { margin-bottom:6px; }
+#aetherius-admin .aap-summary p:last-child { margin-bottom:0; }
+#aetherius-admin .aap-card { background:var(--panel); border:1px solid var(--line); border-radius:4px 6px 3px 5px; padding:16px; display:flex; flex-direction:column; align-items:flex-start; gap:8px; min-width:0; }
+#aetherius-admin .aap-card p { color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-card button { margin-top:4px; }
+#aetherius-admin .aap-unavailable { font-size:calc(14px + var(--aap-text-extra, 0px)); color:#bdc1be; }
+#aetherius-admin .aap-danger { border-style:double; border-width:3px; color:#fff; background:rgba(255,255,255,.06); }
+#aetherius-admin .aap-primary { background:rgba(230, 230, 230,.13); border-color:#6aab85; color:#e5f5ec; }
+#aetherius-admin .aap-primary:hover:not(:disabled) { background:rgba(230, 230, 230,.23); border-color:var(--accent); }
+#aetherius-admin .aap-status { display:flex; justify-content:space-between; align-items:center; gap:12px; padding:8px 22px; border-top:1px solid var(--line); color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.02em; }
+#aetherius-admin .aap-notice { margin-bottom:16px; padding:12px 14px; background:rgba(230, 230, 230,.07); color:var(--text); border:1px solid var(--line); border-left:2px solid var(--accent); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-notice.error, #aetherius-admin .aap-notice.warning { background:rgba(255,255,255,.04); border-left-color:#d0d5d1; }
+#aetherius-admin .aap-notice.error::before { content:'!'; display:inline-block; margin-right:9px; font-weight:700; }
+#aetherius-admin .aap-empty { padding:24px 10px; color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-filters { display:grid; grid-template-columns:minmax(120px,1fr) 130px minmax(140px,1fr) auto; gap:9px; margin:12px 0 18px; align-items:end; }
+#aetherius-admin .aap-filters label { font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); }
+#aetherius-admin .aap-filters label>* { margin-top:6px; }
+#aetherius-admin .aap-filters>button { align-self:end; }
+#aetherius-admin .aap-table-wrap { overflow:auto; border:1px solid var(--line); border-radius:4px; }
+#aetherius-admin table { border-collapse:collapse; width:100%; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin th { text-align:left; font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.035em; font-weight:500; color:var(--muted); background:rgba(255,255,255,.03); }
+#aetherius-admin th, #aetherius-admin td { padding:11px 10px; border-bottom:1px solid var(--line); }
+#aetherius-admin tbody tr:last-child td { border-bottom:0; }
+#aetherius-admin tbody tr:hover { background:rgba(255,255,255,.025); }
+#aetherius-admin td button { padding:4px 7px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-page { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:12px; font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); }
+#aetherius-admin .aap-page button { padding:6px 8px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-page .aap-icon { width:14px; height:14px; }
+#aetherius-admin .aap-dialog { position:absolute; inset:0; background:rgba(0,0,0,.72); display:grid; place-items:center; z-index:2; padding:20px; border-radius:inherit; }
+#aetherius-admin .aap-dialog-box { width:min(510px,100%); max-height:100%; overflow:auto; background:#101311; padding:25px; border:1px solid #66736a; border-radius:6px 4px 7px 4px; box-shadow:0 20px 60px #0008; }
+#aetherius-admin .aap-dialog-box h2 { margin-bottom:10px; }
+#aetherius-admin .aap-dialog-box>p { color:var(--muted); margin-bottom:16px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-dialog-box label { display:block; margin:14px 0; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-dialog-box label>* { margin-top:6px; }
+#aetherius-admin .aap-dialog-box>button { margin:8px 8px 0 0; }
+#aetherius-admin .aap-dialog-buttons { display:flex; justify-content:flex-end; flex-wrap:wrap; gap:8px; margin-top:20px; }
+#aetherius-admin .aap-dialog-buttons button { font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-details { display:grid; grid-template-columns:100px 1fr; gap:10px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-details dt { color:var(--muted); }
+#aetherius-admin .aap-details dd { margin:0; overflow-wrap:anywhere; }
+#aetherius-admin .aap-result { white-space:pre-wrap; overflow-wrap:anywhere; max-height:280px; overflow:auto; background:#080b09; padding:12px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-picker-controls { display:flex; gap:6px; flex-wrap:wrap; }
+#aetherius-admin .aap-resource-picker { display:grid; gap:6px; }
+#aetherius-admin .aap-select { width:100%; min-width:0; text-align:left; color:var(--text); background:rgba(0,0,0,.34); border-color:#454c47; padding:9px 30px 9px 10px; position:relative; white-space:normal; overflow-wrap:anywhere; }
+#aetherius-admin .aap-select::after { content:''; position:absolute; right:12px; top:14px; width:6px; height:6px; border:solid #a4ada6; border-width:0 1px 1px 0; transform:rotate(43deg); }
+#aetherius-admin .aap-select[aria-expanded="true"] { border-color:var(--accent); }
+#aetherius-admin .aap-select[aria-invalid="true"] { outline:1px dashed #eee; outline-offset:2px; }
+#aetherius-admin .aap-select-menu { position:absolute; z-index:20; overflow-y:auto; overscroll-behavior:contain; border:1px solid #7c9283; border-radius:3px 5px 3px 4px; background:#141815; color:var(--text); padding:4px; box-shadow:0 10px 26px #000b; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-select-option { padding:9px 10px; cursor:pointer; border-radius:2px; overflow-wrap:anywhere; border:1px solid transparent; }
+#aetherius-admin .aap-select-option[aria-selected="true"] { color:var(--accent); font-weight:500; }
+#aetherius-admin .aap-select-option.aap-active { background:var(--accent-soft); border-color:#638e72; }
+#aetherius-admin .aap-select-empty { padding:10px; color:var(--muted); }
+#aetherius-admin ::-webkit-scrollbar { width:7px; height:7px; }
+#aetherius-admin ::-webkit-scrollbar-track { background:rgba(0,0,0,.12); }
+#aetherius-admin ::-webkit-scrollbar-thumb { background:#505953; border:2px solid #121713; border-radius:4px; }
+#aetherius-admin ::-webkit-scrollbar-corner { background:transparent; }
+#aetherius-admin .aap-inventory-filters { grid-template-columns:145px minmax(180px,1fr) auto; }
+#aetherius-admin .aap-owner-filters { grid-template-columns:minmax(180px,1fr) auto; }
+#aetherius-admin .aap-inventory-filters>input, #aetherius-admin .aap-inventory-filters>button, #aetherius-admin .aap-inventory-filters .aap-select { min-height:40px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-inventory-note { margin:0 0 16px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-residence-door { width:min(620px,100%); padding:clamp(16px,2vw,26px); }
+#aetherius-admin .aap-residence-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:16px; }
+#aetherius-admin .aap-residence-head h2 { margin:0; }
+#aetherius-admin .aap-residence-head .aap-residence-close { width:38px; height:38px; padding:5px; display:grid; place-items:center; background:none; border-color:transparent; }
+#aetherius-admin .aap-residence-close svg { width:25px; height:25px; }
+#aetherius-admin .aap-residence-body,#aetherius-admin .aap-residence-body form { display:grid; gap:14px; }
+#aetherius-admin .aap-residence-door p { margin:0; }
+#aetherius-admin .aap-residence-door p:empty { display:none; }
+#aetherius-admin .aap-residence-location { border:1px solid #39463e; border-radius:5px; background:#141b17; }
+#aetherius-admin .aap-residence-hero { display:flex; align-items:center; gap:12px; flex-wrap:wrap; padding:16px; }
+#aetherius-admin .aap-residence-emblem { display:grid; place-items:center; width:44px; height:44px; border:1px solid #45594b; border-radius:4px; color:#a0cbb1; }
+#aetherius-admin .aap-residence-emblem svg { width:30px; height:30px; }
+#aetherius-admin .aap-residence-title { flex:1 1 140px; min-width:0; }
+#aetherius-admin .aap-residence-title small { font-size:calc(12px + var(--aap-text-extra,0px)); color:#b5c1b9; }
+#aetherius-admin .aap-residence-title h3 { margin:2px 0 0; font:600 calc(26px + var(--aap-text-extra,0px))/1.12 Georgia,serif; color:#edf1ec; overflow-wrap:anywhere; }
+#aetherius-admin .aap-residence-change { padding:6px 10px; }
+#aetherius-admin .aap-residence-links { border-top:1px solid #364139; padding:0 16px; }
+#aetherius-admin .aap-residence-links summary { cursor:pointer; padding:10px 0; color:#c7d0c9; }
+#aetherius-admin .aap-residence-links summary span { float:right; color:#acbbb0; }
+#aetherius-admin .aap-residence-links dl { margin:0 0 12px; }
+#aetherius-admin .aap-residence-links dl div { display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap; border-top:1px solid #ffffff13; padding:7px 0; }
+#aetherius-admin .aap-residence-links dt { color:var(--muted); }
+#aetherius-admin .aap-residence-links dd { margin:0; font:calc(13px + var(--aap-text-extra,0px))/1.4 Consolas,monospace; overflow-wrap:anywhere; }
+#aetherius-admin .aap-residence-links p { margin:0 0 10px; overflow-wrap:anywhere; }
+#aetherius-admin .aap-residence-section-title { margin:4px 0 0; }
+#aetherius-admin .aap-residence-door label { margin:0; }
+#aetherius-admin .aap-residence-prices { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr)); gap:12px; }
+#aetherius-admin .aap-residence-actions { display:flex; gap:8px; justify-content:flex-end; flex-wrap:wrap; padding-top:12px; border-top:1px solid var(--line); }
+#aetherius-admin .aap-residence-door .aap-residence-check { display:flex; align-items:center; gap:10px; line-height:1.4; }
+#aetherius-admin .aap-residence-check input { flex:none; width:16px; height:16px; min-height:0; margin:0; accent-color:#75b28c; }
+#aetherius-admin .aap-inventory-items {
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(min(100%,max(10em,calc((100% - 16px) / 3))),1fr));
+  gap:8px;
+}
+#aetherius-admin .aap-inventory-items .aap-card {
+  padding:8px 12px;
+  gap:3px;
+  overflow-wrap:anywhere;
+}
+#aetherius-admin .aap-inventory-items .aap-card > * { margin:0; max-width:100%; }
+#aetherius-admin .aap-inventory-heading {
+  display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 16px; margin-bottom:8px;
+}
+#aetherius-admin .aap-inventory-heading h3 { margin:0; }
+#aetherius-admin .aap-inventory-heading > button {
+  padding:3px 10px;
+  min-height:30px;
+  font-size:calc(13px + var(--aap-text-extra, 0px));
+}
+#aetherius-admin .aap-inventory-items button.aap-card { text-align:left; font:inherit; }
+#aetherius-admin .aap-inventory-items button.aap-card[aria-pressed="true"] {
+  border-color:#69bb8e; box-shadow:inset 0 0 0 1px #69bb8e; background:#16241b;
+}
+#aetherius-admin .aap-inventory-items button.aap-card:focus-visible {outline:2px solid var(--text);outline-offset:1px;}
+#aetherius-admin .aap-item-results { display:flex; flex-direction:column; gap:14px; width:100%; }
+#aetherius-admin .aap-inventory-total { color:var(--text); font-weight:600; }
+#aetherius-admin .aap-inventory-holders { display:flex; flex-direction:column; max-height:340px; overflow:auto; margin-top:4px; width:100%; }
+#aetherius-admin .aap-inventory-holder { display:flex; justify-content:space-between; align-items:center; gap:16px; padding:9px 0; border-top:1px solid var(--line); }
+#aetherius-admin .aap-inventory-holder small { display:block; margin-top:4px; }
+#aetherius-admin .aap-inventory-holder button { flex-shrink:0; margin:0; padding:6px 10px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-mode-grid { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0; }
+
+/* Navegação ambiental: mesmos componentes e cores da CORE UI. */
+#aetherius-admin .aap-environment-dialog { width:min(600px,100%); }
+#aetherius-admin .aap-environment-context { border:1px solid var(--line); border-left:3px solid var(--accent); background:var(--accent-soft); padding:15px 17px; margin:18px 0 22px; border-radius:4px; }
+#aetherius-admin .aap-environment-location { color:var(--accent); font-size:calc(16px + var(--aap-text-extra, 0px)); font-weight:600; line-height:1.45; overflow-wrap:anywhere; }
+#aetherius-admin .aap-environment-clock { color:var(--text); font-size:calc(14px + var(--aap-text-extra, 0px)); margin-top:7px; line-height:1.6; }
+#aetherius-admin .aap-environment-menu { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; }
+#aetherius-admin .aap-environment-card { display:flex; align-items:center; justify-content:center; gap:12px; padding:18px 12px; min-height:76px; text-align:left; }
+#aetherius-admin .aap-environment-menu .aap-environment-card { flex-direction:column; min-height:116px; text-align:center; font-weight:600; }
+#aetherius-admin .aap-environment-card .aap-icon { color:var(--accent); width:28px; height:28px; }
+#aetherius-admin .aap-environment-calendar-actions { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+#aetherius-admin .aap-environment-footer { padding-top:16px; border-top:1px solid var(--line); }
+#aetherius-admin .aap-environment-status { overflow-wrap:anywhere; }
+#aetherius-admin .aap-environment-dialog .aap-unavailable:empty { display:none; }
+@media(max-width:650px) {
+  #aetherius-admin .aap-environment-menu { grid-template-columns:1fr; }
+  #aetherius-admin .aap-environment-menu .aap-environment-card { flex-direction:row; min-height:60px; justify-content:flex-start; }
+  #aetherius-admin .aap-environment-calendar-actions { grid-template-columns:1fr; }
+}
+#aetherius-admin .aap-mode { min-height:60px; text-align:left; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-mode-on { background:var(--accent-soft); border-color:#638e72; color:var(--accent); }
+#aetherius-admin button.aap-mode-on:hover:not(:disabled) { background:rgba(230, 230, 230,.16); border-color:var(--accent); }
+#aetherius-admin .aap-mode-off, #aetherius-admin .aap-mode-unknown { background:rgba(255,255,255,.02); color:var(--muted); }
+#aetherius-admin .aap-catalog-filters { grid-template-columns:minmax(120px,1fr) minmax(170px,1.5fr) minmax(120px,1fr) auto; }
+#aetherius-admin .aap-back-search { align-self:flex-start; margin-bottom:12px; font-size:calc(14px + var(--aap-text-extra, 0px)); background:none; }
+@media(max-width:1100px) {
+  #aetherius-admin .aap-layout { grid-template-columns:220px minmax(0,1fr); }
+  #aetherius-admin .aap-nav { padding:10px 12px 0; gap:0; }
+  #aetherius-admin .aap-nav button { padding:10px 8px 13px; font-size:calc(14px + var(--aap-text-extra, 0px)); gap:5px; }
+  #aetherius-admin .aap-content { padding:20px; }
+  #aetherius-admin .aap-actions { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  #aetherius-admin .aap-header-actions .aap-demo { display:none; }
+}
+@media(max-width:850px) {
+  #aetherius-admin { max-width:calc(100vw - 20px); max-height:calc(100vh - 20px); }
+  #aetherius-admin .aap-layout { grid-template-columns:185px minmax(0,1fr); }
+  #aetherius-admin .aap-header { padding:12px 18px; }
+  #aetherius-admin .aap-header-actions>.muted { display:none; }
+  #aetherius-admin .aap-sidebar { padding:18px 10px 12px; }
+  #aetherius-admin .aap-nav { flex-wrap:wrap; }
+  #aetherius-admin .aap-nav button { flex:1; }
+  #aetherius-admin .aap-nav .aap-icon { display:none; }
+  #aetherius-admin .aap-filters { grid-template-columns:1fr 1fr; }
+  #aetherius-admin .aap-filters>button { justify-self:start; }
+}
+@media(max-width:650px) {
+  #aetherius-admin { max-width:100vw; max-height:100vh; height:100vh; grid-template-rows:82px minmax(0,1fr) 42px; border-radius:0; }
+  #aetherius-admin h1 { font-size:calc(17px + var(--aap-text-extra, 0px)); }
+  #aetherius-admin .aap-logo { width:36px; height:43px; }
+  #aetherius-admin .aap-brand { gap:9px; }
+  #aetherius-admin .aap-header { padding:10px; gap:5px; }
+  #aetherius-admin .aap-header-actions>.aap-badge { display:none; }
+  #aetherius-admin .aap-header-actions>button { margin:0; padding:6px; }
+  #aetherius-admin .aap-layout { grid-template-columns:145px minmax(0,1fr); }
+  #aetherius-admin .aap-player { gap:6px; padding:9px 4px; }
+  #aetherius-admin .aap-player>.aap-icon { display:none; }
+  #aetherius-admin .aap-content { padding:15px 12px; }
+  #aetherius-admin .aap-target { flex-wrap:wrap; }
+  #aetherius-admin .aap-target>.aap-icon { display:none; }
+  #aetherius-admin .aap-grid, #aetherius-admin .aap-actions, #aetherius-admin .aap-filters { grid-template-columns:minmax(0,1fr); }
+  #aetherius-admin .aap-page { gap:4px; }
+  #aetherius-admin .aap-page .aap-icon { display:none; }
+  #aetherius-admin .aap-status { padding:7px 10px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+}
+@media(prefers-reduced-motion:reduce) { #aetherius-admin * { transition:none!important; } }
+
+/* Website-inspired theme. Preserve the previous .68 background alpha;
+   use translucent surfaces rather than global opacity so text stays readable. */
+#aetherius-admin.aap-directory-view { width:1360px; height:900px; grid-template-rows:110px minmax(0,1fr) 40px; }
+#aetherius-admin.aap-directory-view .aap-layout { grid-template-columns:240px minmax(0,1fr); }
+#aetherius-admin.aap-directory-view .aap-header { padding:20px 30px; }
+#aetherius-admin.aap-directory-view h1 { font-size:calc(28px + var(--aap-text-extra, 0px)); }
+#aetherius-admin.aap-directory-view .aap-content { padding:24px 30px; }
+#aetherius-admin.aap-directory-view .aap-nav { padding-left:30px; }
+#aetherius-admin .aap-directory-filters { display:grid; grid-template-columns:minmax(160px,2fr) repeat(2,minmax(120px,1fr)) auto; align-items:end; gap:12px; background:rgba(12,18,17,.12); padding:16px; border:1px solid var(--line); border-radius:6px; margin-bottom:22px; }
+#aetherius-admin .aap-directory-filters label { font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); }
+#aetherius-admin .aap-directory-filters input, #aetherius-admin .aap-directory-filters button { min-height:40px; }
+#aetherius-admin .aap-directory-table table { width:100%; border-collapse:collapse; }
+#aetherius-admin .aap-directory-table th { padding:18px 16px; background:rgba(22,40,34,.35); color:var(--accent); font:700 14px/1.5 Georgia,serif; text-transform:uppercase; letter-spacing:.04em; }
+#aetherius-admin .aap-directory-table td { padding:16px; border-bottom:1px solid #24382d; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-directory-table td:first-child { font-weight:600; overflow-wrap:anywhere; max-width:280px; }
+#aetherius-admin .aap-directory-table tbody tr:hover { background:rgba(20,36,29,.35); }
+#aetherius-admin .aap-directory-table td button { min-height:38px; padding:8px 14px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-profile-id { color:var(--accent); font-weight:600; white-space:nowrap; }
+#aetherius-admin .aap-state-gold { color:#e3c670; background:#302916; border-color:#66572a; }
+#aetherius-admin .aap-account-dialog { width:min(940px,100%); padding:28px; border-color:#375847; background:rgba(13,20,17,.98); }
+#aetherius-admin .aap-manager-top { display:flex; align-items:flex-start; justify-content:space-between; gap:20px; margin-bottom:22px; }
+#aetherius-admin .aap-manager-top h2 { font-size:calc(26px + var(--aap-text-extra, 0px)); overflow-wrap:anywhere; }
+#aetherius-admin .aap-manager-top button { flex-shrink:0; }
+#aetherius-admin .aap-manager-section { padding:20px; margin-bottom:18px; border:1px solid var(--line); border-radius:6px; background:rgba(8,14,11,.35); }
+#aetherius-admin .aap-manager-section h3 { color:var(--accent); font:700 19px/1.5 Georgia,serif; border-bottom:1px solid var(--line); padding-bottom:12px; margin-bottom:14px; }
+#aetherius-admin .aap-manager-section p { margin:7px 0; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-access-overview { display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); gap:18px; margin-bottom:18px; }
+#aetherius-admin .aap-access-overview>.aap-manager-section { min-width:0; margin-bottom:0; overflow-wrap:anywhere; }
+@media(max-width:650px) { #aetherius-admin .aap-access-overview { grid-template-columns:minmax(0,1fr); } }
+#aetherius-admin .aap-management-actions { display:flex; flex-wrap:wrap; gap:12px; margin-top:14px; }
+#aetherius-admin .aap-management-actions button { flex:1 1 180px; padding:14px; }
+#aetherius-admin .aap-management-actions .aap-wl-action { color:#89c8ef; }
+#aetherius-admin .aap-management-actions .aap-ban-action { color:#efa6a0; }
+#aetherius-admin .aap-management-actions .aap-unban-action { color:#80d8a4; }
+#aetherius-admin .aap-vip-control { display:flex; align-items:end; gap:16px; margin-top:18px; }
+#aetherius-admin .aap-vip-control>label { flex:1; margin:0; }
+#aetherius-admin .aap-vip-control>button { color:#e3c670; min-height:40px; }
+#aetherius-admin .aap-character-list { padding-left:18px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+@media(max-width:1000px) {
+  #aetherius-admin.aap-directory-view .aap-layout { grid-template-columns:185px minmax(0,1fr); }
+  #aetherius-admin .aap-directory-filters { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #aetherius-admin.aap-directory-view .aap-nav { flex-wrap:wrap; }
+  #aetherius-admin.aap-directory-view .aap-content { padding:16px; }
+  #aetherius-admin.aap-directory-view h1 { font-size:calc(22px + var(--aap-text-extra, 0px)); }
+}
+#aetherius-admin .aap-header { background:linear-gradient(110deg,rgba(18,32,27,.12),rgba(16,22,23,.12) 65%); border-radius:9px 9px 0 0; }
+#aetherius-admin .aap-eyebrow { color:#8ebaa2; }
+#aetherius-admin .aap-header-actions { flex-wrap:wrap; justify-content:flex-end; gap:7px; }
+#aetherius-admin .aap-badge { background:#162620; border-color:#30553f; color:#91d2af; border-radius:3px; }
+#aetherius-admin .aap-sidebar { background:rgba(12,18,17,.12); }
+#aetherius-admin .aap-sidebar>h3 { color:var(--accent); font:700 15px/1.4 Georgia,serif; }
+#aetherius-admin .aap-nav { gap:6px; padding-top:16px; background:rgba(14,20,19,.12); }
+#aetherius-admin .aap-nav button { padding:10px 12px; border:1px solid #27362e; border-bottom:0; background:rgba(20,25,23,.25); border-radius:5px 5px 0 0; font-family:Georgia,serif; font-weight:700; }
+#aetherius-admin .aap-nav button[aria-selected="true"] { background:rgba(27,48,40,.35); border-color:#397c58; box-shadow:inset 0 2px var(--accent); }
+#aetherius-admin .aap-nav button[aria-selected="true"]::after { display:none; }
+#aetherius-admin .aap-title { padding:15px 18px; background:rgba(13,21,19,.25); border:1px solid var(--line); border-left:4px solid var(--accent); border-radius:5px; margin-bottom:18px; }
+#aetherius-admin .aap-card { border-radius:6px; }
+#aetherius-admin .aap-status { background:rgba(11,17,15,.12); }
+#aetherius-admin .aap-account-search { background:rgba(12,18,17,.12); border:1px solid var(--line); border-radius:6px; padding:14px; gap:12px; align-items:flex-end; margin-bottom:18px; }
+#aetherius-admin .aap-account-search label { flex:1; min-width:0; color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); letter-spacing:.025em; }
+#aetherius-admin .aap-account-search input { display:block; margin-top:6px; font-size:calc(14px + var(--aap-text-extra, 0px)); padding:10px 12px; background:rgba(7,12,10,.34); border-color:#314a3d; }
+#aetherius-admin .aap-account-search button { padding:10px 16px; flex-shrink:0; }
+#aetherius-admin .aap-access-content>.aap-notice { padding:9px 12px; background:rgba(20,27,24,.25); border-color:#293c37; border-left-color:#658775; color:#afc2b6; }
+#aetherius-admin .aap-account-card { margin-bottom:16px; padding:18px 20px; gap:10px; background:linear-gradient(120deg,rgba(20,37,30,.35),rgba(16,25,23,.35) 65%); }
+#aetherius-admin .aap-account-heading { display:flex; align-items:center; gap:12px; width:100%; padding-bottom:12px; border-bottom:1px solid var(--line); }
+#aetherius-admin .aap-account-heading>div { min-width:0; }
+#aetherius-admin .aap-account-heading h3 { font:700 18px/1.4 Georgia,serif; overflow-wrap:anywhere; }
+#aetherius-admin .aap-account-emblem { display:grid; place-items:center; width:42px; height:46px; flex-shrink:0; background:#213b2e; border:1px solid #385d47; border-radius:5px; color:var(--accent); }
+#aetherius-admin .aap-account-status { line-height:2.8; }
+#aetherius-admin .aap-state { padding:5px 9px; border-radius:3px; border:1px solid; font-size:calc(14px + var(--aap-text-extra, 0px)); font-weight:600; white-space:nowrap; }
+#aetherius-admin .aap-state-blue { background:#112b3a; color:#89c8ef; border-color:#254d64; }
+#aetherius-admin .aap-state-green { background:#153222; color:#80d8a4; border-color:#2b5e3e; }
+#aetherius-admin .aap-state-red { background:#382021; color:#efa6a0; border-color:#713b3b; }
+#aetherius-admin .aap-state-neutral { background:#242822; color:#c4c7b6; border-color:#444b3f; }
+#aetherius-admin .aap-account-controls { display:flex; flex-wrap:wrap; gap:10px; margin-top:4px; padding-top:10px; border-top:1px solid var(--line); width:100%; }
+#aetherius-admin .aap-account-controls button:disabled { opacity:.6; }
+#aetherius-admin .aap-access-content>button { align-self:flex-start; margin:0 0 14px; }
+#aetherius-admin .aap-history-title { font:700 17px/1.4 Georgia,serif; color:var(--accent); margin:5px 0 12px; }
+#aetherius-admin .aap-access-history { list-style:none; padding:0; margin:0; border:1px solid var(--line); border-radius:5px; background:rgba(14,23,19,.25); }
+#aetherius-admin .aap-access-history li { padding:12px 16px; border-bottom:1px solid var(--line); overflow-wrap:anywhere; }
+#aetherius-admin .aap-access-history li:last-child { border-bottom:0; }
+#aetherius-admin .aap-access-history strong { color:#a0d7b8; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-access-history p { margin:6px 0; font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--text); }
+#aetherius-admin .aap-access-history .aap-line { flex-wrap:wrap; gap:4px 12px; }
+#aetherius-admin .aap-access-empty { text-align:center; padding:28px 18px; border:1px dashed #2e4538; border-radius:6px; margin-bottom:16px; background:rgba(16,25,20,.25); }
+#aetherius-admin .aap-access-empty .aap-icon { color:var(--accent); width:32px; height:32px; margin-bottom:10px; }
+#aetherius-admin .aap-access-empty h3 { font:700 18px Georgia,serif; margin-bottom:8px; }
+#aetherius-admin .aap-access-empty p { color:var(--muted); font-size:calc(14px + var(--aap-text-extra, 0px)); }
+@media(max-width:1100px) {
+  #aetherius-admin .aap-nav { gap:3px; }
+  #aetherius-admin .aap-nav button { padding:10px 8px; }
+}
+@media(max-width:650px) {
+  #aetherius-admin.aap-directory-view .aap-header { padding:12px; }
+  #aetherius-admin.aap-directory-view h1 { font-size:calc(20px + var(--aap-text-extra, 0px)); }
+  #aetherius-admin .aap-directory-filters { grid-template-columns:minmax(0,1fr) minmax(0,1fr); }
+  #aetherius-admin .aap-directory-filters>input { grid-column:1/-1; }
+  #aetherius-admin .aap-account-dialog { padding:16px; }
+  #aetherius-admin .aap-manager-top h2 { font-size:calc(20px + var(--aap-text-extra, 0px)); }
+  #aetherius-admin .aap-manager-section { padding:14px; }
+  #aetherius-admin .aap-vip-control { flex-wrap:wrap; }
+  #aetherius-admin .aap-account-search { flex-direction:column; align-items:stretch; }
+  #aetherius-admin .aap-account-card { padding:12px; }
+  #aetherius-admin .aap-account-heading { flex-wrap:wrap; }
+  #aetherius-admin .aap-state { white-space:normal; }
+}
+@media(max-height:800px) and (min-width:851px) {
+  #aetherius-admin .aap-access-content { padding:16px 22px; }
+  #aetherius-admin .aap-access-content .aap-title { padding:10px 14px; margin-bottom:12px; }
+  #aetherius-admin .aap-access-content>.aap-notice { margin-bottom:12px; padding:7px 12px; }
+  #aetherius-admin .aap-account-search { padding:10px 12px; margin-bottom:12px; }
+  #aetherius-admin .aap-account-search input { padding:8px 10px; }
+  #aetherius-admin .aap-account-card { padding:12px 16px; gap:5px; margin-bottom:12px; }
+  #aetherius-admin .aap-account-heading { padding-bottom:8px; }
+  #aetherius-admin .aap-account-controls { padding-top:6px; margin-top:2px; }
+}
+
+/* Aetherius: aba Spawns (mapa das áreas de spawn de inimigos). */
+#aetherius-admin .aap-spawn-bar { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin:12px 0 8px; }
+#aetherius-admin .aap-spawn-bar>input { flex:1 1 220px; width:auto; }
+#aetherius-admin .aap-spawn-toggle { display:inline-flex; align-items:center; gap:7px; font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); cursor:pointer; white-space:nowrap; }
+#aetherius-admin .aap-environment-effective { display:flex; align-items:center; flex-wrap:wrap; gap:8px; margin:12px 0 0; font-size:calc(14px + var(--aap-text-extra, 0px)); overflow-wrap:anywhere; }
+#aetherius-admin .aap-environment-layer { border:1px solid var(--line); border-radius:4px; color:var(--accent); padding:2px 7px; font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-environment-expiry { margin:5px 0 0; font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--muted); }
+#aetherius-admin .aap-environment-priority, #aetherius-admin .aap-environment-time-preview { border-left:2px solid var(--accent); padding:9px 12px; font-size:calc(14px + var(--aap-text-extra, 0px)); line-height:1.5; background:rgba(81,191,138,.06); }
+#aetherius-admin .aap-spawn-toggle input { width:auto; margin:0; }
+#aetherius-admin .aap-spawn-toggle i { width:10px; height:10px; display:inline-block; }
+#aetherius-admin .aap-spawn-bandit i, #aetherius-admin .aap-spawn-animal i, #aetherius-admin .aap-spawn-prey i { border-radius:50%; background:#d2463b; }
+#aetherius-admin .aap-spawn-animal i { background:#e39a3b; }
+#aetherius-admin .aap-spawn-prey i { background:#d9c9a3; }
+#aetherius-admin .aap-spawn-dungeon i { background:#51bf8a; transform:rotate(45deg) scale(.8); }
+#aetherius-admin .aap-spawn-info { margin-bottom:10px; }
+#aetherius-admin .aap-content>.aap-spawn-layout { flex:1 1 0; min-height:320px; display:grid; grid-template-columns:minmax(0,1fr) 250px; gap:14px; }
+#aetherius-admin .aap-spawn-map { position:relative; overflow:hidden; min-height:0; border:1px solid var(--line); border-radius:4px; background:#1b1712; cursor:grab; touch-action:none; user-select:none; }
+#aetherius-admin .aap-spawn-map.aap-dragging { cursor:grabbing; }
+#aetherius-admin .aap-spawn-stage { position:absolute; left:0; top:0; width:100%; aspect-ratio:2048/1390; transform-origin:0 0; --zoom:1; }
+#aetherius-admin .aap-spawn-stage>img { display:block; width:100%; height:100%; pointer-events:none; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-dot { --size:8px; position:absolute; width:var(--size); height:var(--size); padding:0; border-radius:50%; border:1px solid rgba(20,12,6,.85); transform:translate(-50%,-50%) scale(calc(1 / var(--zoom))); background:#e39a3b; opacity:.9; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-bandit { background:#d2463b; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-prey { background:#d9c9a3; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-dungeon { --size:9px; border-radius:1px; background:#51bf8a; transform:translate(-50%,-50%) scale(calc(1 / var(--zoom))) rotate(45deg); }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-active { background:#f0d04a; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-cleared { background:#8b938f; }
+#aetherius-admin .aap-spawn-stage>button.aap-spawn-dot:hover:not(:disabled) { opacity:1; border-color:#fff; z-index:2; }
+#aetherius-admin .aap-spawn-stage>button.aap-selected { outline:2px solid #fff; outline-offset:1px; opacity:1; z-index:3; }
+#aetherius-admin .aap-spawn-stage>button.aap-dim { opacity:.12; }
+#aetherius-admin .aap-spawn-zoom { position:absolute; right:8px; top:8px; display:flex; gap:4px; z-index:4; }
+#aetherius-admin .aap-spawn-zoom button { min-width:32px; padding:4px 8px; background:rgba(10,14,14,.8); }
+#aetherius-admin .aap-spawn-detail { min-height:0; overflow:auto; display:flex; flex-direction:column; gap:8px; padding:14px; border:1px solid var(--line); border-radius:4px; background:var(--panel); }
+#aetherius-admin .aap-spawn-list { list-style:none; margin:4px 0; padding:0; display:flex; flex-direction:column; gap:7px; }
+#aetherius-admin .aap-spawn-list li { display:flex; flex-direction:column; padding-bottom:6px; border-bottom:1px solid rgba(255,255,255,.05); }
+#aetherius-admin .aap-spawn-state { font-size:calc(14px + var(--aap-text-extra, 0px)); color:var(--accent); }
+#aetherius-admin .aap-spawn-error { font-size:calc(14px + var(--aap-text-extra, 0px)); color:#e07a6f; }
+#aetherius-admin .aap-spawn-pin { align-self:flex-start; margin-top:4px; }
+@media(max-width:850px) { #aetherius-admin .aap-spawn-layout { grid-template-columns:minmax(0,1fr); grid-template-rows:minmax(320px,1fr) auto; } }
+#aetherius-admin .aap-grant-list { display:grid; gap:6px; margin:4px 0 10px; }
+#aetherius-admin .aap-grant-list > button { justify-self:start; }
+#aetherius-admin .aap-grant-list strong { font-size:calc(14px + var(--aap-text-extra, 0px)); }
+#aetherius-admin .aap-grant-list ul { list-style:none; margin:0; padding:0; display:grid; gap:4px; max-height:180px; overflow-y:auto; }
+#aetherius-admin .aap-grant-list li { display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:calc(14px + var(--aap-text-extra, 0px)); padding:4px 6px; background:rgba(255,255,255,.04); }
+#aetherius-admin .aap-grant-list li button { font-size:calc(14px + var(--aap-text-extra, 0px)); padding:2px 8px; }
+
+/* Window geometry does not scale typography or alter game rendering. */
+#aetherius-admin {box-sizing:border-box;}
+#aetherius-admin .aap-brand {flex-shrink:0;}
+#aetherius-admin .aap-brand h1 {white-space:nowrap;}
+#aetherius-admin .aap-header-actions {min-width:0;}
+#aetherius-admin .aap-nav {flex-wrap:wrap;max-width:100%;}
+#aetherius-admin .aap-nav button {flex:0 0 auto;}
+#aetherius-admin .aap-sidebar .aap-page {display:grid;grid-template-columns:1fr 1fr;gap:6px;}
+#aetherius-admin .aap-sidebar .aap-page>span {grid-column:1/-1;grid-row:1;text-align:center;}
+#aetherius-admin .aap-sidebar .aap-page .aap-icon {display:none;}
+#aetherius-admin .aap-header {cursor:grab;touch-action:none;}
+#aetherius-admin.aap-dragging .aap-header {cursor:grabbing;user-select:none;}
+#aetherius-admin .aap-header button {cursor:pointer;}
+#aetherius-admin .aap-window-menu {position:fixed;z-index:30;width:390px;max-width:calc(100vw - 24px);padding:18px;background:#101917;border:1px solid #496a59;border-radius:8px;box-shadow:0 16px 44px #0009;overflow:auto;cursor:default;}
+#aetherius-admin .aap-window-menu h2 {margin:0;color:var(--accent);font-size:calc(22px + var(--aap-text-extra, 0px));}
+#aetherius-admin .aap-window-menu p {margin:6px 0;font-size:calc(14px + var(--aap-text-extra, 0px));color:var(--muted);}
+#aetherius-admin .aap-window-group {margin-top:18px;}
+#aetherius-admin .aap-window-group h3 {font-family:inherit;font-size:calc(14px + var(--aap-text-extra, 0px));margin:0 0 8px;color:var(--text);}
+#aetherius-admin .aap-window-options {display:flex;gap:6px;}
+#aetherius-admin .aap-window-options button {flex:1;min-width:0;padding:10px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:calc(14px + var(--aap-text-extra, 0px));}
+#aetherius-admin .aap-window-options small {display:block;font-size:calc(14px + var(--aap-text-extra, 0px));color:var(--muted);margin-top:3px;white-space:nowrap;}
+#aetherius-admin .aap-window-menu .aap-window-hint {margin:16px 0;}
+#aetherius-admin .aap-window-footer {display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--line);padding-top:14px;flex-wrap:wrap;}
+#aetherius-admin .aap-window-footer button {font-size:calc(14px + var(--aap-text-extra, 0px));}
+#aetherius-admin .aap-snap-preview {position:fixed;z-index:25;pointer-events:none;border:2px solid var(--accent);border-radius:9px;background:rgba(81,191,138,.08);display:flex;align-items:flex-end;justify-content:center;padding:18px;}
+#aetherius-admin .aap-snap-preview span {padding:8px 14px;border-radius:5px;background:#101917;color:var(--accent);font-size:calc(16px + var(--aap-text-extra, 0px));}
+#aetherius-admin .aap-window-options button[aria-pressed="true"] {border-color:var(--accent);background:rgba(81,191,138,.15);color:var(--accent);}
+#aetherius-admin.aap-window-compact {grid-template-rows:90px minmax(0,1fr) 40px;}
+#aetherius-admin.aap-window-compact .aap-header {gap:10px;padding:12px 16px;}
+#aetherius-admin.aap-window-compact .aap-header-actions {flex-wrap:wrap;gap:6px;justify-content:flex-end;}
+#aetherius-admin.aap-window-compact .aap-header h1 {font-size:calc(22px + var(--aap-text-extra, 0px));}
+#aetherius-admin.aap-window-compact .aap-layout {grid-template-columns:210px minmax(0,1fr);}
+#aetherius-admin.aap-window-compact .aap-nav {flex-wrap:wrap;}
+#aetherius-admin.aap-window-compact .aap-header-actions>.aap-demo {display:none;}
+#aetherius-admin.aap-window-compact .aap-brand h1 {white-space:normal;}
+#aetherius-admin.aap-window-compact .aap-brand {max-width:310px;}
+#aetherius-admin.aap-window-compact .aap-nav button {flex-shrink:0;}
+#aetherius-admin.aap-window-compact .aap-status {gap:8px;font-size:calc(14px + var(--aap-text-extra, 0px));}
+#aetherius-admin.aap-window-narrow .aap-layout {grid-template-columns:155px minmax(0,1fr);}
+#aetherius-admin.aap-window-narrow .aap-header h1 {font-size:calc(18px + var(--aap-text-extra, 0px));}
+#aetherius-admin.aap-window-narrow .aap-header-actions > .aap-badge {display:none;}
+#aetherius-admin.aap-window-narrow .aap-status span:last-child {display:none;}
+/* Center the operator identity; keep window controls grouped on the right. */
+#aetherius-admin .aap-header {display:grid;grid-template-columns:auto minmax(0,1fr) auto;}
+#aetherius-admin .aap-header .aap-header-actions {display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-width:0;}
+#aetherius-admin .aap-operator-label {max-width:100%;text-align:center;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:calc(16px + var(--aap-text-extra, 0px));border:1px solid #315843;background:rgba(81,191,138,.08);color:#b5dcc6;border-radius:3px;padding:3px 10px;}
+#aetherius-admin .aap-window-controls {display:flex;align-items:center;gap:18px;}
+#aetherius-admin .aap-window-controls>[data-window-settings] {margin:0;padding:7px 14px;border:1px solid #365345;background:rgba(81,191,138,.06);color:#bfd1c6;font-size:calc(14px + var(--aap-text-extra, 0px));}
+#aetherius-admin .aap-window-controls>[data-window-settings]:hover {border-color:#69977c;background:rgba(81,191,138,.12);}
+#aetherius-admin .aap-window-controls>.aap-close-panel {width:44px;height:44px;padding:0;background:none;border-color:transparent;font-size:calc(30px + var(--aap-text-extra, 0px));line-height:1;}
+#aetherius-admin .aap-close-panel .aap-icon {width:30px;height:30px;}
+
+/* Admin palette aligned with UI Core / Classes, 2026-11-03.
+   Scoped colors only: preserve geometry, input handling and game contracts. */
+#aetherius-admin {
+  --bg:rgba(0,0,0,.73);
+  --panel:rgba(255,255,255,.015);
+  --line:#ffffff1c;
+  --text:#f0f1f1;
+  --muted:#d4d8db;
+  --faint:#b7bec2;
+  --accent:#e6e6e6;
+  --accent-soft:rgba(255,255,255,.06);
+  --aap-control-line:rgba(255,255,255,.22);
+  --aap-hover:rgba(255,255,255,.04);
+  --aap-surface-raised:#101010;
+  --aap-warning:#c4b374;
+  --aap-danger:#d98a7c;
+  --aap-info:#83b6cd;
+  --aap-progress:#e6e6e6;
+  background:var(--bg);border-color:transparent;
+  box-shadow:0 22px 60px rgba(0,0,0,.32);
+}
+#aetherius-admin .aap-header,
+#aetherius-admin .aap-sidebar,
+#aetherius-admin .aap-nav,
+#aetherius-admin .aap-status {background:transparent;}
+#aetherius-admin h1,#aetherius-admin h2,
+#aetherius-admin .aap-window-menu h2,
+#aetherius-admin .aap-sidebar>h3,
+#aetherius-admin .aap-manager-section h3,
+#aetherius-admin .aap-history-title {color:var(--text);}
+#aetherius-admin .aap-sidebar>.aap-line h3,
+#aetherius-admin .aap-eyebrow,
+#aetherius-admin .aap-unavailable {color:var(--muted);}
+#aetherius-admin button,
+#aetherius-admin input,#aetherius-admin textarea,#aetherius-admin select,
+#aetherius-admin .aap-select {background:var(--panel);border-color:var(--aap-control-line);color:var(--text);}
+#aetherius-admin input::placeholder,#aetherius-admin textarea::placeholder {color:var(--faint);}
+#aetherius-admin button:hover:not(:disabled) {background:var(--aap-hover);border-color:rgba(255,255,255,.40);}
+#aetherius-admin button.aap-action {background:var(--panel);border-color:transparent;}
+#aetherius-admin button.aap-action:hover:not(:disabled) {background:var(--aap-hover);border-color:transparent;}
+#aetherius-admin button.aap-action>.aap-icon,
+#aetherius-admin .aap-player>.aap-icon,
+#aetherius-admin .aap-environment-card .aap-icon {color:var(--muted);}
+#aetherius-admin .aap-nav button {background:transparent;border-color:var(--line);color:var(--faint);}
+#aetherius-admin .aap-nav button[aria-selected="true"] {background:var(--accent-soft);border-color:var(--line);color:var(--accent);box-shadow:inset 0 2px var(--accent);}
+#aetherius-admin .aap-title {background:transparent;border-color:var(--line);border-left-color:var(--line);}
+#aetherius-admin .aap-player {background:transparent;border-color:transparent;border-bottom-color:var(--line);}
+#aetherius-admin .aap-player[aria-pressed="true"] {background:var(--accent-soft);border-color:var(--aap-control-line);border-left-color:var(--accent);}
+#aetherius-admin .aap-player[aria-pressed="true"]>.aap-icon {color:var(--accent);}
+#aetherius-admin .aap-player[aria-pressed="true"] .aap-player-copy>span {color:var(--text);}
+#aetherius-admin .aap-badge {background:transparent;border-color:var(--aap-control-line);color:var(--muted);}
+#aetherius-admin .aap-operator-label {background:transparent;border-color:rgba(230, 230, 230,.35);color:var(--text);}
+#aetherius-admin .aap-window-controls>[data-window-settings] {background:var(--panel);border-color:var(--aap-control-line);color:var(--muted);}
+#aetherius-admin .aap-window-controls>[data-window-settings]:hover {background:var(--aap-hover);border-color:rgba(255,255,255,.40);}
+#aetherius-admin .aap-window-controls>.aap-close-panel {background:transparent;border-color:transparent;color:var(--text);}
+#aetherius-admin .aap-dialog-box,
+#aetherius-admin .aap-account-dialog,
+#aetherius-admin .aap-select-menu,
+#aetherius-admin .aap-window-menu {background:var(--aap-surface-raised);border-color:var(--aap-control-line);}
+#aetherius-admin .aap-select::after {border-color:var(--faint);}
+#aetherius-admin .aap-select[aria-expanded="true"] {border-color:var(--accent);}
+#aetherius-admin .aap-select[aria-invalid="true"] {outline-color:var(--aap-danger);}
+#aetherius-admin .aap-select-option.aap-active,
+#aetherius-admin .aap-window-options button[aria-pressed="true"],
+#aetherius-admin .aap-mode-on {background:var(--accent-soft);border-color:var(--accent);color:var(--accent);}
+#aetherius-admin button.aap-mode-on:hover:not(:disabled) {background:var(--aap-hover);border-color:var(--accent);}
+#aetherius-admin .aap-primary {background:var(--aap-surface-raised);border-color:rgba(230, 230, 230,.50);color:var(--aap-progress);}
+#aetherius-admin .aap-primary:hover:not(:disabled) {background:#1a1a1a;border-color:var(--accent);}
+#aetherius-admin .aap-danger {background:var(--panel);border-color:var(--aap-danger);color:var(--aap-danger);}
+#aetherius-admin .aap-directory-filters,
+#aetherius-admin .aap-account-search,
+#aetherius-admin .aap-account-card,
+#aetherius-admin .aap-manager-section,
+#aetherius-admin .aap-access-history,
+#aetherius-admin .aap-access-empty {background:var(--panel);border-color:var(--line);}
+#aetherius-admin .aap-account-search input {background:var(--panel);border-color:var(--aap-control-line);}
+#aetherius-admin .aap-directory-table th {background:var(--panel);color:var(--muted);}
+#aetherius-admin .aap-directory-table td {border-bottom-color:var(--line);}
+#aetherius-admin .aap-directory-table tbody tr:hover {background:var(--aap-hover);}
+#aetherius-admin .aap-profile-id,#aetherius-admin .aap-access-history strong {color:var(--text);}
+#aetherius-admin .aap-account-emblem {background:transparent;border-color:var(--aap-control-line);color:var(--muted);}
+#aetherius-admin .aap-access-empty .aap-icon {color:var(--muted);}
+#aetherius-admin .aap-state-neutral {background:transparent;color:var(--muted);border-color:var(--aap-control-line);}
+#aetherius-admin .aap-state-green {background:transparent;color:var(--accent);border-color:rgba(230, 230, 230,.35);}
+#aetherius-admin .aap-state-blue {background:transparent;color:var(--aap-info);border-color:var(--aap-info);}
+#aetherius-admin .aap-state-red {background:transparent;color:var(--aap-danger);border-color:var(--aap-danger);}
+#aetherius-admin .aap-state-gold {background:transparent;color:var(--aap-warning);border-color:var(--aap-warning);}
+#aetherius-admin .aap-management-actions .aap-wl-action {color:var(--aap-info);}
+#aetherius-admin .aap-management-actions .aap-ban-action {color:var(--aap-danger);}
+#aetherius-admin .aap-management-actions .aap-unban-action {color:var(--accent);}
+#aetherius-admin .aap-vip-control>button {color:var(--aap-warning);}
+#aetherius-admin .aap-notice,
+#aetherius-admin .aap-access-content>.aap-notice {background:var(--panel);border-color:var(--line);border-left-color:var(--accent);color:var(--muted);}
+#aetherius-admin .aap-notice.error {border-left-color:var(--aap-danger);}
+#aetherius-admin .aap-notice.warning {border-left-color:var(--aap-warning);}
+#aetherius-admin .aap-result {background:var(--aap-surface-raised);}
+#aetherius-admin .aap-environment-context {background:var(--panel);border-color:var(--line);border-left-color:var(--accent);}
+#aetherius-admin .aap-environment-location {color:var(--text);}
+#aetherius-admin .aap-environment-priority,
+#aetherius-admin .aap-environment-time-preview {background:var(--panel);}
+#aetherius-admin .aap-snap-preview {background:rgba(255,255,255,.04);}
+#aetherius-admin .aap-snap-preview span,
+#aetherius-admin .aap-spawn-zoom button {background:var(--aap-surface-raised);}
+#aetherius-admin ::-webkit-scrollbar-thumb {background:#62686b;border-color:var(--aap-surface-raised);}
+
+#aetherius-admin .aap-history-dialog { width:min(900px,100%); }
+#aetherius-admin .aap-history-dialog .aap-filters { grid-template-columns:minmax(160px,1fr) auto; }
+
+#aetherius-admin .aap-pd-dialog {width:min(800px,100%);padding:clamp(16px,2vw,28px)}
+#aetherius-admin .aap-pd-header {display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:10px}
+#aetherius-admin .aap-pd-header h2 {margin:0}
+#aetherius-admin .aap-pd-header button {flex:none}
+#aetherius-admin .aap-pd-rows {display:flex;flex-direction:column;gap:3px;max-height:min(42vh,420px);overflow-y:auto;margin-top:12px}
+#aetherius-admin .aap-pd-rows button {flex:none;width:100%;justify-content:flex-start;text-align:left;padding:8px 12px}
+#aetherius-admin .aap-pd-rows button[aria-pressed="true"] {border-color:var(--accent,#e6e6e6);background:#18372b;color:#dff7ea}
+#aetherius-admin .aap-pd-navigation {display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:18px;padding-top:12px;border-top:1px solid #ffffff30}
+#aetherius-admin .aap-pd-footer {display:flex;justify-content:flex-end;gap:10px;margin-top:16px}
+#aetherius-admin .aap-pd-details > p {margin:10px 0 16px}
+
+/* Registro de compras: componentes e tokens do painel, sem alteração das demais abas. */
+#aetherius-admin .aap-purchase-filters {display:grid;grid-template-columns:minmax(105px,.7fr) minmax(185px,1.4fr) repeat(2,minmax(140px,1fr)) auto auto;gap:12px;align-items:end;margin:8px 0 0;}
+#aetherius-admin .aap-purchase-filters label {display:flex;flex-direction:column;gap:8px;color:var(--faint);font-size:.9em;min-width:0;}
+#aetherius-admin .aap-purchase-filters input {width:100%;min-width:0;box-sizing:border-box;color-scheme:dark;}
+#aetherius-admin .aap-purchase-toolbar {display:flex;align-items:center;justify-content:space-between;gap:16px;margin:16px 0;color:var(--faint);font-size:.88em;}
+#aetherius-admin .aap-purchase-table {flex-shrink:0;}
+#aetherius-admin .aap-purchase-table table {width:100%;}
+#aetherius-admin .aap-purchase-table th,#aetherius-admin .aap-purchase-table td {padding:14px 12px;white-space:nowrap;}
+#aetherius-admin .aap-purchase-table td:nth-child(2) {white-space:normal;overflow-wrap:anywhere;min-width:130px;}
+#aetherius-admin .aap-purchase-table td:first-child {color:var(--accent);font-variant-numeric:tabular-nums;font-weight:600;}
+#aetherius-admin .aap-purchase-table td:nth-child(5) {font-variant-numeric:tabular-nums;}
+#aetherius-admin .aap-purchase-pagination {display:flex;justify-content:space-between;align-items:center;gap:20px;margin-top:20px;padding-top:16px;border-top:1px solid var(--line);color:var(--faint);}
+#aetherius-admin .aap-purchase-flag {display:block;width:fit-content;color:#e6bc7a;font-size:.8em;margin-top:5px;}
+#aetherius-admin .aap-purchase-warning {border:1px solid var(--line);border-left:3px solid #cba365;padding:18px;background:var(--surface);}
+#aetherius-admin .aap-purchase-details dd {overflow-wrap:anywhere;user-select:text;}
+#aetherius-admin.aap-window-compact .aap-purchase-filters {grid-template-columns:repeat(2,minmax(0,1fr));}
+@media(max-width:1200px){#aetherius-admin .aap-purchase-filters {grid-template-columns:repeat(2,minmax(0,1fr)) auto;}}
+@media(max-width:700px){#aetherius-admin .aap-purchase-filters {grid-template-columns:repeat(2,minmax(0,1fr));}#aetherius-admin .aap-purchase-toolbar {flex-wrap:wrap;}#aetherius-admin .aap-purchase-pagination {gap:8px;font-size:.85em;}}

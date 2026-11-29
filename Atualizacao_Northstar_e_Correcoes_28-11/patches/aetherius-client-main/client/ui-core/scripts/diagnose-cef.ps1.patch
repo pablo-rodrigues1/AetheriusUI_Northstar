@@ -1,0 +1,25 @@
+diff --git a/client/ui-core/scripts/diagnose-cef.ps1 b/client/ui-core/scripts/diagnose-cef.ps1
+--- a/client/ui-core/scripts/diagnose-cef.ps1
++++ b/client/ui-core/scripts/diagnose-cef.ps1
+@@ -3,9 +3,9 @@
+ [CmdletBinding()]
+ param([Parameter(Mandatory = $true)][string]$DataRoot, [int]$LookBackMinutes = 30)
+ $ErrorActionPreference = 'Stop'
+-$subprocess = Join-Path $DataRoot 'MeridianUI\MeridianCEFSubprocess.exe'
++$subprocess = Join-Path $DataRoot 'Platform\Distribution\RuntimeDependencies\SkyrimPlatformCEF.exe.hidden'
+ if (-not (Test-Path -LiteralPath $subprocess -PathType Leaf)) {
+-    [pscustomobject]@{ status = 'missing'; message = 'O componente da interface MeridianCEFSubprocess.exe esta ausente. Repare a instalacao pelo launcher.' } | ConvertTo-Json -Compress
++    [pscustomobject]@{ status = 'missing'; message = 'O componente da interface SkyrimPlatformCEF.exe.hidden esta ausente. Repare a instalacao pelo launcher.' } | ConvertTo-Json -Compress
+     exit 2
+ }
+ $signature = Get-AuthenticodeSignature -LiteralPath $subprocess
+@@ -17,7 +17,7 @@ try {
+     $events = @(Get-WinEvent -FilterHashtable @{ LogName = 'Microsoft-Windows-CodeIntegrity/Operational'; Id = 3077; StartTime = (Get-Date).AddMinutes(-[Math]::Abs($LookBackMinutes)) } -ErrorAction Stop)
+     # Restrict output to event IDs/time. Never return arbitrary event messages,
+     # launch arguments, environment, tokens or unrelated application paths.
+-    $blocks = @($events | Where-Object { $_.ToXml() -match '(?i)MeridianCEFSubprocess\.exe' } | ForEach-Object { @{ id = $_.Id; time = $_.TimeCreated.ToUniversalTime().ToString('o') } })
++    $blocks = @($events | Where-Object { $_.ToXml() -match '(?i)SkyrimPlatformCEF\.exe\.hidden' } | ForEach-Object { @{ id = $_.Id; time = $_.TimeCreated.ToUniversalTime().ToString('o') } })
+ } catch {
+     if ($_.FullyQualifiedErrorId -notlike 'NoMatchingEventsFound*') { $eventsAvailable = $false }
+ }
+

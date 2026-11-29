@@ -1,0 +1,36 @@
+/* Protótipo visual isolado; nenhuma condição ou dado de servidor é consultado. */
+.veil-seal { --veil-size:min(90px,4.6875vw); position:fixed; right:calc(2vw + clamp(59.22px,4.512vw,109.98px) - min(45px,2.34375vw)); bottom:calc(3vh + clamp(105.84px,8.064vw,196.56px) + .416667vw); width:var(--veil-size); height:var(--veil-size); pointer-events:none; }
+.veil-seal svg { display:block; width:100%; height:100%; overflow:visible; filter:drop-shadow(0 1px 2px #000); }
+.veil-seal .metal { opacity:var(--metal-opacity,.96); }
+.veil-seal .light { opacity:var(--light-opacity,1); }
+.veil-seal .fracture { opacity:var(--fracture-opacity,0); }
+.veil-seal[data-stage="2"] { --metal-opacity:.88; --light-opacity:.82; --fracture-opacity:.28; }
+.veil-seal[data-stage="3"] { --metal-opacity:.76; --light-opacity:.68; --fracture-opacity:.52; }
+.veil-seal[data-stage="4"] { --metal-opacity:.78; --light-opacity:.54; --pulse-low:.37; --fracture-opacity:.78; }
+.veil-seal[data-stage="5"] { --metal-opacity:.72; --light-opacity:.35; --pulse-low:.24; --fracture-opacity:1; }
+.veil-seal[data-stage="4"] .light,.veil-seal[data-stage="5"] .light { animation:veil-breathe 3.8s ease-in-out infinite; }
+@keyframes veil-breathe { 0%,100% { opacity:var(--light-opacity); } 50% { opacity:var(--pulse-low); } }
+@media (prefers-reduced-motion:reduce) { .veil-seal .light { animation:none !important; } }
+
+/* A abertura preserva as duas metades da imagem original e reverte ao diminuir. */
+.veil-seal { --veil-charge:0; --veil-open:0; }
+.veil-seal .metal { filter:grayscale(1) brightness(1.12); }
+.veil-seal .veil-metal-overload { filter:grayscale(.35) sepia(.7) hue-rotate(240deg) brightness(2.12) drop-shadow(0 0 30px #b33cff); opacity:var(--veil-open); }
+.veil-seal .veil-left,.veil-seal .veil-right { transform-origin:393px 253px; }
+.veil-seal .veil-left { transform:translateX(calc(var(--veil-open) * -90px)) rotate(calc(var(--veil-open) * -9deg)) scale(calc(1 + var(--veil-open) * .10)); }
+.veil-seal .veil-right { transform:translateX(calc(var(--veil-open) * 90px)) rotate(calc(var(--veil-open) * 9deg)) scale(calc(1 + var(--veil-open) * .10)); }
+.veil-seal .veil-ambient { opacity:calc(var(--veil-charge) * .8); }
+.veil-seal .veil-bolts { opacity:var(--veil-charge); filter:drop-shadow(0 0 12px #ba45ff) drop-shadow(0 0 25px #8d20ff); }
+.veil-seal .veil-eyes { fill:#fff0ff; opacity:var(--veil-open); filter:drop-shadow(0 0 14px #ee7dff) drop-shadow(0 0 24px #a92dff); }
+.veil-seal .veil-demon-effects,.veil-seal .veil-particles { opacity:var(--veil-open); filter:drop-shadow(0 0 15px #c03cff); }
+.veil-seal[data-overload="charged"] .veil-energy,.veil-seal[data-overload="demon"] .veil-energy { animation:veil-energy-pulse 1.4s ease-in-out infinite; }
+.veil-seal .veil-crystal-glow { opacity:var(--veil-charge); filter:brightness(4) drop-shadow(0 0 38px #e187ff); }
+@keyframes veil-energy-pulse { 0%,100% { opacity:1; transform:translate(0,0); } 45% { opacity:calc(1 - var(--veil-charge) * .16 - var(--veil-open) * .35); transform:translate(calc(var(--veil-charge) * 3px),calc(var(--veil-charge) * -2px)); } 55% { transform:translate(calc(var(--veil-charge) * -3px),calc(var(--veil-charge) * 2px)); } }
+@media (prefers-reduced-motion:reduce) { .veil-seal .veil-energy { animation:none; } .veil-seal .veil-left,.veil-seal .veil-right,.veil-seal .metal,.veil-seal .veil-ambient,.veil-seal .veil-bolts,.veil-seal .veil-demon-effects,.veil-seal .veil-particles,.veil-seal .veil-eyes,.veil-seal .light { transition:none; } }
+
+.veil-seal .veil-fill-clip { transform-box:view-box; transform-origin:0px 392px; transform:scaleY(var(--veil-fill,1)); }
+.veil-seal.veil-transition-ready .veil-fill-clip,.veil-seal.veil-transition-ready .veil-left,.veil-seal.veil-transition-ready .veil-right,.veil-seal.veil-transition-ready .veil-energy { transition:transform var(--veil-duration,1500ms) cubic-bezier(.22,.61,.36,1); }
+.veil-seal.veil-transition-ready .metal,.veil-seal.veil-transition-ready .veil-ambient,.veil-seal.veil-transition-ready .veil-bolts,.veil-seal.veil-transition-ready .veil-eyes,.veil-seal.veil-transition-ready .veil-demon-effects,.veil-seal.veil-transition-ready .veil-particles,.veil-seal.veil-transition-ready .veil-crystal-glow,.veil-seal.veil-transition-ready .fracture,.veil-seal.veil-transition-ready .light { transition:opacity var(--veil-duration,1500ms) cubic-bezier(.22,.61,.36,1); }
+@media (prefers-reduced-motion:reduce) { .veil-seal.veil-transition-ready * { transition:none !important; animation:none !important; } }
+
+html.aetherius-browser-hidden .veil-seal { display: none !important; }

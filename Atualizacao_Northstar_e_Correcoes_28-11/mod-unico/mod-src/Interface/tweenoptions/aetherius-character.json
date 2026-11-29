@@ -1,0 +1,7 @@
+{
+ "skseName": "CharacterSheet",
+ "menuName": "PERSONAGEM",
+ "icon": "human",
+ "priority": 48,
+ "category": "top"
+}

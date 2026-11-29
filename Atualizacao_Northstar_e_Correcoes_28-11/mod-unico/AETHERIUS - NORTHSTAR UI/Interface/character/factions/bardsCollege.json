@@ -1,0 +1,22 @@
+{
+  "id": "bards",
+  "name": "$BARDS_COLLEGE",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "MS05", "stage": 300 }
+      ],
+      "maleTitle": "$BARD",
+      "femaleTitle": "$BARD"
+    },
+		{
+      "requireAll": true,
+      "requirements": [
+        { "quest": "kgcBard_MQ07_5", "stage": 100 }
+      ],
+      "maleTitle": "$ARCHBARD",
+      "femaleTitle": "$ARCHBARD"
+    }
+  ]
+}

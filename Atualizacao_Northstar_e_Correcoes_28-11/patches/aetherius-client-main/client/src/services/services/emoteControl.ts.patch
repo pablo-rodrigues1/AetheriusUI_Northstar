@@ -1,0 +1,60 @@
+diff --git a/client/src/services/services/emoteControl.ts b/client/src/services/services/emoteControl.ts
+--- a/client/src/services/services/emoteControl.ts
++++ b/client/src/services/services/emoteControl.ts
+@@ -34,7 +34,7 @@ const SEATED_EXIT: Record<string, string> = {
+ };
+ const SEATED_EXIT_MS = 3500;
+ const MOVEMENT_CONTROLS = ["Forward", "Back", "Strafe Left", "Strafe Right", "Jump", "Ready Weapon"];
+-const BLOCKED_MENUS = ["Console", "Main Menu", "Loading Menu", "Dialogue Menu", "RaceSex Menu", "Fader Menu", "InventoryMenu", "MagicMenu", "FavoritesMenu", "ContainerMenu", "BarterMenu", "Crafting Menu", "Book Menu", "Journal Menu", "Sleep/Wait Menu", "TweenMenu", "MapMenu", "Lockpicking Menu", "GiftMenu", "MeridianUI_FocusMenu"];
++const BLOCKED_MENUS = ["Console", "Main Menu", "Loading Menu", "Dialogue Menu", "RaceSex Menu", "Fader Menu", "InventoryMenu", "MagicMenu", "FavoritesMenu", "ContainerMenu", "BarterMenu", "Crafting Menu", "Book Menu", "Journal Menu", "Sleep/Wait Menu", "TweenMenu", "MapMenu", "Lockpicking Menu", "GiftMenu"];
+ 
+ // Lista permitida, igual à do catalog.h original menos OffsetArmsCrossedStart: com a facção
+ // do roubo (SkyRobbery-Pose.esp) fixa em todos os jogadores, o OAR troca os braços cruzados
+@@ -119,7 +119,7 @@ export class EmoteControl {
+   }
+ 
+   // Motivo para não fazer gesto agora, ou null. Menus só contam fora da roda (a própria
+-  // roda é um menu de foco do Meridian enquanto está aberta).
++  // roda é um menu de foco do CEF enquanto está aberta).
+   private blockedReason(checkMenus: boolean): string | null {
+     const player = this.sp.Game.getPlayer();
+     if (!player || !player.is3DLoaded() || player.isDead()) return "Gestos indisponíveis agora.";
+@@ -132,7 +132,7 @@ export class EmoteControl {
+     const seatedByWheel = (!!this.active && !!SEATED_EXIT[this.active]) || this.seatedExit;
+     if (player.getSitState() !== 0 && !seatedByWheel) return "Levante-se do móvel para fazer um gesto.";
+     if (player.isSwimming()) return "Saia da água para fazer um gesto.";
+-    if (checkMenus && (this.sp.Utility.isInMenuMode() || BLOCKED_MENUS.some(menu => this.sp.Ui.isMenuOpen(menu)))) return "Feche o menu para fazer um gesto.";
++    if (checkMenus && (this.sp.Utility.isInMenuMode() || this.sp.storage.aetheriusUiFocused === true || BLOCKED_MENUS.some(menu => this.sp.Ui.isMenuOpen(menu)))) return "Feche o menu para fazer um gesto.";
+     return null;
+   }
+ 
+@@ -205,7 +205,7 @@ export class EmoteControl {
+       const key = this.sp.Input.getMappedKey(control, 0);
+       return Number.isInteger(key) && key > 0 && key < 255 && this.sp.Input.isKeyPressed(key);
+     });
+-    if (moving && !this.movementDown && !this.focused && this.active && !this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu")) this.stop();
++    if (moving && !this.movementDown && !this.focused && this.active && !(this.sp.storage.aetheriusUiFocused === true)) this.stop();
+     this.movementDown = moving;
+ 
+     if (this.active) {
+@@ -232,7 +232,7 @@ export class EmoteControl {
+   private openWheel(): void {
+     if (this.focused || !this.session() || !this.connected()) return;
+     // Com a roda aberta o K é dela (fecha); o bridge nem sempre avisa o foco da página.
+-    if (this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu")) return;
++    if ((this.sp.storage.aetheriusUiFocused === true)) return;
+     try {
+       if ((this.sp as unknown as { browser?: { isFocused(): boolean } }).browser?.isFocused()) return;
+       if (this.sp.Utility.isInMenuMode()) return;
+@@ -255,8 +255,8 @@ export class EmoteControl {
+     if (this.forceDefaultAt || now - this.exitDoneAt < 200) return;
+     const blocked = this.blockedReason(true);
+     if (blocked) {
+-      // O foco do Meridian fecha um pouco depois do aviso; só os outros motivos cancelam.
+-      if (this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu") || this.sp.Utility.isInMenuMode()) return;
++      // O foco do CEF fecha um pouco depois do aviso; só os outros motivos cancelam.
++      if ((this.sp.storage.aetheriusUiFocused === true) || this.sp.Utility.isInMenuMode()) return;
+       this.pending = null;
+       this.notify(blocked);
+       return;
+

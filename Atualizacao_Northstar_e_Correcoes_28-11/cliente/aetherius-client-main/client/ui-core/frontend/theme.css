@@ -1,0 +1,291 @@
+/* Aetherius UI — tema 2 (27/11/2026). Carregado por último em todas as views (os estilos dos módulos
+ * entram antes dele, ver modules-loader.js). Northstar: paleta Norden UI (monocromática, fios cinza,
+ * cantos retos) e fonte Sovngarde. Os tokens abaixo são a fonte única de cor; módulos não usam cor fixa. */
+
+@font-face { font-family: Sovngarde; src: url("./fonts/Sovngarde-Bold.ttf"); font-weight: 400 900; }
+
+:root {
+  /* Northstar (27/11/2026): paleta do Norden UI. Monocromática e discreta: painéis quase pretos,
+   * fios cinza visíveis, texto cinza-claro e destaque em branco, sem cor de marca. Medida na
+   * imagem oficial do mod (Nexus 166086). Vermelho e âmbar só para estado (perigo/aviso). */
+  --accent: #e6e6e6;
+  --accent-strong: #ffffff;
+  --accent-soft: rgba(230, 230, 230, .12);
+  --accent-softer: rgba(230, 230, 230, .06);
+  --text: #dedede;
+  --muted: #a5a5a5;
+  --faint: #6e6e6e;
+  --danger: #c4544a;
+  --warning: #c9a45a;
+  --surface: rgba(24, 24, 24, .94);
+  --surface-raised: rgba(255, 255, 255, .04);
+  --surface-hover: rgba(255, 255, 255, .07);
+  /* Fios do Norden: 1px cinza (#545454 sobre #181818), visíveis em listas, abas e cartões. */
+  --line: rgba(255, 255, 255, .16);
+  --line-strong: rgba(255, 255, 255, .32);
+  --mc-line: rgba(255, 255, 255, .16);
+  --launcher-green-line: rgba(255, 255, 255, .20);
+  --launcher-green-deep: rgba(255, 255, 255, .12);
+  /* Cantos retos, como no Norden. */
+  --radius: 0;
+  --radius-sm: 0;
+  --rail-width: 232px;
+  --ease: cubic-bezier(.2, .75, .25, 1);
+  --t-fast: .12s;
+  color-scheme: dark;
+}
+
+html, body { background: transparent; }
+body { color: var(--text); font-family: Sovngarde, Georgia, serif; -webkit-font-smoothing: antialiased; }
+.sr-only { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ───────────────────────── Shell ───────────────────────── */
+.shell-header, .shell-footer, .radial-view, .radial-caption { display: none !important; }
+
+.shell.is-workspace .world-shade,
+.shell.is-workspace:not(.is-server-workspace) .world-shade {
+  background: radial-gradient(120% 90% at 30% 40%, rgba(0, 0, 0, .55), rgba(0, 0, 0, .82));
+}
+
+.workspace-view { position: fixed; inset: 0; display: grid; place-items: stretch; padding: 3vh 3vw; }
+.workspace-view[hidden] { display: none; }
+
+.workspace-frame {
+  display: grid;
+  grid-template-columns: var(--rail-width) minmax(0, 1fr);
+  width: 100%; height: 100%;
+  max-width: 1680px; margin: 0 auto;
+  border: 1px solid var(--line) !important;
+  border-radius: 0;
+  background: var(--surface);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55);
+  overflow: hidden;
+}
+
+/* Barra lateral: todos os destinos, sempre à vista. */
+.shell-rail {
+  display: flex; flex-direction: column; gap: 18px;
+  padding: 22px 12px 16px;
+  background: rgba(255, 255, 255, .025);
+  min-height: 0;
+}
+.shell-rail .wordmark { display: flex; align-items: center; gap: 10px; padding: 0 10px 6px; }
+.shell-rail .wordmark-logo { position: relative; width: 38px; height: 38px; overflow: hidden; }
+.shell-rail .wordmark-logo img { position: absolute; left: 50%; top: -2px; width: 64px; height: 64px; transform: translateX(-50%); }
+.shell-rail .wordmark-copy { display: flex; flex-direction: column; gap: 3px; line-height: 1; }
+.shell-rail .wordmark-copy strong { color: var(--accent); font: 700 13px Georgia, serif; letter-spacing: 2px; }
+.shell-rail .wordmark-copy small { color: var(--faint); font-size: 8px; letter-spacing: 3.5px; }
+
+.shell-nav { display: flex; flex-direction: column; gap: 2px; overflow-y: auto; min-height: 0; flex: 1; scrollbar-width: none; }
+.rail-item {
+  position: relative;
+  display: flex; align-items: center; gap: 12px;
+  width: 100%; padding: 10px 12px;
+  border: 0; border-radius: var(--radius);
+  background: transparent; color: var(--muted);
+  font: 600 13px/1.1 Sovngarde, Georgia, serif; letter-spacing: .04em; text-align: left;
+  cursor: pointer;
+  transition: background var(--t-fast) ease, color var(--t-fast) ease;
+}
+.rail-item:hover, .rail-item:focus-visible { background: var(--surface-hover); color: var(--text); outline: none; }
+.rail-item.is-active { background: var(--accent-soft); color: var(--accent-strong); }
+.rail-item.is-active::before {
+  content: ""; position: absolute; left: 0; top: 9px; bottom: 9px; width: 3px;
+  border-radius: 3px; background: var(--accent);
+}
+.rail-item.is-unavailable { opacity: .38; cursor: default; }
+.rail-item.is-unavailable:hover { background: transparent; color: var(--muted); }
+.rail-icon { flex: none; width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.rail-foot { padding: 8px 12px 0; color: var(--faint); font-size: 9px; letter-spacing: .14em; }
+
+.workspace-main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
+.workspace-topline {
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 20px 28px 14px;
+}
+.workspace-heading { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+.workspace-heading .eyebrow { display: none; }
+#workspace-title { margin: 0; color: var(--text); font: 700 22px/1 Sovngarde, Georgia, serif; letter-spacing: .06em; text-transform: none; }
+.workspace-route { color: var(--faint); font-size: 10px; letter-spacing: .1em; }
+.workspace-rule, .workspace-footer { display: none !important; }
+.workspace-actions { display: flex; align-items: center; gap: 14px; }
+.key-hints { color: var(--faint); font-size: 10px; letter-spacing: .08em; white-space: nowrap; }
+
+kbd {
+  /* Norden: tecla como quadrado cinza-claro com a letra escura. */
+  display: inline-block; min-width: 18px; padding: 2px 6px; margin: 0 3px;
+  border: 0; border-radius: 0; background: #8f8f8f;
+  color: #141414; font: 700 9px/1.4 Sovngarde, Georgia, serif; text-align: center; box-shadow: none;
+}
+
+.close-button, .icon-button {
+  display: grid; place-items: center; width: 34px; height: 34px; padding: 0;
+  border: 0 !important; border-radius: 50%; background: transparent; color: var(--muted);
+  cursor: pointer; transition: background var(--t-fast), color var(--t-fast);
+}
+.close-button:hover, .icon-button:hover { background: var(--surface-hover); color: var(--text); }
+.close-button svg, .icon-button svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2; }
+
+.module-content {
+  flex: 1; min-height: 0; overflow: auto;
+  padding: 4px 28px 28px;
+  scrollbar-width: thin; scrollbar-color: rgba(255, 255, 255, .22) transparent;
+}
+.module-content:focus { outline: none; }
+
+/* ───────────────────── Linguagem comum ───────────────────── */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { border-radius: 0; background: rgba(255, 255, 255, .18); }
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, .32); }
+
+/* Painéis e cartões dos módulos: moldura de 1px cinza, cantos retos (Norden). */
+#module-content :is([class*="panel"], [class*="card"], [class*="tile"], [class*="box"], [class*="section"], .unavailable-card, .showcase-panel),
+#aetherius-container :is([class*="panel"], .ct-col, .ct-detail),
+#aetherius-refine :is([class*="panel"], .refine-body) {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius);
+  box-shadow: none !important;
+}
+#module-content :is([class*="panel"], [class*="card"]):not([class*="card-"]):not([class*="panel-"]) { background-color: var(--surface-raised); }
+
+/* Linhas de lista: sem moldura; hover clareia o fundo; a seleção ganha moldura de 1px (Norden). */
+#module-content :is([class*="-row"], [class*="-item"]):not([class*="-row-"]):not([class*="-item-"]),
+#aetherius-container .ct-row {
+  border-color: transparent !important;
+  border-radius: var(--radius-sm);
+  transition: background var(--t-fast) ease, color var(--t-fast) ease;
+}
+#module-content :is([class*="-row"], [class*="-item"]):not([class*="-row-"]):not([class*="-item-"]):hover,
+#aetherius-container .ct-row:hover { background-color: var(--surface-hover); }
+
+:is(#module-content, #aetherius-container, #aetherius-refine, #aetherius-emotes) :is(.is-selected, .selected, .is-active, .active, [aria-selected="true"], [aria-current="true"], [aria-pressed="true"]) {
+  border-color: var(--line-strong) !important;
+  background-color: var(--surface-hover) !important;
+  color: var(--accent-strong);
+  box-shadow: inset 0 0 0 1px var(--line-strong) !important;
+  outline: none;
+}
+
+/* Abas: texto; a ativa ganha moldura de 1px e fundo claro sutil (Norden). */
+#module-content :is([class*="-tab"], [role="tab"]):not([class*="-tabs"]):not([class*="-tab-"]) {
+  border: 0 !important; border-radius: 0 !important;
+  background: transparent !important; box-shadow: inset 0 -2px 0 transparent !important;
+  color: var(--muted); transition: color var(--t-fast), box-shadow var(--t-fast);
+}
+#module-content :is([class*="-tab"], [role="tab"]):not([class*="-tabs"]):not([class*="-tab-"]):hover { color: var(--text); }
+#module-content :is([class*="-tab"], [role="tab"]):not([class*="-tabs"]):not([class*="-tab-"]):is(.is-active, .active, .is-selected, [aria-selected="true"]) {
+  color: var(--accent-strong) !important; box-shadow: inset 0 0 0 1px var(--line-strong) !important; background: var(--surface-hover) !important;
+}
+#module-content [class*="-tabs"] { border: 0 !important; gap: 18px; box-shadow: inset 0 -1px 0 var(--line); }
+
+/* Botões: moldura de 1px, cantos retos; o principal ganha moldura clara. */
+:is(#module-content, #aetherius-container, #aetherius-refine, #aetherius-emotes, .mc-workspace) :is(button, .ui-button, [class*="-btn"], [class*="button"]):not(.rail-item):not([class*="-btn-"]):not([class*="button-"]):not([class*="-row"]):not([class*="-item"]):not([class*="-tab"]):not([role="tab"]) {
+  border: 1px solid var(--line) !important;
+  border-radius: var(--radius-sm);
+  background-color: var(--surface-raised);
+  color: var(--text);
+  box-shadow: none !important;
+  transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast), opacity var(--t-fast);
+}
+:is(#module-content, #aetherius-container, #aetherius-refine, #aetherius-emotes, .mc-workspace) :is(button, .ui-button, [class*="-btn"], [class*="button"]):not(.rail-item):not([class*="-btn-"]):not([class*="button-"]):not([class*="-row"]):not([class*="-item"]):not([class*="-tab"]):not([role="tab"]):hover:not(:disabled) {
+  background-color: var(--surface-hover);
+  border-color: var(--line-strong) !important;
+}
+:is(#module-content, #aetherius-container, #aetherius-refine, .mc-workspace) :is(.primary, .is-primary, [class*="primary"], .craft-button, .ct-take-all, [type="submit"]):not(:disabled) {
+  background-color: var(--accent-soft) !important; color: var(--accent-strong) !important;
+  border-color: var(--accent) !important;
+}
+:is(#module-content, #aetherius-container, #aetherius-refine, .mc-workspace) :is(.primary, .is-primary, [class*="primary"], .craft-button, .ct-take-all, [type="submit"]):hover:not(:disabled) {
+  background-color: rgba(230, 230, 230, .22) !important;
+}
+:is(#module-content, #aetherius-container, #aetherius-refine) :is(.danger, [class*="danger"], [class*="destroy"]) { color: var(--danger) !important; }
+button:disabled, [aria-disabled="true"] { opacity: .45; cursor: default; }
+button:focus-visible, [tabindex]:focus-visible { outline: 2px solid rgba(230, 230, 230, .45); outline-offset: 2px; }
+
+/* Campos. */
+:is(#module-content, .mc-workspace, #aetherius-container) :is(input:not([type="range"]):not([type="checkbox"]):not([type="radio"]), select, textarea) {
+  border: 1px solid var(--line) !important; border-radius: var(--radius-sm);
+  background: rgba(0, 0, 0, .35); color: var(--text);
+  box-shadow: none;
+  padding: 8px 10px;
+  transition: box-shadow var(--t-fast), background var(--t-fast);
+}
+:is(#module-content, .mc-workspace, #aetherius-container) :is(input, select, textarea):focus { outline: none; background: rgba(255, 255, 255, .07); border-color: var(--accent) !important; box-shadow: none; }
+input[type="range"] { accent-color: var(--accent); }
+
+/* Selos e contadores: retângulos com moldura fina. */
+:is(#module-content, #aetherius-container) :is([class*="badge"], [class*="chip"], [class*="pill"], .status-badge) {
+  border: 1px solid var(--line) !important; border-radius: 0; background: var(--surface-raised); box-shadow: none !important;
+}
+
+/* Cabeçalhos de seção: tipografia, não caixa. */
+#module-content :is(h2, h3) { color: var(--text); letter-spacing: .04em; }
+#module-content :is(.eyebrow, [class*="kicker"], [class*="list-head"], [class*="-head"] > span) { color: var(--faint); letter-spacing: .14em; }
+#module-content [class*="list-head"] { border: 0 !important; background: transparent !important; }
+
+/* Ícones dos itens: sem moldura. */
+#module-content :is([class*="-icon"], [class*="icon-"]):not(svg):not(use) { border: 0 !important; box-shadow: none !important; }
+
+/* ───────────────────── Telas de ação (fora do menu) ───────────────────── */
+/* Baú, refino e gestos usam o mesmo vidro escuro do menu, centralizados. */
+#aetherius-container .ct-panel,
+#aetherius-refine .refine-panel {
+  border: 1px solid var(--line) !important; border-radius: 0; background: var(--surface) !important;
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .55) !important;
+}
+#aetherius-container .ct-col-head,
+#aetherius-refine .refine-head { border: 0 !important; background: transparent !important; }
+#aetherius-container .ct-list-head { border: 0 !important; background: transparent !important; color: var(--faint); }
+#aetherius-container .ct-detail { background: var(--surface-raised) !important; }
+#aetherius-container .ct-hints, #aetherius-refine .refine-hints, #aetherius-emotes .emote-hints { color: var(--muted); text-shadow: 0 2px 6px #000; }
+
+#aetherius-emotes .emote-orbit circle, #aetherius-emotes .emote-orbit path { stroke: rgba(255, 255, 255, .16); }
+#aetherius-emotes .emote-orbit .gold { stroke: none; fill: var(--accent); opacity: .7; }
+#aetherius-emotes :is(.emote-node, .emote-categories button) { border: 0 !important; box-shadow: none !important; }
+#aetherius-emotes .emote-center { border: 1px solid var(--line) !important; background: var(--surface) !important; box-shadow: 0 16px 50px rgba(0, 0, 0, .5) !important; }
+
+/* Avisos. */
+.toast-region > * { border: 1px solid var(--line) !important; border-radius: var(--radius); background: var(--surface) !important; box-shadow: 0 14px 40px rgba(0, 0, 0, .45) !important; color: var(--text); }
+
+/* Modais do shell (createModal). */
+:is(.modal, [class*="modal"]):not([class*="modal-"]) { border: 1px solid var(--line-strong) !important; border-radius: 0; box-shadow: 0 30px 80px rgba(0, 0, 0, .6) !important; }
+
+/* Telas menores: barra só com ícones. */
+@media (max-width: 1100px) {
+  :root { --rail-width: 72px; }
+  .shell-rail .wordmark-copy, .rail-label, .rail-foot { display: none; }
+  .rail-item { justify-content: center; padding: 12px 0; }
+}
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ───────────────────── Criação de personagem (chargen.html) ───────────────────── */
+/* Dois painéis laterais escuros com moldura fina, o personagem livre no centro (Norden). */
+#meridian-creator { background: transparent !important; border: 0 !important; }
+.mc-left, .mc-right {
+  border: 1px solid var(--line) !important; border-radius: 0 !important;
+  background: var(--surface) !important; box-shadow: 0 24px 70px rgba(0, 0, 0, .5) !important;
+}
+.mc-panel, .mc-category, .mc-race, .mc-sex, .mc-tool-row, .mc-camera-group, .mc-framing {
+  border-color: transparent !important; box-shadow: none !important; border-radius: var(--radius-sm);
+}
+.mc-race:hover, .mc-sex:hover, .mc-category:hover { background: var(--surface-hover) !important; }
+.mc-header, .mc-section-heading, .mc-current-heading, .mc-category-footer, .mc-dialog-actions { border: 0 !important; background: transparent !important; }
+.mc-panel-kicker, .mc-stage-title { color: var(--faint) !important; letter-spacing: .14em; }
+.mc-view-hints { color: var(--muted); text-shadow: 0 2px 6px #000; }
+.mc-workspace :is(.is-selected, .selected, .is-active, .active, [aria-selected="true"], [aria-pressed="true"]) {
+  border-color: var(--line-strong) !important; background: var(--surface-hover) !important; color: var(--accent-strong) !important; box-shadow: inset 0 0 0 1px var(--line-strong) !important;
+}
+
+/* ───────────────────── HUD (hud.html) ───────────────────── */
+.hud-track { border: 1px solid var(--line) !important; border-radius: 0; background: rgba(0, 0, 0, .55) !important; overflow: hidden; }
+.hud-fill { border-radius: 0; }
+.hud-need { border: 0 !important; border-radius: 50%; background: rgba(0, 0, 0, .6) !important; }
+
+.back-button[hidden] { display: none !important; }
+
+/* Aetherius (27/11): a navegação é o Tween Menu (Tween Menu Overhaul + Norden UI). Cada tela própria
+   (Sobrenatural, Classe, Profissões...) abre sozinha, sem a barra lateral; TAB/ESC fecham. */
+.shell-rail { display: none !important; }
+.workspace-frame { grid-template-columns: minmax(0, 1fr) !important; max-width: 1440px; }

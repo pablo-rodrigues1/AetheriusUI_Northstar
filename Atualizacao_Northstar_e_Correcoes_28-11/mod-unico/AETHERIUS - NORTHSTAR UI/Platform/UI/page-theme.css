@@ -1,0 +1,58 @@
+/* Aetherius UI — tema 2 na página do Skyrim Platform (27/11/2026): login, avisos de queda/acesso,
+ * HUD de sobrevivência/voz, painel da Staff e residências. Mesma linguagem do aetheriusui/theme.css:
+ * vidro escuro contínuo, sem molduras, seleção por realce. Carregado no fim do index.html. */
+:root {
+  --t2-accent: #e6e6e6; --t2-accent-strong: #ffffff; --t2-accent-soft: rgba(230, 230, 230, .12);
+  --t2-text: #dedede; --t2-muted: #a5a5a5; --t2-faint: #6e6e6e;
+  --t2-surface: rgba(24, 24, 24, .94); --t2-hover: rgba(255, 255, 255, .07); --t2-line: rgba(255, 255, 255, .16);
+}
+
+/* Login / formulários do SkyMP. */
+#aetherius-widgets:not(:empty) { background: radial-gradient(120% 90% at 50% 40%, rgba(0,0,0,.45), rgba(0,0,0,.8)) !important; }
+.aetherius-form {
+  border: 0 !important; border-radius: 14px !important; padding: 34px 32px !important;
+  background: var(--t2-surface) !important; box-shadow: 0 30px 80px rgba(0,0,0,.55);
+  color: var(--t2-text) !important; font-family: Sovngarde, Georgia, serif !important;
+}
+.aetherius-form h1 { margin: 0 0 18px; color: var(--t2-text); font: 700 20px/1.1 Sovngarde, Georgia, serif; letter-spacing: .06em; }
+.aetherius-form p { color: var(--t2-muted); }
+.aetherius-form input {
+  border: 0 !important; border-radius: 6px; background: rgba(255,255,255,.05) !important; color: var(--t2-text) !important;
+  box-shadow: inset 0 -1px 0 rgba(255, 255, 255,.14); font: inherit;
+}
+.aetherius-form input:focus { outline: none; box-shadow: inset 0 -2px 0 var(--t2-accent); }
+.aetherius-form button {
+  border: 0 !important; border-radius: 6px; background: var(--t2-hover) !important; color: var(--t2-text) !important;
+  font: 600 13px Sovngarde, Georgia, serif; letter-spacing: .06em; cursor: pointer; transition: background .12s;
+}
+.aetherius-form button:first-of-type { background: var(--t2-accent-soft) !important; color: var(--t2-accent-strong) !important; }
+.aetherius-form button:hover { background: rgba(255,255,255,.1) !important; }
+
+/* Avisos de servidor fora / acesso encerrado. */
+#server-down .panel, #access-revoked > div, #access-revoked .panel {
+  border: 0 !important; border-radius: 14px !important; background: var(--t2-surface) !important;
+  box-shadow: 0 30px 80px rgba(0,0,0,.55) !important; color: var(--t2-text) !important;
+}
+#server-down button, #access-revoked button {
+  border: 0 !important; border-radius: 6px !important; background: var(--t2-hover) !important; color: var(--t2-text) !important; box-shadow: none !important;
+}
+#server-down button:first-child, #access-revoked-confirm { background: var(--t2-accent-soft) !important; color: var(--t2-accent-strong) !important; }
+#aetherius-focus-hint { border: 0; border-radius: 10px; background: var(--t2-surface) !important; box-shadow: 0 14px 40px rgba(0,0,0,.45); }
+
+/* HUD da página (sobrevivência, voz, reserva de sangue). */
+#survival-hud *, #voip-hud *, #blood-reserve-hud * { border-color: transparent !important; }
+#voip-hud { border: 0 !important; box-shadow: none !important; }
+#survival-toasts > * { border: 0 !important; border-radius: 10px !important; background: var(--t2-surface) !important; box-shadow: 0 14px 40px rgba(0,0,0,.45) !important; }
+
+/* Painel da Staff (F7) e residências: só os tokens e a moldura. */
+#aetherius-admin {
+  --bg: var(--t2-surface); --panel: rgba(255,255,255,.03); --line: var(--t2-line); --accent: var(--t2-accent); --accent-soft: var(--t2-accent-soft);
+  border: 0 !important; border-radius: 14px !important; box-shadow: 0 30px 80px rgba(0,0,0,.55) !important;
+}
+#aetherius-admin button { border-color: transparent !important; border-radius: 6px !important; }
+#aetherius-admin button:hover { background: var(--t2-hover) !important; }
+#aetherius-admin :is(input, select, textarea) { border-color: transparent !important; border-radius: 6px !important; box-shadow: inset 0 -1px 0 rgba(255, 255, 255,.14); }
+#aetherius-residences {
+  --ar-bg: var(--t2-surface); --ar-line: var(--t2-line); --ar-control-line: rgba(255, 255, 255,.12); --ar-accent: var(--t2-accent-strong); --ar-action: var(--t2-accent);
+  border: 0 !important; border-radius: 14px !important; box-shadow: 0 30px 80px rgba(0,0,0,.55) !important;
+}

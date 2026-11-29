@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>curtidor</title>
+<path d="M18 18 H110 V110 H18 Z" stroke="#b9bfc2" stroke-width="1.25"/>
+<path d="M18 18 L40 36 M110 18 L88 36 M18 110 L40 94 M110 110 L88 94" stroke="#b9bfc2" stroke-width="1.1"/>
+<path d="M42 36 C54 28 74 28 86 36 C94 34 98 42 94 50 C98 64 96 78 92 86 C96 94 90 100 82 96 C72 100 56 100 46 96 C38 100 32 94 36 86 C32 76 30 62 34 50 C30 42 34 34 42 36 Z" stroke="#c58b4a" stroke-width="1.6"/>
+<path d="M52 52 C60 48 68 48 76 52 M50 66 C60 62 68 62 78 66 M54 80 C60 78 68 78 74 80" stroke="#e3e5e5" stroke-width="1.1"/>
+</svg>

@@ -1,0 +1,15 @@
+diff --git a/client/ui-core/scripts/sign-release.ps1 b/client/ui-core/scripts/sign-release.ps1
+--- a/client/ui-core/scripts/sign-release.ps1
++++ b/client/ui-core/scripts/sign-release.ps1
+@@ -10,7 +10,9 @@ param(
+ $ErrorActionPreference = 'Stop'
+ $resolvedRoot = (Resolve-Path -LiteralPath $Root).Path
+ if (-not (Test-Path -LiteralPath $resolvedRoot -PathType Container)) { throw 'Root must be a staging directory' }
+-$binaries = @(Get-ChildItem -LiteralPath $resolvedRoot -Recurse -File | Where-Object { $_.Extension -in '.exe', '.dll' })
++$binaries = @(Get-ChildItem -LiteralPath $resolvedRoot -Recurse -File | Where-Object {
++    $_.Extension -in '.exe', '.dll' -or $_.Name -eq 'SkyrimPlatformCEF.exe.hidden'
++})
+ if ($binaries.Count -eq 0) { throw 'No EXE/DLL found in staging directory' }
+ 
+ if ($CertificateThumbprint) {
+

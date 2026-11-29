@@ -1,0 +1,39 @@
+{
+  "id": "companions",
+  "name": "$COMPANIONS",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "C00", "stage": 100 }
+      ],
+      "maleTitle": "$COHORT",
+      "femaleTitle": "$COHORT"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "C01", "stage": 200 }
+      ],
+      "maleTitle": "$COMPANION",
+      "femaleTitle": "$COMPANION"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "C03", "stage": 200 }
+      ],
+      "maleTitle": "$SHIELD_BROTHER",
+      "femaleTitle": "$SHIELD_SISTER"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "C06", "stage": 200 }
+      ],
+      "maleTitle": "$HARBINGER",
+      "femaleTitle": "$HARBINGER"
+    }
+  ],
+	"gameFactionCheck":"CompanionsFaction"
+}

@@ -1,0 +1,14 @@
+diff --git a/server/gamemode/sky-houses/src/records.js b/server/gamemode/sky-houses/src/records.js
+--- a/server/gamemode/sky-houses/src/records.js
++++ b/server/gamemode/sky-houses/src/records.js
+@@ -54,7 +54,8 @@ function bankRecord(banks,tx){const m=tx.bank;if(!Number.isSafeInteger(m.at)||!m
+ function page(houses,h,profile){
+  if(!houses.full(h,profile))throw Error('Apenas o '+require('./titles').leader(h)+' e o '+require('./titles').hand(h)+' podem consultar registros.');
+  const own=houses.state.records?.[h.id]||EMPTY,bank=houses.banks?.state.records?.[h.id]||EMPTY;houses.recordCache||=new Map();let cache=houses.recordCache.get(h.id);
+- if(!cache||cache.own!==own||cache.bank!==bank||cache.ownLength!==own.length||cache.bankLength!==bank.length){cache={own,bank,ownLength:own.length,bankLength:bank.length,rows:[...own,...bank].sort((a,b)=>b.at-a.at||(b.sequence||0)-(a.sequence||0)||b.id.localeCompare(a.id))};houses.recordCache.set(h.id,cache);}
++ const vacant=h.kind==='major'?houses.state.records?.['political:'+h.hold]||EMPTY:EMPTY;
++ if(!cache||cache.own!==own||cache.bank!==bank||cache.vacant!==vacant||cache.ownLength!==own.length||cache.bankLength!==bank.length||cache.vacantLength!==vacant.length){cache={own,bank,vacant,ownLength:own.length,bankLength:bank.length,vacantLength:vacant.length,rows:[...own,...bank,...vacant].sort((a,b)=>b.at-a.at||(b.sequence||0)-(a.sequence||0)||b.id.localeCompare(a.id))};houses.recordCache.set(h.id,cache);}
+  const selection=houses.recordPages?.get(profile)?.[h.id], filter=selection?.filter||'all';
+  if(filter==='iptu' && !cache.taxRows)cache.taxRows=cache.rows.filter(row=>row.action==='residence-collection');
+  const rows=filter==='iptu'?cache.taxRows:cache.rows;
+

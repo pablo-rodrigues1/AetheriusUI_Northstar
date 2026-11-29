@@ -1,0 +1,7 @@
+{
+	"worldName":"SKYRIM",
+	"worldID":"0x3C",
+	"mapRegion":"skyrim",
+	"plugin":"Skyrim.esm",
+	"clouds":"sky/skyrimworldmapcloudbank.nif"
+}

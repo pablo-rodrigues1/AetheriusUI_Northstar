@@ -1,0 +1,10 @@
+{
+	"worldName":"FALSKAAR",
+	"worldID":"0xA1CF42",
+	"mapRegion":"seaofghosts",
+	"plugin":"Falskaar.esm",
+	"description":"Falskaar is an island north of Skyrim, covered in forests and grassy plains, with broad, rugged valleys to the west. The region is divided into four Holds, each ruled by an independent jarl who does not answer to the High King of Skyrim.",
+	"symbol":48,
+	"priority": 30,
+	"warmupWorld":0
+}

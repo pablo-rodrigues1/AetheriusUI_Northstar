@@ -1,0 +1,35 @@
+diff --git a/client/ui-core/frontend/index.html b/client/ui-core/frontend/index.html
+--- a/client/ui-core/frontend/index.html
++++ b/client/ui-core/frontend/index.html
+@@ -12,9 +12,11 @@
+   <link rel="stylesheet" href="./refine/refine.css">
+   <link rel="stylesheet" href="./container/container.css">
+ <link rel="stylesheet" href="modules/properties/properties.css">
+-</head>
++<script src="../aetherius-host.js"></script></head>
+ <body>
+ <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden" xmlns="http://www.w3.org/2000/svg">
++  <symbol id="close" viewBox="0 0 24 24"><path d="m5 5 14 14M19 5 5 19"/></symbol>
++  <symbol id="module" viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/><path d="M10 7h4M7 10v4m10-4v4m-7 3h4"/></symbol>
+   <!-- Ícones originais em traço manual. A cor é herdada da interface. -->
+   <symbol id="nav-person" viewBox="0 0 64 64">
+     <path d="M24 18c.2-7 4-12 9-12 5.8.4 8.8 5.7 8.4 12.8-.4 7.2-4.7 12-9.5 12-5.2-.2-8.2-5.8-7.9-12.8Z"/>
+@@ -84,7 +86,7 @@
+       <div class="wordmark"><span class="wordmark-logo" aria-hidden="true"><img src="./brand/server-logo.png" alt=""></span><span class="wordmark-copy"><strong>AETHERIUS</strong><small>ROLEPLAY</small></span></div>
+       <div class="header-context"><span class="eyebrow">NAVEGAÇÃO</span><span id="header-title">ESCOLHA UM DESTINO</span></div>
+       <button class="icon-button close-button" id="close-shell" aria-label="Fechar interface" title="Fechar interface">
+-        <svg aria-hidden="true"><use href="./icons/icons.svg#close"></use></svg>
++        <svg aria-hidden="true"><use href="#close"></use></svg>
+       </button>
+     </header>
+ 
+@@ -111,7 +113,7 @@
+         <div class="workspace-rule"></div>
+         <div id="module-content" class="module-content" tabindex="-1">
+           <div class="unavailable-card">
+-            <div class="unavailable-symbol" aria-hidden="true"><svg><use href="./icons/icons.svg#module"></use></svg></div>
++            <div class="unavailable-symbol" aria-hidden="true"><svg><use href="#module"></use></svg></div>
+             <div class="unavailable-copy">
+               <span class="eyebrow">SLOT RESERVADO</span>
+               <h2>Conteúdo indisponível</h2>
+

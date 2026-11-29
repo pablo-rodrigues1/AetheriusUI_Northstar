@@ -1,0 +1,16 @@
+{
+	"factionId":"empire",
+	"loc":"FalkreathHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionFalkreath",
+	"survival": {
+		"1":"freezing",
+		"2":"cold",
+		"3":"warm",
+		"4":"cold"
+	}
+}

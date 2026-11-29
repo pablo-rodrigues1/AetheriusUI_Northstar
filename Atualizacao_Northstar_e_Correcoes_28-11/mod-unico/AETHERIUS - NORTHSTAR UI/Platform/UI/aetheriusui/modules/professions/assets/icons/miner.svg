@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>minerador</title>
+<path d="M22 112 L78 44 M27 116 L83 48" stroke="#e3e5e5" stroke-width="1.7"/>
+<path d="M36 34 C56 20 90 22 114 44 C92 34 62 34 44 44 Z M74 36 L88 50" stroke="#e3e5e5" stroke-width="1.7"/>
+<path d="M66 116 L74 96 L90 88 L106 92 L116 108 L112 116 Z M74 96 L88 104 L106 92 M88 104 L90 116" stroke="#e3e5e5" stroke-width="1.25"/>
+<path d="M84 98 L90 94 L94 99 L88 102 Z M98 106 L104 103 L106 109 L100 111 Z M78 108 L82 106 L84 111 Z" stroke="#d8b45a" stroke-width="1.5"/>
+<path d="M14 98 L20 92 M10 86 L18 86 M118 26 L112 32" stroke="#b9bfc2" stroke-width="1.25"/>
+</svg>

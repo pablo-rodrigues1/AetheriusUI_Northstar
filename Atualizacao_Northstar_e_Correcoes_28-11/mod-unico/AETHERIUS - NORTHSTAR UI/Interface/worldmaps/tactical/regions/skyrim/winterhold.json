@@ -1,0 +1,16 @@
+{
+	"factionId":"stormcloaks",
+	"loc":"WinterholdHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionWinterhold",
+	"survival": {
+		"1":"freezing",
+		"2":"freezing",
+		"3":"freezing",
+		"4":"freezing"
+	}
+}

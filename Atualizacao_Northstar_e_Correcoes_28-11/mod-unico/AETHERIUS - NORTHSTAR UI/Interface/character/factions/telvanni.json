@@ -1,0 +1,15 @@
+{
+  "id": "telvanni",
+  "name": "$TELVANNI",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "DLC2TT2", "stage": 600 }
+      ],
+      "maleTitle": "$HONOR_MEMBER",
+      "femaleTitle": "$HONOR_MEMBER",
+			"rankDisplayOnly":false
+    }
+  ]
+}

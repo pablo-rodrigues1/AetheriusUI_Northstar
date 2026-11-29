@@ -1,0 +1,11 @@
+diff --git a/server/gameplay/professions/config/world-defaults.json b/server/gameplay/professions/config/world-defaults.json
+--- a/server/gameplay/professions/config/world-defaults.json
++++ b/server/gameplay/professions/config/world-defaults.json
+@@ -1,5 +1,6 @@
+ {
+   "schemaVersion": 1,
++  "nativeCraftingList": ["blacksmith", "artificer", "tanner", "tailor", "cook"],
+   "forgeStageDurationMs": 2000,
+   "tannerMoldFailureStrips": 1,
+   "tannerMoldRetryStrips": 2,
+

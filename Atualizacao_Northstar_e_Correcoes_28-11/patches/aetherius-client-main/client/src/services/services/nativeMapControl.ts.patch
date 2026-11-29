@@ -1,0 +1,39 @@
+diff --git a/client/src/services/services/nativeMapControl.ts b/client/src/services/services/nativeMapControl.ts
+--- a/client/src/services/services/nativeMapControl.ts
++++ b/client/src/services/services/nativeMapControl.ts
+@@ -1,7 +1,7 @@
+ import type * as Platform from "skyrimPlatform";
+ import type { UiEnvelope } from "../../../vendor/aetherius-ui-core/shared/protocol";
+ 
+-type MapPlatform = Pick<typeof Platform, "Game" | "Ui" | "Input">;
++type MapPlatform = Pick<typeof Platform, "Game" | "Ui" | "Input" | "storage">;
+ type Controller = { on: typeof Platform.on };
+ type PendingMap = { ticket: string; session: string; expiresAt: number; phase: "prepared" | "committed" | "opening" };
+ const BLOCKED = ["Console", "Main Menu", "Loading Menu", "Dialogue Menu", "RaceSex Menu", "Fader Menu", "InventoryMenu", "MagicMenu", "FavoritesMenu", "ContainerMenu", "BarterMenu", "Crafting Menu", "Book Menu", "Journal Menu", "Sleep/Wait Menu", "TweenMenu"];
+@@ -46,7 +46,7 @@ export class NativeMapControl {
+       if (!payload || typeof payload !== "object" || Array.isArray(payload)) throw new Error("Solicitação de mapa inválida.");
+       const fields = Object.keys(payload),ticket = (payload as { ticket?: unknown }).ticket;
+       if (request.action === "prepareNative") {
+-        if (fields.length || !this.focused) throw new Error("Abra MAPA pelo radial do TAB.");
++        if (fields.length || !this.focused) throw new Error("Abra o MAPA pelo menu do TAB.");
+         this.guard();
+         if (this.pending && this.pending.expiresAt > Date.now()) throw new Error("A abertura do mapa já está em andamento.");
+         this.pending = { ticket: request.correlationId, session: request.sessionId!, expiresAt: Date.now() + 5000, phase: "prepared" };
+@@ -78,8 +78,8 @@ export class NativeMapControl {
+     if (pending.phase === "prepared" || this.focused) return;
+     if (this.sp.Ui.isMenuOpen("MapMenu")) { this.finish("opened"); return; }
+     if (pending.phase === "opening") return; // Never tap twice: the second tap would close MapMenu.
+-    // Meridian queues its focus-menu close separately from the focus callback.
+-    if (this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu")) return;
++    // Aguarda o dono do foco CEF liberar a entrada do jogo.
++    if (this.sp.storage.aetheriusUiFocused === true) return;
+     try { const key = this.guard();pending.phase = "opening";this.sp.Input.tapKey(key); }
+     catch (error) { this.finish("failed", error instanceof Error ? error.message : "Mapa indisponível."); }
+   }
+@@ -89,4 +89,4 @@ export class NativeMapControl {
+     this.send({ type: "envelope", envelope: { protocolVersion: 1, kind: "event", moduleId: "map", action: "nativeMapState", sessionId: pending.session, messageId: pending.ticket, correlationId: pending.ticket, payload: { status, ...(message ? { message } : {}) } } });
+   }
+ }
+-
++
+

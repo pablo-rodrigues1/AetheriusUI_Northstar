@@ -1,0 +1,32 @@
+diff --git a/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp b/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp
+--- a/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp
++++ b/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp
+@@ -1,6 +1,8 @@
+ #include "OverlayV8Handler.h"
+ #include "../core_library/Platform.hpp"
+ #include <algorithm>
++#include <climits>
++#include <cmath>
+ 
+ namespace CEFUtils {
+ OverlayV8Handler::OverlayV8Handler(
+@@ -65,10 +67,15 @@ CefRefPtr<CefValue> OverlayV8Handler::ConvertValue(
+ 
+   if (acpValue->IsBool()) {
+     pValue->SetBool(acpValue->GetBoolValue());
+-  } else if (acpValue->IsInt()) {
+-    pValue->SetInt(acpValue->GetIntValue());
+   } else if (acpValue->IsDouble()) {
+-    pValue->SetDouble(acpValue->GetDoubleValue());
++    // Northstar: no CEF, IsInt() também vale para uint32 e GetIntValue() o
++    // reinterpreta como int32 (o ator 0xFF000000 chegava como -16777216 e o
++    // painel F7 recusava o alvo). Só inteiros que cabem em int32 vão como INT.
++    const double value = acpValue->GetDoubleValue();
++    if (value >= INT_MIN && value <= INT_MAX && value == std::trunc(value))
++      pValue->SetInt(static_cast<int>(value));
++    else
++      pValue->SetDouble(value);
+   } else if (acpValue->IsNull()) {
+     pValue->SetNull();
+   } else if (acpValue->IsString()) {
+

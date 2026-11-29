@@ -1,0 +1,63 @@
+diff --git a/client/ui-core/modules/professions/professions-module.css b/client/ui-core/modules/professions/professions-module.css
+--- a/client/ui-core/modules/professions/professions-module.css
++++ b/client/ui-core/modules/professions/professions-module.css
+@@ -420,7 +420,7 @@
+ .shell.is-professions-workspace .workspace-topline,.shell.is-professions-workspace .module-content,.shell.is-professions-workspace .workspace-footer { background: transparent; }
+ .shell.is-professions-workspace .workspace-rule { display: none; }
+ .shell.is-professions-workspace .module-content { padding: 8px clamp(20px,2.2vw,40px) 12px; overflow: auto; scrollbar-color: #62686b transparent; scrollbar-width: thin; }
+-.aetherius-professions.profession-hall { --hall-white: #f0f1f1; --hall-gray: #d4d8db; --hall-dim: #b7bec2; --hall-line: #ffffff1c; --hall-accent: #c9a961; --hall-green: #69cf99;
++.aetherius-professions.profession-hall { --hall-white: #f0f1f1; --hall-gray: #d4d8db; --hall-dim: #b7bec2; --hall-line: #ffffff1c; --hall-accent: #c9a961; --hall-green: #e6e6e6;
+   --text: var(--hall-white); --muted: var(--hall-dim); --faint: #8f979b; --accent: var(--hall-accent); --accent-soft: #c9a9610d; --line: #ffffff2b; --surface: #000000bf; --profession-gold: var(--hall-accent);
+   box-sizing: border-box; width: 100%; max-width: 1500px; padding: clamp(16px,2vw,32px); background: rgba(0,0,0,.75); color: var(--hall-white); font-family: Sovngarde,Georgia,serif; font-size: 16px; letter-spacing: .025em; }
+ .profession-hall h2 { font: 500 clamp(22px,2.2vw,38px)/1.15 Sovngarde,Georgia,serif; margin: 6px 0; color: var(--hall-white); letter-spacing: .07em; }
+@@ -598,7 +598,7 @@
+ /* Workshop benches, 1:1 with referencia/INTERFACE - PROFISSÃO*.png. Background: black at 75%. */
+ .aetherius-professions.ws {
+   --ws-gold: #c9a46a; --ws-gold-bright: #e6c48a; --ws-gold-dim: rgba(201, 164, 106, .42); --ws-line: rgba(201, 164, 106, .22);
+-  --ws-white: #ece6da; --ws-muted: #a59c8d; --ws-faint: #6f685d; --ws-green: #8fd08f; --ws-panel: rgba(12, 11, 9, .55);
++  --ws-white: #ece6da; --ws-muted: #a59c8d; --ws-faint: #6f685d; --ws-green: #e6e6e6; --ws-panel: rgba(12, 11, 9, .55);
+   --text: var(--ws-white); --muted: var(--ws-muted); --faint: var(--ws-faint); --accent: var(--ws-gold); --accent-soft: rgba(201, 164, 106, .12); --line: var(--ws-line); --surface: rgba(0, 0, 0, .55);
+   box-sizing: border-box; width: 100%; max-width: 1680px; margin: 0 auto; padding: 0 clamp(14px, 1.8vw, 30px) clamp(14px, 1.6vw, 26px);
+   color: var(--ws-white); background: rgba(0, 0, 0, .75); border: 0; letter-spacing: .01em;
+@@ -874,7 +874,7 @@
+ .forge-v2-blade-shape { fill: #7d4026; stroke: #d5a75c; stroke-width: 1; }
+ .forge-v2-target circle { fill: rgba(103, 65, 44, .35); stroke: #dfc68d; stroke-width: 1.2; opacity: .5; }
+ .forge-v2-target.active circle { opacity: 1; fill: rgba(213, 167, 92, .28); stroke: #fff1bb; }
+-.forge-v2-target.done circle { opacity: .7; stroke: #8fd08f; fill: rgba(143, 208, 143, .2); }
++.forge-v2-target.done circle { opacity: .7; stroke: #e6e6e6; fill: rgba(143, 208, 143, .2); }
+ .forge-v2-target text { fill: #fff2d6; font-size: 5px; user-select: none; }
+ .forge-v2-water { text-align: center; font-size: 3rem; background: #273b40; color: #f5a04b; }
+ .forge-v2-meter { height: 8px; background: #302820; }
+@@ -1121,11 +1121,28 @@
+ /* Aetherius (26/11): retorno visual do couro (esticar/gravar) — linha que segue o mouse, passadas certas,
+    INÍCIO da próxima passada e barra de tempo com a faixa de soltar. */
+ .ws-leather-live { fill: none; stroke: var(--ws-gold-bright, #e6c48a); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 3 1.6; }
+-.ws-leather-done { fill: none; stroke: var(--ws-green, #8fd08f); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
++.ws-leather-done { fill: none; stroke: var(--ws-green, #e6e6e6); stroke-width: 1.2; stroke-linecap: round; stroke-linejoin: round; opacity: .75; }
+ .ws-leather-next { animation: ws-leather-pulse 1.1s ease-in-out infinite; }
+ @keyframes ws-leather-pulse { 0%, 100% { stroke-opacity: 1; } 50% { stroke-opacity: .35; } }
+-.leather-timing > b { border-color: var(--ws-green, #8fd08f); background: rgba(143, 208, 143, .22); }
++.leather-timing > b { border-color: var(--ws-green, #e6e6e6); background: rgba(143, 208, 143, .22); }
+ .leather-timing > i { transition: none; }
+-.leather-timing > i[data-state="ok"] { background: var(--ws-green, #8fd08f); box-shadow: 0 0 8px var(--ws-green, #8fd08f); }
++.leather-timing > i[data-state="ok"] { background: var(--ws-green, #e6e6e6); box-shadow: 0 0 8px var(--ws-green, #e6e6e6); }
+ .leather-timing > i[data-state="late"] { background: #e07a6a; box-shadow: 0 0 8px #e07a6a; }
+ .tanner-minigame p.leather-feedback { color: var(--ws-white, #ece6da); font-size: 13px; padding: 6px 10px; border-left: 2px solid var(--ws-gold, #c9a46a); background: rgba(0, 0, 0, .35); }
++
++/* Oficina aberta a partir do menu nativo: uma receita, sem painéis decorativos. */
++.aetherius-professions.ws.ws-single-recipe .ws-columns { grid-template-columns: minmax(0, 1.8fr) minmax(260px, .9fr); }
++.aetherius-professions.ws.ws-single-recipe .ws-panel { background: transparent; border: 0; }
++.aetherius-professions.ws.ws-single-recipe .ws-icon-box { background: transparent; border: 0; }
++@media (max-width: 800px) { .aetherius-professions.ws.ws-single-recipe .ws-columns { grid-template-columns: minmax(0, 1fr); } }
++.aetherius-professions.ws.ws-single-recipe { --ws-gold: #dedede; --ws-gold-bright: #fff; --ws-gold-dim: rgba(255,255,255,.28); --ws-line: rgba(255,255,255,.16); --ws-white: #dedede; --ws-muted: #a5a5a5; --ws-faint: #6e6e6e; }
++.aetherius-professions.ws.ws-single-recipe .ws-corner { display: none; }
++.aetherius-professions.ws.ws-single-recipe .ws-panel,
++.aetherius-professions.ws.ws-single-recipe .ws-icon-box { background: transparent !important; border: 0 !important; box-shadow: none !important; }
++.aetherius-professions.ws.ws-single-recipe .ws-sidebar { grid-column: auto; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; }
++@media (max-width: 800px) { .aetherius-professions.ws.ws-single-recipe .ws-sidebar { grid-column: 1; } }
++#module-content .aetherius-professions.ws.ws-single-recipe .ws-panel,
++#module-content .aetherius-professions.ws.ws-single-recipe .ws-icon-box,
++#module-content .aetherius-professions.ws.ws-single-recipe .ws-panel-title { border: 0 !important; background: transparent !important; box-shadow: none !important; }
++#module-content .aetherius-professions.ws.ws-single-recipe .ws-tier { color: #dedede; background: transparent !important; border-color: rgba(255,255,255,.25) !important; }
++#module-content .aetherius-professions.ws.ws-single-recipe .tanner-primary-action { background: rgba(255,255,255,.12) !important; border-color: rgba(255,255,255,.32) !important; color: #fff !important; }
+

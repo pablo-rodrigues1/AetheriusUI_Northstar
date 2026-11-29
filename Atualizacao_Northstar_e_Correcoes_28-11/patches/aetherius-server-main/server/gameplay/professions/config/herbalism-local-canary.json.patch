@@ -1,0 +1,1480 @@
+diff --git a/server/gameplay/professions/config/herbalism-local-canary.json b/server/gameplay/professions/config/herbalism-local-canary.json
+--- a/server/gameplay/professions/config/herbalism-local-canary.json
++++ b/server/gameplay/professions/config/herbalism-local-canary.json
+@@ -1,9 +1,9 @@
+ {
+   "schemaVersion": 1,
+-  "definitionRevision": "local-herbalism-canary-2",
+-  "compatibilitySignature": "local-herbalism-canary-2-load-order-e2-3eb84e70ba1bc57c",
++  "definitionRevision": "local-herbalism-canary-3",
++  "compatibilitySignature": "local-herbalism-canary-3-botanical-e2-b2f10dc2e01019a6",
+   "sourceSystem": "gathering-system",
+-  "loadOrderEpoch": "e2-3eb84e70ba1bc57c",
++  "loadOrderEpoch": "e2-b2f10dc2e01019a6",
+   "activityDurationSeconds": 60,
+   "maxDistanceUnits": 300,
+   "capacity": 1,
+@@ -43,235 +43,1318 @@
+     "master": "local-test-herbalism-master"
+   },
+   "entries": [
++    {
++      "plantFormKey": "ccbgssse040-advobgobs.esl|000836",
++      "plantFormId": 4261550134,
++      "plantEditorId": "ccBGSSSE040_FloraMushroom01",
++      "ingredientFormKey": "ccbgssse040-advobgobs.esl|000832",
++      "ingredientFormId": 4261550130,
++      "ingredientEditorId": "ccBGSSSE040_Mushroom01",
++      "ingredientName": "Steel-Blue Entoloma"
++    },
++    {
++      "plantFormKey": "ccbgssse067-daedinv.esm|033F2B",
++      "plantFormId": 184762155,
++      "plantEditorId": "ccBGSSSE067_FloraBloodGrass01",
++      "ingredientFormKey": "ccbgssse067-daedinv.esm|024C13",
++      "ingredientFormId": 184699923,
++      "ingredientEditorId": "ccBGSSSE067_IngredientBloodgrass",
++      "ingredientName": "Bloodgrass"
++    },
++    {
++      "plantFormKey": "ccbgssse067-daedinv.esm|033F2D",
++      "plantFormId": 184762157,
++      "plantEditorId": "ccBGSSSE067_FloraSpiddalStickDead01",
++      "ingredientFormKey": "ccbgssse067-daedinv.esm|024C15",
++      "ingredientFormId": 184699925,
++      "ingredientEditorId": "ccBGSSSE067_IngredientSpiddalStick",
++      "ingredientName": "Spiddal Stick"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94A",
++      "plantFormId": 768330,
++      "plantEditorId": "TreeFloraCanisRoot01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|06ABCB",
++      "ingredientFormId": 437195,
++      "ingredientEditorId": "MAG_CanisRoot01",
++      "ingredientName": "Raiz de Canis"
++    },
++    {
++      "plantFormKey": "Update.esm|00306B",
++      "plantFormId": 16789611,
++      "plantEditorId": "ccBGS_RootRotScale",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Update.esm|00306D",
++      "ingredientFormId": 16789613,
++      "ingredientEditorId": "MAG_ccBGS_RootRotScaleIngredient",
++      "ingredientName": "Casca Podre"
++    },
++    {
++      "plantFormKey": "Update.esm|00306A",
++      "plantFormId": 16789610,
++      "plantEditorId": "ccBGS_RootScreamingMaw",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Update.esm|00306E",
++      "ingredientFormId": 16789614,
++      "ingredientEditorId": "MAG_ccBGS_RootScreamingMawIngredient",
++      "ingredientName": "Fauce Gritador"
++    },
++    {
++      "plantFormKey": "Update.esm|00306C",
++      "plantFormId": 16789612,
++      "plantEditorId": "ccBGS_RootThornHook",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Update.esm|00306F",
++      "ingredientFormId": 16789615,
++      "ingredientEditorId": "MAG_ccBGS_RootThornHookIngredient",
++      "ingredientName": "Gancho Espinhoso"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0B03AF",
++      "plantFormId": 721839,
++      "plantEditorId": "FloraCreepCluster",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0B2183",
++      "ingredientFormId": 729475,
++      "ingredientEditorId": "MAG_CreepClusterRoot",
++      "ingredientName": "Raiz Trepadeira"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0B202C",
++      "plantFormId": 729132,
++      "plantEditorId": "FloraCreepClusterRock",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0B2183",
++      "ingredientFormId": 729475,
++      "ingredientEditorId": "MAG_CreepClusterRoot",
++      "ingredientName": "Raiz Trepadeira"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94B",
++      "plantFormId": 768331,
++      "plantEditorId": "TreeFloraDeathBell01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|0516C8",
++      "ingredientFormId": 333512,
++      "ingredientEditorId": "MAG_deathBell",
++      "ingredientName": "Sino da Morte"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94C",
++      "plantFormId": 768332,
++      "plantEditorId": "TreeFloraDeathBell02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|0516C8",
++      "ingredientFormId": 333512,
++      "ingredientEditorId": "MAG_deathBell",
++      "ingredientName": "Sino da Morte"
++    },
++    {
++      "plantFormKey": "Dawnguard.esm|010F37",
++      "plantFormId": 33623863,
++      "plantEditorId": "DLC01Gleamblossom01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dawnguard.esm|00B097",
++      "ingredientFormId": 33599639,
++      "ingredientEditorId": "MAG_DLC01GlowPlant01Ingredient",
++      "ingredientName": "Flor Brilhante"
++    },
++    {
++      "plantFormKey": "Dawnguard.esm|00A24D",
++      "plantFormId": 33595981,
++      "plantEditorId": "DLC01Gleamblossom01old",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dawnguard.esm|00B097",
++      "ingredientFormId": 33599639,
++      "ingredientEditorId": "MAG_DLC01GlowPlant01Ingredient",
++      "ingredientName": "Flor Brilhante"
++    },
++    {
++      "plantFormKey": "Dawnguard.esm|002A76",
++      "plantFormId": 33565302,
++      "plantEditorId": "DLC1TreeFloraMountainFlower01Yellow",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dawnguard.esm|002A78",
++      "ingredientFormId": 33565304,
++      "ingredientEditorId": "MAG_DLC1MountainFlower01Yellow",
++      "ingredientName": "Flor Amarela da Montanha"
++    },
++    {
++      "plantFormKey": "Dawnguard.esm|002A77",
++      "plantFormId": 33565303,
++      "plantEditorId": "DLC1TreeFloraMountainFlower02Yellow",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dawnguard.esm|002A78",
++      "ingredientFormId": 33565304,
++      "ingredientEditorId": "MAG_DLC1MountainFlower01Yellow",
++      "ingredientName": "Flor Amarela da Montanha"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|0195DC",
++      "plantFormId": 67212764,
++      "plantEditorId": "DLC2FloraCreepClusterAsh",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dragonborn.esm|01CD74",
++      "ingredientFormId": 67226996,
++      "ingredientEditorId": "MAG_DLC2AshCreepCluster",
++      "ingredientName": "Raiz de Trepadeira CinerÃ¡ria"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|0195DD",
++      "plantFormId": 67212765,
++      "plantEditorId": "DLC2FloraCreepClusterAshRock",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dragonborn.esm|01CD74",
++      "ingredientFormId": 67226996,
++      "ingredientEditorId": "MAG_DLC2AshCreepCluster",
++      "ingredientName": "Raiz de Trepadeira CinerÃ¡ria"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|01FF64",
++      "plantFormId": 67239780,
++      "plantEditorId": "DLC2TreeFloraHangingMoss01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|01FF75",
++      "ingredientFormId": 67239797,
++      "ingredientEditorId": "MAG_DLC2HangingMoss",
++      "ingredientName": "Musgo Parasol Imperador"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|01FF65",
++      "plantFormId": 67239781,
++      "plantEditorId": "DLC2TreeFloraHangingMoss02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|01FF75",
++      "ingredientFormId": 67239797,
++      "ingredientEditorId": "MAG_DLC2HangingMoss",
++      "ingredientName": "Musgo Parasol Imperador"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|01FF66",
++      "plantFormId": 67239782,
++      "plantEditorId": "DLC2TreeFloraHangingMoss03",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|01FF75",
++      "ingredientFormId": 67239797,
++      "ingredientEditorId": "MAG_DLC2HangingMoss",
++      "ingredientName": "Musgo Parasol Imperador"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|017E93",
++      "plantFormId": 67206803,
++      "plantEditorId": "DLC2TreeFloraScathecraw01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|017E97",
++      "ingredientFormId": 67206807,
++      "ingredientEditorId": "MAG_DLC2Scathecraw01",
++      "ingredientName": "Arranha-papo"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|017E94",
++      "plantFormId": 67206804,
++      "plantEditorId": "DLC2TreeFloraScathecraw02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|017E97",
++      "ingredientFormId": 67206807,
++      "ingredientEditorId": "MAG_DLC2Scathecraw01",
++      "ingredientName": "Arranha-papo"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|016E24",
++      "plantFormId": 67202596,
++      "plantEditorId": "DLC2TreeFloraSpikyGrassAsh01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|016E26",
++      "ingredientFormId": 67202598,
++      "ingredientEditorId": "MAG_DLC2SpikyGrassAsh01",
++      "ingredientName": "Vagem de Grama de Cinzas"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|016E25",
++      "plantFormId": 67202597,
++      "plantEditorId": "DLC2TreeFloraSpikyGrassAsh02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Dragonborn.esm|016E26",
++      "ingredientFormId": 67202598,
++      "ingredientEditorId": "MAG_DLC2SpikyGrassAsh01",
++      "ingredientName": "Vagem de Grama de Cinzas"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|017005",
++      "plantFormId": 67203077,
++      "plantEditorId": "DLC2FloraTramaRoot01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dragonborn.esm|017008",
++      "ingredientFormId": 67203080,
++      "ingredientEditorId": "MAG_DLC2TramaRoot01",
++      "ingredientName": "Raiz de Trama"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|0184EF",
++      "plantFormId": 67208431,
++      "plantEditorId": "DLC2FloraTramaRoot02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dragonborn.esm|017008",
++      "ingredientFormId": 67203080,
++      "ingredientEditorId": "MAG_DLC2TramaRoot01",
++      "ingredientName": "Raiz de Trama"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|018B19",
++      "plantFormId": 67210009,
++      "plantEditorId": "DLC2FloraTramaRoot03",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Dragonborn.esm|017008",
++      "ingredientFormId": 67203080,
++      "ingredientEditorId": "MAG_DLC2TramaRoot01",
++      "ingredientName": "Raiz de Trama"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94D",
++      "plantFormId": 768333,
++      "plantEditorId": "TreeFloraDragonsTongue01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|0889A2",
++      "ingredientFormId": 559522,
++      "ingredientEditorId": "MAG_DragonsTongue",
++      "ingredientName": "LÃ­ngua de DragÃ£o"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94E",
++      "plantFormId": 768334,
++      "plantEditorId": "TreeFloraDragonsTongue02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|0889A2",
++      "ingredientFormId": 559522,
++      "ingredientEditorId": "MAG_DragonsTongue",
++      "ingredientName": "LÃ­ngua de DragÃ£o"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07E8C2",
++      "plantFormId": 518338,
++      "plantEditorId": "FloraGiantLichen",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07E8C1",
++      "ingredientFormId": 518337,
++      "ingredientEditorId": "MAG_GiantLichen",
++      "ingredientName": "LÃ­quen Gigante"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07EE00",
++      "plantFormId": 519680,
++      "plantEditorId": "GlowingMushroomCluster",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07EE01",
++      "ingredientFormId": 519681,
++      "ingredientEditorId": "MAG_GlowingMushroom",
++      "ingredientName": "Cogumelo Brilhante"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|09748B",
++      "plantFormId": 619659,
++      "plantEditorId": "GlowingMushroomSingle",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07EE01",
++      "ingredientFormId": 519681,
++      "ingredientEditorId": "MAG_GlowingMushroom",
++      "ingredientName": "Cogumelo Brilhante"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB94F",
++      "plantFormId": 768335,
++      "plantEditorId": "TreeFloraHangingMoss01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|057F91",
++      "ingredientFormId": 360337,
++      "ingredientEditorId": "MAG_HangingMoss",
++      "ingredientName": "Musgo Pendurado"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB950",
++      "plantFormId": 768336,
++      "plantEditorId": "TreeFloraHangingMoss02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|057F91",
++      "ingredientFormId": 360337,
++      "ingredientEditorId": "MAG_HangingMoss",
++      "ingredientName": "Musgo Pendurado"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB951",
++      "plantFormId": 768337,
++      "plantEditorId": "TreeFloraHangingMoss03",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|057F91",
++      "ingredientFormId": 360337,
++      "ingredientEditorId": "MAG_HangingMoss",
++      "ingredientName": "Musgo Pendurado"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB949",
++      "plantFormId": 768329,
++      "plantEditorId": "TreeFloraJazBay01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|06AC4A",
++      "ingredientFormId": 437322,
++      "ingredientEditorId": "MAG_JazBay",
++      "ingredientName": "Uvas de Jazbay"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB948",
++      "plantFormId": 768328,
++      "plantEditorId": "TreeFloraJuniper01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|05076E",
++      "ingredientFormId": 329582,
++      "ingredientEditorId": "MAG_JuniperBerries",
++      "ingredientName": "Bagas de Zimbro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|01BB3D",
++      "plantFormId": 113469,
++      "plantEditorId": "TreeFloraLavender01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|045C28",
++      "ingredientFormId": 285736,
++      "ingredientEditorId": "MAG_Lavender",
++      "ingredientName": "Lavanda"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECE9A",
++      "plantFormId": 970394,
++      "plantEditorId": "TreePineForestHollow01BMoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECE21",
++      "plantFormId": 970273,
++      "plantEditorId": "TreePineForestLog01MoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0EC7E7",
++      "plantFormId": 968679,
++      "plantEditorId": "TreePineForestStump01MoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0EC875",
++      "plantFormId": 968821,
++      "plantEditorId": "TreePineForestStump02AMoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0EC876",
++      "plantFormId": 968822,
++      "plantEditorId": "TreePineForestStump02BMoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|108EE2",
++      "plantFormId": 1085154,
++      "plantEditorId": "TreeReachTreeStump01MoraTapinella",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0EC870",
++      "ingredientFormId": 968816,
++      "ingredientEditorId": "MAG_MoraTapinellaBits",
++      "ingredientName": "Mora Tapinella"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|08B5C4",
++      "plantFormId": 570820,
++      "plantEditorId": "TestTreeFloraMountainFlower01Blue",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1C",
++      "ingredientFormId": 491036,
++      "ingredientEditorId": "MAG_MountainFlower01Blue",
++      "ingredientName": "Flor Azul da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF3D",
++      "plantFormId": 773949,
++      "plantEditorId": "TreeFloraMountainFlower01Blue",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1C",
++      "ingredientFormId": 491036,
++      "ingredientEditorId": "MAG_MountainFlower01Blue",
++      "ingredientName": "Flor Azul da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF3F",
++      "plantFormId": 773951,
++      "plantEditorId": "TreeFloraMountainFlower02Blue",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1C",
++      "ingredientFormId": 491036,
++      "ingredientEditorId": "MAG_MountainFlower01Blue",
++      "ingredientName": "Flor Azul da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF3A",
++      "plantFormId": 773946,
++      "plantEditorId": "TreeFloraMountainFlower01Purple",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1E",
++      "ingredientFormId": 491038,
++      "ingredientEditorId": "MAG_MountainFlower01Purple",
++      "ingredientName": "Flor PÃºrpura da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0B91F8",
++      "plantFormId": 758264,
++      "plantEditorId": "TreeFloraMountainFlower02Purple",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1E",
++      "ingredientFormId": 491038,
++      "ingredientEditorId": "MAG_MountainFlower01Purple",
++      "ingredientName": "Flor PÃºrpura da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF3C",
++      "plantFormId": 773948,
++      "plantEditorId": "TreeFloraMountainFlower01Red",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1D",
++      "ingredientFormId": 491037,
++      "ingredientEditorId": "MAG_MountainFlower01Red",
++      "ingredientName": "Flor Vermelha da Montanha"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF3E",
++      "plantFormId": 773950,
++      "plantEditorId": "TreeFloraMountainFlower02Red",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|077E1D",
++      "ingredientFormId": 491037,
++      "ingredientEditorId": "MAG_MountainFlower01Red",
++      "ingredientName": "Flor Vermelha da Montanha"
++    },
+     {
+       "plantFormKey": "Skyrim.esm|04D9FF",
+       "plantFormId": 317951,
+       "plantEditorId": "FloraMushroom01",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA00",
+       "ingredientFormId": 317952,
+       "ingredientEditorId": "MAG_Mushroom01",
+-      "displayName": "Fly Amanita",
+-      "ingredientName": "Fly Amanita"
+-    },
+-    {
+-      "plantFormKey": "Skyrim.esm|04DA03",
+-      "plantFormId": 317955,
+-      "plantEditorId": "FloraMushroom01Small",
+-      "ingredientFormKey": "Skyrim.esm|04DA00",
+-      "ingredientFormId": 317952,
+-      "ingredientEditorId": "MAG_Mushroom01",
+-      "displayName": "Fly Amanita",
+-      "ingredientName": "Fly Amanita"
++      "ingredientName": "Amanita Voadora"
+     },
+     {
+       "plantFormKey": "Skyrim.esm|0E644B",
+       "plantFormId": 943179,
+       "plantEditorId": "FloraMushroom01FallForestDirt01",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA00",
+       "ingredientFormId": 317952,
+       "ingredientEditorId": "MAG_Mushroom01",
+-      "displayName": "Fly Amanita",
+-      "ingredientName": "Fly Amanita"
++      "ingredientName": "Amanita Voadora"
+     },
+     {
+       "plantFormKey": "Skyrim.esm|0ECA55",
+       "plantFormId": 969301,
+       "plantEditorId": "FloraMushroom01ReachDirt01",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA00",
+       "ingredientFormId": 317952,
+       "ingredientEditorId": "MAG_Mushroom01",
+-      "displayName": "Fly Amanita",
+-      "ingredientName": "Fly Amanita"
++      "ingredientName": "Amanita Voadora"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|04DA03",
++      "plantFormId": 317955,
++      "plantEditorId": "FloraMushroom01Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA00",
++      "ingredientFormId": 317952,
++      "ingredientEditorId": "MAG_Mushroom01",
++      "ingredientName": "Amanita Voadora"
+     },
+     {
+       "plantFormKey": "Skyrim.esm|0ECA56",
+       "plantFormId": 969302,
+       "plantEditorId": "FloraMushroom01SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA00",
++      "ingredientFormId": 317952,
++      "ingredientEditorId": "MAG_Mushroom01",
++      "ingredientName": "Amanita Voadora"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C4",
++      "plantFormId": 144437956,
++      "plantEditorId": "FloraMushroom01SmallSGrass01_WS",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA00",
+       "ingredientFormId": 317952,
+       "ingredientEditorId": "MAG_Mushroom01",
+-      "displayName": "Fly Amanita",
+-      "ingredientName": "Fly Amanita"
++      "ingredientName": "Amanita Voadora"
+     },
+     {
+       "plantFormKey": "Skyrim.esm|04DA04",
+       "plantFormId": 317956,
+       "plantEditorId": "FloraMushroom02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0DB6BC",
++      "plantFormId": 898748,
++      "plantEditorId": "FloraMushroom02Dirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0DD676",
++      "plantFormId": 906870,
++      "plantEditorId": "FloraMushroom02FallForestDirt",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECA57",
++      "plantFormId": 969303,
++      "plantEditorId": "FloraMushroom02ReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C3",
++      "plantFormId": 144437955,
++      "plantEditorId": "FloraMushroom02SGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|04DA05",
++      "plantFormId": 317957,
++      "plantEditorId": "FloraMushroom02Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0F3E57",
++      "plantFormId": 998999,
++      "plantEditorId": "FloraMushroom02SmallDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0DD679",
++      "plantFormId": 906873,
++      "plantEditorId": "FloraMushroom02SmallFallForestDirt",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECA58",
++      "plantFormId": 969304,
++      "plantEditorId": "FloraMushroom02SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA20",
++      "ingredientFormId": 317984,
++      "ingredientEditorId": "MAG_Mushroom02",
++      "ingredientName": "Coroa Sangrenta"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C8",
++      "plantFormId": 144437960,
++      "plantEditorId": "FloraMushroom02SmallSGrass01_WS",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA20",
+       "ingredientFormId": 317984,
+       "ingredientEditorId": "MAG_Mushroom02",
+-      "displayName": "Bleeding Crown",
+-      "ingredientName": "Bleeding Crown"
++      "ingredientName": "Coroa Sangrenta"
+     },
+     {
+       "plantFormKey": "Skyrim.esm|04DA06",
+       "plantFormId": 317958,
+       "plantEditorId": "FloraMushroom03",
++      "plantType": "FLOR",
+       "ingredientFormKey": "Skyrim.esm|04DA22",
+       "ingredientFormId": 317986,
+       "ingredientEditorId": "MAG_Mushroom03",
+-      "displayName": "White Cap",
+-      "ingredientName": "White Cap"
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|07E8B8",
+-      "plantFormId": 518328,
+-      "plantEditorId": "FloraSwampFungalPod01",
+-      "ingredientFormKey": "Skyrim.esm|07E8B7",
+-      "ingredientFormId": 518327,
+-      "ingredientEditorId": "MAG_SwampFungalPod01",
+-      "displayName": "Swamp Fungal Pod",
+-      "ingredientName": "Swamp Fungal Pod"
++      "plantFormKey": "Skyrim.esm|0DB68B",
++      "plantFormId": 898699,
++      "plantEditorId": "FloraMushroom03Dirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA22",
++      "ingredientFormId": 317986,
++      "ingredientEditorId": "MAG_Mushroom03",
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|07E8C2",
+-      "plantFormId": 518338,
+-      "plantEditorId": "FloraGiantLichen",
+-      "ingredientFormKey": "Skyrim.esm|07E8C1",
+-      "ingredientFormId": 518337,
+-      "ingredientEditorId": "MAG_GiantLichen",
+-      "displayName": "Giant Lichen",
+-      "ingredientName": "Giant Lichen"
++      "plantFormKey": "Skyrim.esm|0ECA59",
++      "plantFormId": 969305,
++      "plantEditorId": "FloraMushroom03ReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA22",
++      "ingredientFormId": 317986,
++      "ingredientEditorId": "MAG_Mushroom03",
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|07EE00",
+-      "plantFormId": 519680,
+-      "plantEditorId": "GlowingMushroomCluster",
+-      "ingredientFormKey": "Skyrim.esm|07EE01",
+-      "ingredientFormId": 519681,
+-      "ingredientEditorId": "MAG_GlowingMushroom",
+-      "displayName": "Glowing Mushrooms",
+-      "ingredientName": "Glowing Mushroom"
++      "plantFormKey": "Skyrim.esm|04DA07",
++      "plantFormId": 317959,
++      "plantEditorId": "FloraMushroom03Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA22",
++      "ingredientFormId": 317986,
++      "ingredientEditorId": "MAG_Mushroom03",
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|0B03AF",
+-      "plantFormId": 721839,
+-      "plantEditorId": "FloraCreepCluster",
+-      "ingredientFormKey": "Skyrim.esm|0B2183",
+-      "ingredientFormId": 729475,
+-      "ingredientEditorId": "MAG_CreepClusterRoot",
+-      "displayName": "Creep Cluster",
+-      "ingredientName": "Creep Cluster"
++      "plantFormKey": "Skyrim.esm|0DD683",
++      "plantFormId": 906883,
++      "plantEditorId": "FloraMushroom03SmallFallForestGrass",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA22",
++      "ingredientFormId": 317986,
++      "ingredientEditorId": "MAG_Mushroom03",
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|0B202C",
+-      "plantFormId": 729132,
+-      "plantEditorId": "FloraCreepClusterRock",
+-      "ingredientFormKey": "Skyrim.esm|0B2183",
+-      "ingredientFormId": 729475,
+-      "ingredientEditorId": "MAG_CreepClusterRoot",
+-      "displayName": "Creep Cluster",
+-      "ingredientName": "Creep Cluster"
++      "plantFormKey": "Skyrim.esm|0ECA5A",
++      "plantFormId": 969306,
++      "plantEditorId": "FloraMushroom03SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA22",
++      "ingredientFormId": 317986,
++      "ingredientEditorId": "MAG_Mushroom03",
++      "ingredientName": "ChapÃ©u Branco"
+     },
+     {
+-      "plantFormKey": "Skyrim.esm|0EC7E7",
+-      "plantFormId": 968679,
+-      "plantEditorId": "TreePineForestStump01MoraTapinella",
+-      "ingredientFormKey": "Skyrim.esm|0EC870",
+-      "ingredientFormId": 968816,
+-      "ingredientEditorId": "MAG_MoraTapinellaBits",
+-      "displayName": "Mora Tapinella",
+-      "ingredientName": "Mora Tapinella"
++      "plantFormKey": "Skyrim.esm|04DA08",
++      "plantFormId": 317960,
++      "plantEditorId": "FloraMushroom04",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA23",
++      "ingredientFormId": 317987,
++      "ingredientEditorId": "MAG_Mushroom04",
++      "ingredientName": "Fezes de Diabrete"
+     },
+     {
+-      "plantFormKey": "Dawnguard.esm|010F37",
+-      "plantFormId": 33623863,
+-      "plantEditorId": "DLC01Gleamblossom01",
+-      "ingredientFormKey": "Dawnguard.esm|00B097",
+-      "ingredientFormId": 33599639,
+-      "ingredientEditorId": "MAG_DLC01GlowPlant01Ingredient",
+-      "displayName": "Gleamblossom",
+-      "ingredientName": "Gleamblossom"
++      "plantFormKey": "Skyrim.esm|0ECA5B",
++      "plantFormId": 969307,
++      "plantEditorId": "FloraMushroom04ReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA23",
++      "ingredientFormId": 317987,
++      "ingredientEditorId": "MAG_Mushroom04",
++      "ingredientName": "Fezes de Diabrete"
+     },
+     {
+-      "plantFormKey": "Dragonborn.esm|017005",
+-      "plantFormId": 67203077,
+-      "plantEditorId": "DLC2FloraTramaRoot01",
+-      "ingredientFormKey": "Dragonborn.esm|017008",
+-      "ingredientFormId": 67203080,
+-      "ingredientEditorId": "MAG_DLC2TramaRoot01",
+-      "displayName": "Trama Root",
+-      "ingredientName": "Trama Root"
++      "plantFormKey": "Skyrim.esm|04DA09",
++      "plantFormId": 317961,
++      "plantEditorId": "FloraMushroom04Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA23",
++      "ingredientFormId": 317987,
++      "ingredientEditorId": "MAG_Mushroom04",
++      "ingredientName": "Fezes de Diabrete"
+     },
+     {
+-      "plantFormKey": "Dragonborn.esm|0195DC",
+-      "plantFormId": 67212764,
+-      "plantEditorId": "DLC2FloraCreepClusterAsh",
+-      "ingredientFormKey": "Dragonborn.esm|01CD74",
+-      "ingredientFormId": 67226996,
+-      "ingredientEditorId": "MAG_DLC2AshCreepCluster",
+-      "displayName": "Ash Creep Cluster",
+-      "ingredientName": "Ash Creep Cluster"
++      "plantFormKey": "Skyrim.esm|0ECA5C",
++      "plantFormId": 969308,
++      "plantEditorId": "FloraMushroom04SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA23",
++      "ingredientFormId": 317987,
++      "ingredientEditorId": "MAG_Mushroom04",
++      "ingredientName": "Fezes de Diabrete"
+     },
+     {
+-      "plantFormKey": "Dragonborn.esm|0195DD",
+-      "plantFormId": 67212765,
+-      "plantEditorId": "DLC2FloraCreepClusterAshRock",
+-      "ingredientFormKey": "Dragonborn.esm|01CD74",
+-      "ingredientFormId": 67226996,
+-      "ingredientEditorId": "MAG_DLC2AshCreepCluster",
+-      "displayName": "Ash Creep Cluster",
+-      "ingredientName": "Ash Creep Cluster"
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C5",
++      "plantFormId": 144437957,
++      "plantEditorId": "FloraMushroom04SmallSGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA23",
++      "ingredientFormId": 317987,
++      "ingredientEditorId": "MAG_Mushroom04",
++      "ingredientName": "Fezes de Diabrete"
+     },
+     {
+-      "plantFormKey": "ccbgssse067-daedinv.esm|033F2B",
+-      "plantFormId": 184762155,
+-      "plantEditorId": "ccBGSSSE067_FloraBloodGrass01",
+-      "ingredientFormKey": "ccbgssse067-daedinv.esm|024C13",
+-      "ingredientFormId": 184699923,
+-      "ingredientEditorId": "ccBGSSSE067_IngredientBloodgrass",
+-      "displayName": "Blood Grass",
+-      "ingredientName": "Bloodgrass"
++      "plantFormKey": "Skyrim.esm|04DA0A",
++      "plantFormId": 317962,
++      "plantEditorId": "FloraMushroom05",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
+     },
+     {
+-      "plantFormKey": "ccbgssse067-daedinv.esm|033F2D",
+-      "plantFormId": 184762157,
+-      "plantEditorId": "ccBGSSSE067_FloraSpiddalStickDead01",
+-      "ingredientFormKey": "ccbgssse067-daedinv.esm|024C15",
+-      "ingredientFormId": 184699925,
+-      "ingredientEditorId": "ccBGSSSE067_IngredientSpiddalStick",
+-      "displayName": "Spiddal Stick",
+-      "ingredientName": "Spiddal Stick"
++      "plantFormKey": "Skyrim.esm|0CE84C",
++      "plantFormId": 845900,
++      "plantEditorId": "FloraMushroom05Dirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
+     },
+     {
+-      "plantFormKey": "cceejsse001-hstead.esm|00081E",
+-      "plantFormId": 134219806,
+-      "plantEditorId": "EEJSSE001_HangingTundraCotton",
++      "plantFormKey": "Skyrim.esm|0ECA5D",
++      "plantFormId": 969309,
++      "plantEditorId": "FloraMushroom05ReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C1",
++      "plantFormId": 144437953,
++      "plantEditorId": "FloraMushroom05SGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|04DA0B",
++      "plantFormId": 317963,
++      "plantEditorId": "FloraMushroom05Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECA5E",
++      "plantFormId": 969310,
++      "plantEditorId": "FloraMushroom05SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C7",
++      "plantFormId": 144437959,
++      "plantEditorId": "FloraMushroom05SmallSGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA24",
++      "ingredientFormId": 317988,
++      "ingredientEditorId": "MAG_Mushroom05",
++      "ingredientName": "PodridÃ£o de Namira"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|04DA0C",
++      "plantFormId": 317964,
++      "plantEditorId": "FloraMushroom06",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECA5F",
++      "plantFormId": 969311,
++      "plantEditorId": "FloraMushroom06ReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C6",
++      "plantFormId": 144437958,
++      "plantEditorId": "FloraMushroom06SGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|04DA1F",
++      "plantFormId": 317983,
++      "plantEditorId": "FloraMushroom06Small",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0F675F",
++      "plantFormId": 1009503,
++      "plantEditorId": "FloraMushroom06SmallDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0ECA60",
++      "plantFormId": 969312,
++      "plantEditorId": "FloraMushroom06SmallReachDirt01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Grand Solitude - The Walls of High King Erling.esp|9BF2C2",
++      "plantFormId": 144437954,
++      "plantEditorId": "FloraMushroom06SmallSGrass01_WS",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|04DA25",
++      "ingredientFormId": 317989,
++      "ingredientEditorId": "MAG_Mushroom06",
++      "ingredientName": "BotÃ£o-de-Ouro"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0C43B0",
++      "plantFormId": 803760,
++      "plantEditorId": "TreeFloraNightshade01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|02F44C",
++      "ingredientFormId": 193612,
++      "ingredientEditorId": "MAG_Nightshade",
++      "ingredientName": "Beladona"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0C43B6",
++      "plantFormId": 803766,
++      "plantEditorId": "TreeFloraNightshade02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|02F44C",
++      "ingredientFormId": 193612,
++      "ingredientEditorId": "MAG_Nightshade",
++      "ingredientName": "Beladona"
++    },
++    {
++      "plantFormKey": "HearthFires.esm|0110C8",
++      "plantFormId": 50401480,
++      "plantEditorId": "BYOHHouseIngrdNirnroot01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|059B86",
++      "ingredientFormId": 367494,
++      "ingredientEditorId": "MAG_Nirnroot",
++      "ingredientName": "Raiz de Nirn"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|070E42",
++      "plantFormId": 462402,
++      "plantEditorId": "TreeAspenLog01ScalyPholiota",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|06F950",
++      "ingredientFormId": 457040,
++      "ingredientEditorId": "MAG_ScalyPholiotaBits",
++      "ingredientName": "Pholiota Escamosa"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|06F94D",
++      "plantFormId": 457037,
++      "plantEditorId": "TreeAspenStump01ScalyPholiota",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|06F950",
++      "ingredientFormId": 457040,
++      "ingredientEditorId": "MAG_ScalyPholiotaBits",
++      "ingredientName": "Pholiota Escamosa"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF33",
++      "plantFormId": 773939,
++      "plantEditorId": "TreeFloraSnowberry01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|01B3BD",
++      "ingredientFormId": 111549,
++      "ingredientEditorId": "MAG_Snowberry",
++      "ingredientName": "Bagas de Neve"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BCF34",
++      "plantFormId": 773940,
++      "plantEditorId": "TreeFloraSnowberry01Snow",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|01B3BD",
++      "ingredientFormId": 111549,
++      "ingredientEditorId": "MAG_Snowberry",
++      "ingredientName": "Bagas de Neve"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0DF015",
++      "plantFormId": 913429,
++      "plantEditorId": "TreeFloraSnowberry02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|01B3BD",
++      "ingredientFormId": 111549,
++      "ingredientEditorId": "MAG_Snowberry",
++      "ingredientName": "Bagas de Neve"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BE3E0",
++      "plantFormId": 779232,
++      "plantEditorId": "TreeFloraSpikyGrass01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|083E64",
++      "ingredientFormId": 540260,
++      "ingredientEditorId": "MAG_SpikyGrass01",
++      "ingredientName": "Vagem de Grama"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BE3E1",
++      "plantFormId": 779233,
++      "plantEditorId": "TreeFloraSpikyGrass02",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|083E64",
++      "ingredientFormId": 540260,
++      "ingredientEditorId": "MAG_SpikyGrass01",
++      "ingredientName": "Vagem de Grama"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07E8B8",
++      "plantFormId": 518328,
++      "plantEditorId": "FloraSwampFungalPod01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07E8B7",
++      "ingredientFormId": 518327,
++      "ingredientEditorId": "MAG_SwampFungalPod01",
++      "ingredientName": "Vagem de Cogumelo do PÃ¢ntano"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0B91F0",
++      "plantFormId": 758256,
++      "plantEditorId": "TreeFloraThistle01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|0134AA",
++      "ingredientFormId": 79018,
++      "ingredientEditorId": "MAG_Thistle01",
++      "ingredientName": "Ramo de Cardo"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0BB947",
++      "plantFormId": 768327,
++      "plantEditorId": "TreeFloraTundraCotton01",
++      "plantType": "TREE",
+       "ingredientFormKey": "Skyrim.esm|03F7F8",
+       "ingredientFormId": 260088,
+       "ingredientEditorId": "MAG_TundraCotton",
+-      "displayName": "Tundra Cotton",
+-      "ingredientName": "Tundra Cotton"
++      "ingredientName": "AlgodÃ£o da Tundra"
++    },
++    {
++      "plantFormKey": "_ResourcePack.esl|0000D1",
++      "plantFormId": 4261425361,
++      "plantEditorId": "RP_AloeVera01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "_ResourcePack.esl|0000D0",
++      "ingredientFormId": 4261425360,
++      "ingredientEditorId": "RP_AloeVeraLeaves01",
++      "ingredientName": "Folhas de Babosa"
++    },
++    {
++      "plantFormKey": "_ResourcePack.esl|0000D2",
++      "plantFormId": 4261425362,
++      "plantEditorId": "RP_AloeVera02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "_ResourcePack.esl|0000D0",
++      "ingredientFormId": 4261425360,
++      "ingredientEditorId": "RP_AloeVeraLeaves01",
++      "ingredientName": "Folhas de Babosa"
++    }
++  ],
++  "coverageNote": "Northstar 29/11: todas as FLOR/TREE botânicas cujo PFIG é INGR (houseCARL, perfil de teste). Trigo, produtos animais e maços pendurados de casas ficam vanilla por decisão do dev (opção A); ver excludedEntries e docs/COLETA-ERVAS.md.",
++  "excludedEntries": [
++    {
++      "plantFormKey": "Skyrim.esm|0BB953",
++      "plantFormId": 768339,
++      "plantEditorId": "TreeFloraWheat01",
++      "plantType": "TREE",
++      "ingredientFormKey": "Skyrim.esm|04B0BA",
++      "ingredientFormId": 307386,
++      "ingredientEditorId": "MAG_Wheat",
++      "ingredientName": "Trigo",
++      "reason": "Fazendeiro (grão)"
+     },
+     {
+       "plantFormKey": "cceejsse001-hstead.esm|000825",
+-      "plantFormId": 134219813,
+       "plantEditorId": "EEJSSE001_HangingLavenderHarvestable",
+-      "ingredientFormKey": "Skyrim.esm|045C28",
+-      "ingredientFormId": 285736,
+       "ingredientEditorId": "MAG_Lavender",
+-      "displayName": "Lavender",
+-      "ingredientName": "Lavender"
++      "reason": "maço pendurado de casa"
+     },
+     {
+-      "plantFormKey": "_ResourcePack.esl|0000D1",
+-      "plantFormId": 4261675217,
+-      "plantEditorId": "RP_AloeVera01",
+-      "ingredientFormKey": "_ResourcePack.esl|0000D0",
+-      "ingredientFormId": 4261675216,
+-      "ingredientEditorId": "RP_AloeVeraLeaves01",
+-      "displayName": "Aloe Vera",
+-      "ingredientName": "Aloe Vera Leaves"
++      "plantFormKey": "cceejsse001-hstead.esm|00081E",
++      "plantEditorId": "EEJSSE001_HangingTundraCotton",
++      "ingredientEditorId": "MAG_TundraCotton",
++      "reason": "maço pendurado de casa"
+     },
+     {
+-      "plantFormKey": "ccbgssse040-advobgobs.esl|000836",
+-      "plantFormId": 4261550134,
+-      "plantEditorId": "ccBGSSSE040_FloraMushroom01",
+-      "ingredientFormKey": "ccbgssse040-advobgobs.esl|000832",
+-      "ingredientFormId": 4261550130,
+-      "ingredientEditorId": "ccBGSSSE040_Mushroom01",
+-      "displayName": "Steel-Blue Entoloma",
+-      "ingredientName": "Steel-Blue Entoloma"
++      "plantFormKey": "Skyrim.esm|034D2D",
++      "plantFormId": 216365,
++      "plantEditorId": "HangingElvesEar01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|034D31",
++      "ingredientFormId": 216369,
++      "ingredientEditorId": "MAG_ElvesEar",
++      "ingredientName": "Orelha de Elfo",
++      "reason": "maço pendurado de casa"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|034D2C",
++      "plantFormId": 216364,
++      "plantEditorId": "HangingFrostMirriam",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|034D32",
++      "ingredientFormId": 216370,
++      "ingredientEditorId": "MAG_FrostMirriam",
++      "ingredientName": "Mirriam do Gelo",
++      "reason": "maço pendurado de casa"
++    },
++    {
++      "plantFormKey": "ccBGSSSE001-Fish.esm|169958",
++      "plantFormId": 85367128,
++      "plantEditorId": "ccBGSSSE001_JuvenileMudcrabFlora",
++      "plantType": "FLOR",
++      "ingredientFormKey": "ccBGSSSE001-Fish.esm|0008F2",
++      "ingredientFormId": 83888370,
++      "ingredientEditorId": "ccBGSSSE001_JuvenileMudcrabIng",
++      "ingredientName": "Caranguejo-lama Jovem",
++      "reason": "produto animal (caranguejo jovem)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07EDF6",
++      "plantFormId": 519670,
++      "plantEditorId": "NordicBarnacleCluster01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07EDF5",
++      "ingredientFormId": 519669,
++      "ingredientEditorId": "MAG_NordicBarnacles",
++      "ingredientName": "Craca NÃ³rdica",
++      "reason": "produto animal (craca)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07E8C9",
++      "plantFormId": 518345,
++      "plantEditorId": "BirdsNest",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07E8C8",
++      "ingredientFormId": 518344,
++      "ingredientEditorId": "MAG_BirdEgg01",
++      "ingredientName": "Ovo de PÃ¡ssaro Canoro Empedrado",
++      "reason": "produto animal (ninho)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|023CFF",
++      "plantFormId": 146687,
++      "plantEditorId": "BirdsNest02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|023D6F",
++      "ingredientFormId": 146799,
++      "ingredientEditorId": "MAG_BirdEgg02",
++      "ingredientName": "Ovo de Tordo",
++      "reason": "produto animal (ninho)"
++    },
++    {
++      "plantFormKey": "HearthFires.esm|00F1CE",
++      "plantFormId": 50393550,
++      "plantEditorId": "BYOHHawkNest",
++      "plantType": "FLOR",
++      "ingredientFormKey": "HearthFires.esm|00F1CC",
++      "ingredientFormId": 50393548,
++      "ingredientEditorId": "MAG_BYOHHawkEgg01",
++      "ingredientName": "Ovo de FalcÃ£o",
++      "reason": "produto animal (ninho)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|1062D1",
++      "plantFormId": 1073873,
++      "plantEditorId": "ChickenNest",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|023D77",
++      "ingredientFormId": 146807,
++      "ingredientEditorId": "MAG_BirdEgg03",
++      "ingredientName": "Ovo de Galinha",
++      "reason": "produto animal (ninho)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|10C3B4",
++      "plantFormId": 1098676,
++      "plantEditorId": "DeadFXSalmon01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "HearthFires.esm|003545",
++      "ingredientFormId": 50345285,
++      "ingredientEditorId": "MAG_BYOHSalmonRoe01",
++      "ingredientName": "Ovas de SalmÃ£o",
++      "reason": "produto animal (ovas)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|10C3B5",
++      "plantFormId": 1098677,
++      "plantEditorId": "DeadFXSalmon02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "HearthFires.esm|003545",
++      "ingredientFormId": 50345285,
++      "ingredientEditorId": "MAG_BYOHSalmonRoe01",
++      "ingredientName": "Ovas de SalmÃ£o",
++      "reason": "produto animal (ovas)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|07E8C6",
++      "plantFormId": 518342,
++      "plantEditorId": "SlaughterfishEggNest01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|07E8C5",
++      "ingredientFormId": 518341,
++      "ingredientEditorId": "MAG_SlaughterfishEgg01",
++      "ingredientName": "Ovo de Peixe-assassino",
++      "reason": "produto animal (ovas)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|1016A1",
++      "plantFormId": 1054369,
++      "plantEditorId": "ChaurusEggSac01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|03AD56",
++      "ingredientFormId": 240982,
++      "ingredientEditorId": "MAG_ChaurusEggs",
++      "ingredientName": "Ovos de Chaurus",
++      "reason": "produto animal (ovos de chaurus)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|1016A2",
++      "plantFormId": 1054370,
++      "plantEditorId": "ChaurusEggSac02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|03AD56",
++      "ingredientFormId": 240982,
++      "ingredientEditorId": "MAG_ChaurusEggs",
++      "ingredientName": "Ovos de Chaurus",
++      "reason": "produto animal (ovos de chaurus)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|1016A3",
++      "plantFormId": 1054371,
++      "plantEditorId": "ChaurusEggSac03",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|03AD56",
++      "ingredientFormId": 240982,
++      "ingredientEditorId": "MAG_ChaurusEggs",
++      "ingredientName": "Ovos de Chaurus",
++      "reason": "produto animal (ovos de chaurus)"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|03828C",
++      "plantFormId": 67338892,
++      "plantEditorId": "DLC2PearlOysterLarge01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|0854FE",
++      "ingredientFormId": 546046,
++      "ingredientEditorId": "MAG_Pearl",
++      "ingredientName": "PÃ©rola",
++      "reason": "produto animal (pérola)"
++    },
++    {
++      "plantFormKey": "Dragonborn.esm|03828D",
++      "plantFormId": 67338893,
++      "plantEditorId": "DLC2PearlOysterThin01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|085500",
++      "ingredientFormId": 546048,
++      "ingredientEditorId": "MAG_PearlSmall",
++      "ingredientName": "PÃ©rola Pequena",
++      "reason": "produto animal (pérola)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|0775FE",
++      "plantFormId": 488958,
++      "plantEditorId": "CharredSkeever03",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|052695",
++      "ingredientFormId": 337557,
++      "ingredientEditorId": "MAG_CharredSkeeverHide",
++      "ingredientName": "Pele Chamuscada de Skeever",
++      "reason": "produto animal (skeever no espeto)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|052185",
++      "plantFormId": 336261,
++      "plantEditorId": "GiantSkewer01CharredSkeever01",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|052695",
++      "ingredientFormId": 337557,
++      "ingredientEditorId": "MAG_CharredSkeeverHide",
++      "ingredientName": "Pele Chamuscada de Skeever",
++      "reason": "produto animal (skeever no espeto)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|052189",
++      "plantFormId": 336265,
++      "plantEditorId": "GiantSkewer01CharredSkeever02",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|052695",
++      "ingredientFormId": 337557,
++      "ingredientEditorId": "MAG_CharredSkeeverHide",
++      "ingredientName": "Pele Chamuscada de Skeever",
++      "reason": "produto animal (skeever no espeto)"
++    },
++    {
++      "plantFormKey": "Skyrim.esm|034D30",
++      "plantFormId": 216368,
++      "plantEditorId": "HangingGarlicBraid",
++      "plantType": "FLOR",
++      "ingredientFormKey": "Skyrim.esm|034D22",
++      "ingredientFormId": 216354,
++      "ingredientEditorId": "MAG_Garlic",
++      "ingredientName": "Alho",
++      "reason": "trança pendurada de casa"
+     }
+   ]
+ }
+

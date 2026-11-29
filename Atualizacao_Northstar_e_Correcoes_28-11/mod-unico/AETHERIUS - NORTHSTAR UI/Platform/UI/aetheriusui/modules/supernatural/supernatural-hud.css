@@ -1,0 +1,45 @@
+/* Cálice da Noite — apresentação privada da Reserva de Sangue. */
+#sn-blood-reserve-hud { --sn-blood-fill:1; --sn-blood-glow:0; position:fixed; right:1.666667vw; bottom:7vh; display:none; width:min(99px,5.15625vw); height:min(180px,9.375vw); pointer-events:none; filter:drop-shadow(0 2px 3px #000) drop-shadow(0 0 calc(var(--sn-blood-glow) * 16px) rgba(255,58,82,calc(var(--sn-blood-glow) * .95))) brightness(calc(1 + var(--sn-blood-glow) * .75)) saturate(calc(1 + var(--sn-blood-glow) * .5)); }
+#sn-blood-reserve-hud svg { display:block; width:100%; height:100%; overflow:visible; }
+#sn-blood-reserve-hud .sn-blood-liquid { transform-box:view-box; transform-origin:0 160px; transform:scaleY(var(--sn-blood-fill)); }
+#sn-blood-reserve-hud .sn-blood-alarm, #sn-blood-reserve-hud .sn-blood-pulse { opacity:0; }
+#sn-blood-reserve-hud.sn-blood-critical .sn-blood-alarm { opacity:.75; }
+#sn-blood-reserve-hud.sn-blood-critical .sn-blood-pulse { opacity:1; }
+#sn-blood-reserve-hud .sn-blood-heartbeat { transform-origin:55px 100px; opacity:.25; }
+#sn-blood-reserve-hud.sn-blood-critical .sn-blood-heartbeat { animation:sn-blood-heartbeat 2.8s ease-in-out 2; }
+@keyframes sn-blood-heartbeat { 0%,65%,100% { opacity:.25; transform:scale(1); } 70% { opacity:.7; transform:scale(1.025); } 76% { opacity:.3; transform:scale(1); } 81% { opacity:.55; transform:scale(1.015); } }
+#sn-blood-reserve-hud.sn-blood-ready { transition:filter 1500ms cubic-bezier(.22,.61,.36,1); }
+#sn-blood-reserve-hud.sn-blood-ready .sn-blood-liquid { transition:transform 1500ms cubic-bezier(.22,.61,.36,1); }
+#sn-blood-reserve-hud.sn-blood-ready .sn-blood-alarm, #sn-blood-reserve-hud.sn-blood-ready .sn-blood-pulse { transition:opacity 1500ms cubic-bezier(.22,.61,.36,1); }
+@media (prefers-reduced-motion:reduce) {
+  #sn-blood-reserve-hud.sn-blood-ready, #sn-blood-reserve-hud.sn-blood-ready * { transition:none !important; animation:none !important; }
+  #sn-blood-reserve-hud.sn-blood-critical .sn-blood-heartbeat { animation:none; opacity:.5; }
+}
+html.aetherius-browser-hidden #sn-blood-reserve-hud { display:none !important; }
+
+.sn-ritual-hud {
+  position: fixed; left: 50%; top: 11vh; transform: translateX(-50%);
+  pointer-events: none; padding: .6rem .85rem; color: #ebe1f0;
+  border: 1px solid #9475a9; border-radius: .25rem; background: rgba(19, 12, 25, .88);
+  font: .85rem system-ui, sans-serif; font-variant-numeric: tabular-nums;
+}
+.sn-ritual-hud progress { width: 100%; height: .4rem; accent-color: #bd98d3; }
+
+/* Masser: alinhada ao centro do triângulo de sobrevivência da página Meridian. */
+#sn-moon-hud { --sn-sv-d:clamp(42px,3.2vw,78px); --sn-moon-size:min(56px,2.916667vw); position:fixed; right:calc(2vw + clamp(59.22px,4.512vw,109.98px) - min(28px,1.458333vw)); bottom:calc(3vh + clamp(105.84px,8.064vw,196.56px) + .416667vw); width:var(--sn-moon-size); height:var(--sn-moon-size); display:none; pointer-events:none; opacity:.82; filter:drop-shadow(0 1px 2px #000); }
+#sn-moon-hud svg { width:100%; height:100%; overflow:visible; display:block; }
+#sn-moon-hud .sn-moon-tick { stroke:#efe6da88; stroke-width:1.4; }
+#sn-moon-hud .sn-moon-tick.on { stroke:#ffc35a; stroke-width:2.4; }
+#sn-moon-hud .sn-moon-light, #sn-moon-hud .sn-moon-full-only { opacity:0; }
+#sn-moon-hud .sn-moon-light.on, #sn-moon-hud.sn-moon-full .sn-moon-full-only { opacity:1; }
+#sn-moon-hud.sn-moon-full { opacity:1; filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 6px rgba(255,180,70,.6)); }
+#sn-moon-hud.sn-moon-full .sn-moon-breathe { animation:sn-moon-breathe 3.2s ease-in-out infinite; transform-origin:50px 50px; transform-box:view-box; }
+@keyframes sn-moon-breathe { 0%,100% { opacity:.35; } 50% { opacity:.95; } }
+#sn-moon-hud.sn-moon-ready { transition:opacity 1500ms, filter 1500ms; }
+#sn-moon-hud.sn-moon-ready .sn-moon-light, #sn-moon-hud.sn-moon-ready .sn-moon-full-only, #sn-moon-hud.sn-moon-ready .sn-moon-tick { transition:opacity 1500ms, stroke 1500ms, stroke-width 1500ms; }
+@media (prefers-reduced-motion:reduce) { #sn-moon-hud, #sn-moon-hud * { transition:none !important; animation:none !important; } }
+html.aetherius-browser-hidden #sn-moon-hud { display:none !important; }
+/* Aetherius (24/11): rótulo do estado da reserva (SEDE CRÍTICA / FERAL). */
+#sn-blood-reserve-hud .sn-blood-label { display:block; margin-top:8px; text-align:center; font:600 10px/1.2 Sovngarde,Georgia,serif; letter-spacing:.18em; color:#e8a0a8; text-shadow:0 1px 3px #000; white-space:nowrap; }
+#sn-blood-reserve-hud .sn-blood-label:empty { display:none; }
+#sn-blood-reserve-hud.sn-blood-feral .sn-blood-label { color:#ff4d5f; font-size:12px; }

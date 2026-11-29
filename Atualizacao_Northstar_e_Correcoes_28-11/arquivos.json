@@ -1,0 +1,2395 @@
+{
+  "geradoEm": "2026-11-29T04:17:12.587Z",
+  "baseOficial": "GitHub main v0.51.0",
+  "checks": {
+    "aetherius-client-main": "ok",
+    "aetherius-server-main": "ok"
+  },
+  "arquivos": [
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/AetheriusUIBridge.ini",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/AetheriusUIBridge.ini",
+      "estado": "novo",
+      "docs": [
+        "LENTIDAO-INVENTARIO-MAGIA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/CMakeLists.txt",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/CMakeLists.txt",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "MAPA.md",
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/native/CMakeLists.txt.patch"
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/bounded_json.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/bounded_json.h",
+      "estado": "novo",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/character_sheet.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/character_sheet.cpp",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md",
+        "BASE-CEF.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 3,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/character_sheet.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/character_sheet.h",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/chargen.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/chargen.cpp",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/native/src/chargen.cpp.patch"
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/chargen.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/chargen.h",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/native/src/chargen.h.patch"
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/colorblind.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/colorblind.cpp",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/native/src/colorblind.cpp.patch"
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/host.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/host.cpp",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/host.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/host.h",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/main.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/main.cpp",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "CORRECOES-OFICIAL.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 3,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (3 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/native/src/main.cpp.patch"
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/political_map.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/political_map.cpp",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 5,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/political_map.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/political_map.h",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/professions_guard.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/professions_guard.h",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/professions_native.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/professions_native.cpp",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/professions_native.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/professions_native.h",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/skyui_settings.cpp",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/skyui_settings.cpp",
+      "estado": "novo",
+      "docs": [
+        "LENTIDAO-INVENTARIO-MAGIA.md",
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "bridge-skse",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/skyui_settings.h",
+      "pasta": "bridge-skse/aetherius-client-main/client/ui-core/native/src/skyui_settings.h",
+      "estado": "novo",
+      "docs": [
+        "LENTIDAO-INVENTARIO-MAGIA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/admin-panel/admin.css",
+      "pasta": "cliente/aetherius-client-main/client/admin-panel/admin.css",
+      "estado": "alterado",
+      "docs": [
+        "ENTRADA-CEF-RETESTE.md",
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/admin-panel/admin.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/admin-panel/app.js",
+      "pasta": "cliente/aetherius-client-main/client/admin-panel/app.js",
+      "estado": "alterado",
+      "docs": [
+        "ENTRADA-CEF-RETESTE.md",
+        "BASE-CEF.md",
+        "CTD-MAGIA-TOMOS.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/admin-panel/app.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/aetherius-host.js",
+      "pasta": "cliente/aetherius-client-main/client/aetherius-host.js",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md",
+        "ENTRADA-CEF-RETESTE.md",
+        "TESTE-EM-LOTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/bootstrap.js",
+      "pasta": "cliente/aetherius-client-main/client/bootstrap.js",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md",
+        "PLANO-IMPLEMENTACAO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/index.html",
+      "pasta": "cliente/aetherius-client-main/client/index.html",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "TESTE-EM-LOTE.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/index.html.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/package.json",
+      "pasta": "cliente/aetherius-client-main/client/package.json",
+      "estado": "alterado",
+      "docs": [
+        "inventario-dependencias.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/package.json.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/page-theme.css",
+      "pasta": "cliente/aetherius-client-main/client/page-theme.css",
+      "estado": "novo",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "CORRECOES-OFICIAL.md",
+        "DESIGN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/residences/style.css",
+      "pasta": "cliente/aetherius-client-main/client/residences/style.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/residences/style.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/aetherius/keybinds.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/aetherius/keybinds.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/aetherius/keybinds.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/index.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/index.ts",
+      "estado": "alterado",
+      "docs": [
+        "MAPA.md",
+        "BASE-CEF.md",
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/index.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/events/events.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/events/events.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/events/events.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/aetheriusDiagnosticsService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/aetheriusDiagnosticsService.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/aetheriusDiagnosticsService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/aetheriusHostService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/aetheriusHostService.ts",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md",
+        "CORRECOES-OFICIAL.md",
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/aetheriusUiService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/aetheriusUiService.ts",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/aetheriusUiService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/authService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/authService.ts",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 1,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/authService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/bookReaderService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/bookReaderService.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/bookReaderService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/browserService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/browserService.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/browserService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/characterSheetService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/characterSheetService.ts",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/containerControl.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/containerControl.ts",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/containerControl.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/emoteControl.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/emoteControl.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/emoteControl.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/frontHotReloadService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/frontHotReloadService.ts",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/frontHotReloadService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/helmetToggleService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/helmetToggleService.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/helmetToggleService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/nativeMapControl.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/nativeMapControl.ts",
+      "estado": "alterado",
+      "docs": [
+        "MAPA.md",
+        "CORRECOES-OFICIAL.md",
+        "TESTE-LOCAL.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/nativeMapControl.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/politicalMapService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/politicalMapService.ts",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/professionNativeService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/professionNativeService.ts",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/uiSoundScript.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/uiSoundScript.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/uiSoundScript.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/uiSoundService.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/uiSoundService.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/uiSoundService.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/Voiptoggleservice.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/services/services/Voiptoggleservice.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/services/services/Voiptoggleservice.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/sobrenatural/supernaturalHud.ts",
+      "pasta": "cliente/aetherius-client-main/client/src/sobrenatural/supernaturalHud.ts",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/src/sobrenatural/supernaturalHud.ts.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/chargen.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/chargen.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/chargen.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/chargen.html",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/chargen.html",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/chargen.html.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/chargen.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/chargen.js",
+      "estado": "alterado",
+      "docs": [],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/chargen.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/components.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/components.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "PLANO-IMPLEMENTACAO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/components.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/container/container.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/container/container.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/container/container.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/emotes/emotes.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/emotes/emotes.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/emotes/emotes.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/hud.html",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/hud.html",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/hud.html.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/index.html",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/index.html",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "TESTE-EM-LOTE.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/index.html.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/isolation.html",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/isolation.html",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md",
+        "TESTE-EM-LOTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/launcher-theme.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/launcher-theme.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/launcher-theme.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/loading.html",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/loading.html",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/loading.html.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/modules/properties/properties.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/modules/properties/properties.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/modules/properties/properties.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/native-presentation.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/native-presentation.js",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/native-presentation.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/refine/refine.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/refine/refine.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/refine/refine.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/shell.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/shell.js",
+      "estado": "alterado",
+      "docs": [
+        "CORRECOES-OFICIAL.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/shell.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/styles.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/styles.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "TESTE-EM-LOTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/styles.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/theme.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/theme.css",
+      "estado": "novo",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "CORRECOES-OFICIAL.md",
+        "DESIGN.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/frontend/ui-sounds.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/frontend/ui-sounds.js",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/frontend/ui-sounds.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/class/class-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/class/class-module.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "DESIGN.md",
+        "DIAGNOSTICO-ICONES-CEF.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/class/class-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/class/class-module.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/class/class-module.js",
+      "estado": "alterado",
+      "docs": [
+        "DIAGNOSTICO-ICONES-CEF.md"
+      ],
+      "linhasNorthstar": 5,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (5 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/class/class-module.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/house/house-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/house/house-module.css",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/house/house-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/house/house-module.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/house/house-module.js",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 5,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (5 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/house/house-module.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/house/house-render.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/house/house-render.js",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/house/house-render.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/party/party-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/party/party-module.css",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/party/party-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/professions/alchemy/alchemy-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/professions/alchemy/alchemy-module.css",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "DESIGN-NORDEN.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/professions/alchemy/alchemy-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/professions/alchemy/alchemy-module.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/professions/alchemy/alchemy-module.js",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/professions/alchemy/alchemy-module.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/professions/professions-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/professions/professions-module.css",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "DESIGN-NORDEN.md",
+        "CORRECOES-OFICIAL.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/professions/professions-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/professions/professions-module.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/professions/professions-module.js",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md",
+        "ENTRADA-CEF-RETESTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/professions/professions-module.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/shop/shop-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/shop/shop-module.css",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "DESIGN-NORDEN.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/shop/shop-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/supernatural/supernatural-module.css",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/supernatural/supernatural-module.css",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "DESIGN.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/supernatural/supernatural-module.css.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/modules/supernatural/supernatural-module.js",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/modules/supernatural/supernatural-module.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "DIAGNOSTICO-ICONES-CEF.md"
+      ],
+      "linhasNorthstar": 4,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (4 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/modules/supernatural/supernatural-module.js.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/scripts/diagnose-cef.ps1",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/scripts/diagnose-cef.ps1",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/scripts/diagnose-cef.ps1.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/scripts/package.cjs",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/scripts/package.cjs",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "LENTIDAO-INVENTARIO-MAGIA.md",
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/scripts/package.cjs.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/scripts/sign-release.ps1",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/scripts/sign-release.ps1",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/ui-core/scripts/sign-release.ps1.patch"
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-class.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-class.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-house.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-house.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-party.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-party.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-professions.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-professions.json",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-properties.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-properties.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md",
+        "matriz-menus.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-shop.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-shop.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "cliente",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/tweenoptions/aetherius-supernatural.json",
+      "pasta": "cliente/aetherius-client-main/client/ui-core/tweenoptions/aetherius-supernatural.json",
+      "estado": "novo",
+      "docs": [
+        "MOD-UNICO.md",
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "perfis-mo2",
+      "repositorio": "aetherius-client",
+      "destino": "client/profiles/AETHERIUS - GRAFICO - QUALIDADE/modlist.txt",
+      "pasta": "perfis-mo2/aetherius-client-main/client/profiles/AETHERIUS - GRAFICO - QUALIDADE/modlist.txt",
+      "estado": "alterado",
+      "docs": [
+        "PERFIS-MO2.md",
+        "CTD-MAGIA-TOMOS.md",
+        "TESTE-EM-LOTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/profiles/AETHERIUS - GRAFICO - QUALIDADE/modlist.txt.patch"
+    },
+    {
+      "categoria": "perfis-mo2",
+      "repositorio": "aetherius-client",
+      "destino": "client/profiles/AETHERIUS - PERFORMANCE/modlist.txt",
+      "pasta": "perfis-mo2/aetherius-client-main/client/profiles/AETHERIUS - PERFORMANCE/modlist.txt",
+      "estado": "alterado",
+      "docs": [
+        "PERFIS-MO2.md",
+        "CTD-MAGIA-TOMOS.md",
+        "TESTE-EM-LOTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/profiles/AETHERIUS - PERFORMANCE/modlist.txt.patch"
+    },
+    {
+      "categoria": "removidos",
+      "repositorio": "aetherius-client",
+      "destino": "client/src/services/services/meridianDiagnosticsService.ts",
+      "pasta": null,
+      "estado": "removido",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "apagar o arquivo no oficial",
+      "patch": null
+    },
+    {
+      "categoria": "removidos",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/meridian/changes.patch",
+      "pasta": null,
+      "estado": "removido",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "apagar o arquivo no oficial",
+      "patch": null
+    },
+    {
+      "categoria": "removidos",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/src/preview_policy.h",
+      "pasta": null,
+      "estado": "removido",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "apagar o arquivo no oficial",
+      "patch": null
+    },
+    {
+      "categoria": "removidos",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/tests/native-movement.test.cpp",
+      "pasta": null,
+      "estado": "removido",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "apagar o arquivo no oficial",
+      "patch": null
+    },
+    {
+      "categoria": "removidos",
+      "repositorio": "aetherius-client",
+      "destino": "client/ui-core/native/tests/native-preview-policy.test.cpp",
+      "pasta": null,
+      "estado": "removido",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "apagar o arquivo no oficial",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/cpp/server_guest_lib/ActionListener.cpp",
+      "pasta": "servidor/aetherius-server-main/server/cpp/server_guest_lib/ActionListener.cpp",
+      "estado": "alterado",
+      "docs": [
+        "INVENTARIO-NATIVO.md",
+        "TESTE-LOCAL.md"
+      ],
+      "linhasNorthstar": 3,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (3 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/cpp/server_guest_lib/ActionListener.cpp.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/admin-panel/jarl-admin.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/admin-panel/jarl-admin.cjs",
+      "estado": "alterado",
+      "docs": [
+        "ENTRADA-CEF-RETESTE.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/admin-panel/jarl-admin.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/northstar/character-sheet.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/northstar/character-sheet.cjs",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md",
+        "TESTE-EM-LOTE.md",
+        "WHEELER.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/northstar/character-sheet.json",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/northstar/character-sheet.json",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/phase0-basic.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/phase0-basic.js",
+      "estado": "alterado",
+      "docs": [
+        "MAPA.md",
+        "BASE-CEF.md",
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 4,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (4 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/phase0-basic.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/professions/catalog.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/professions/catalog.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (2 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/professions/catalog.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/professions/install.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/professions/install.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "inventario-dependencias.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/professions/install.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/professions/item-catalog-adapter.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/professions/item-catalog-adapter.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/professions/item-catalog-adapter.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/professions/workshop-engine.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/professions/workshop-engine.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/professions/workshop-engine.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/professions/world.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/professions/world.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (2 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/professions/world.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/admin-panel.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/admin-panel.js",
+      "estado": "alterado",
+      "docs": [
+        "ENTRADA-CEF-RETESTE.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/admin-panel.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/client.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/client.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "FASE-6.4.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/client.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/core-bridge.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/core-bridge.js",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/core-bridge.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/corruption-cells.json",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/corruption-cells.json",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/map-corruption.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/map-corruption.js",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 4,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/political-map.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/political-map.js",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/records.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/records.js",
+      "estado": "alterado",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/records.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/runtime.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/runtime.js",
+      "estado": "alterado",
+      "docs": [
+        "FASE-6.4.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/runtime.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/ui.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/sky-houses/src/ui.js",
+      "estado": "alterado",
+      "docs": [
+        "DESIGN-NORDEN.md",
+        "FASE-6.4.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/sky-houses/src/ui.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skydeath/src/client.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skydeath/src/client.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "FASE-6.4.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skydeath/src/client.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skydeath/src/ui.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skydeath/src/ui.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "DESIGN-NORDEN.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skydeath/src/ui.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skyinventory/src/client.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skyinventory/src/client.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "FASE-6.4.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skyinventory/src/client.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skyrobbery/src/client.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skyrobbery/src/client.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "FASE-6.4.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skyrobbery/src/client.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skyrobbery/src/ui.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skyrobbery/src/ui.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "DESIGN-NORDEN.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skyrobbery/src/ui.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skysocial/src/client.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skysocial/src/client.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "FASE-6.4.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skysocial/src/client.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skysocial/src/ui.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/skysocial/src/ui.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "DESIGN-NORDEN.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skysocial/src/ui.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/supernatural/feeding.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/supernatural/feeding.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/supernatural/feeding.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/supernatural/power-input.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/supernatural/power-input.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/supernatural/power-input.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/supernatural/veil-ritual.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/supernatural/veil-ritual.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/supernatural/veil-ritual.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/werewolf-service.js",
+      "pasta": "servidor/aetherius-server-main/server/gamemode/werewolf-service.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/werewolf-service.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/class-system/package.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/class-system/package.json",
+      "estado": "alterado",
+      "docs": [
+        "inventario-dependencias.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/class-system/package.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/class-system/scripts/package-meridian.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/class-system/scripts/package-meridian.cjs",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md",
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/class-system/scripts/package-meridian.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/core/modules/class-system/package.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/core/modules/class-system/package.json",
+      "estado": "alterado",
+      "docs": [
+        "inventario-dependencias.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/core/modules/class-system/package.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/core/modules/class-system/scripts/package-meridian.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/core/modules/class-system/scripts/package-meridian.cjs",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "inventario-dependencias.md",
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/core/modules/class-system/scripts/package-meridian.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 7,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (7 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/catalogo-itens/Ferreiro_Novato.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/herbalism-local-canary.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/herbalism-local-canary.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/herbalism-local-canary.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/mining-local-canary.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/mining-local-canary.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/mining-local-canary.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/receitas-sem-cobj.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/receitas-sem-cobj.json",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 8,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/config/world-defaults.json",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/config/world-defaults.json",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/config/world-defaults.json.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/host/catalog.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/host/catalog.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md",
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (2 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/host/catalog.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/host/install.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/host/install.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "inventario-dependencias.md",
+        "FASE-6.4.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/host/install.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/host/item-catalog-adapter.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/host/item-catalog-adapter.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/host/item-catalog-adapter.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/host/workshop-engine.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/host/workshop-engine.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/host/workshop-engine.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/host/world.cjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/host/world.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (2 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/host/world.cjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/integration/ui/modules/professions/professions-module.js",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/integration/ui/modules/professions/professions-module.js",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md",
+        "ENTRADA-CEF-RETESTE.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/integration/ui/modules/professions/professions-module.js.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/scripts/build-entrega.mjs",
+      "pasta": "servidor/aetherius-server-main/server/gameplay/professions/scripts/build-entrega.mjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/scripts/build-entrega.mjs.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/ts/systems/aetheriusInventoryReadModel.ts",
+      "pasta": "servidor/aetherius-server-main/server/ts/systems/aetheriusInventoryReadModel.ts",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/ts/systems/aetheriusInventoryReadModel.ts.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/ts/systems/aetheriusInventoryService.ts",
+      "pasta": "servidor/aetherius-server-main/server/ts/systems/aetheriusInventoryService.ts",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/ts/systems/aetheriusInventoryService.ts.patch"
+    },
+    {
+      "categoria": "servidor",
+      "repositorio": "aetherius-server",
+      "destino": "server/ts/systems/aetheriusUiSystem.ts",
+      "pasta": "servidor/aetherius-server-main/server/ts/systems/aetheriusUiSystem.ts",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/ts/systems/aetheriusUiSystem.ts.patch"
+    },
+    {
+      "categoria": "skyrim-platform",
+      "repositorio": "aetherius-client",
+      "destino": "client/meridian/SkyrimPlatform.ini",
+      "pasta": "skyrim-platform/aetherius-client-main/client/meridian/SkyrimPlatform.ini",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md",
+        "MOD-UNICO.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/meridian/SkyrimPlatform.ini.patch"
+    },
+    {
+      "categoria": "skyrim-platform",
+      "repositorio": "aetherius-server",
+      "destino": "skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp",
+      "pasta": "skyrim-platform/aetherius-server-main/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/skyrim-platform/src/tilted/ui_process/OverlayV8Handler.cpp.patch"
+    },
+    {
+      "categoria": "skyrim-platform",
+      "repositorio": "aetherius-server",
+      "destino": "skyrim-platform/src/tilted/ui_process/ProcessHandler.cpp",
+      "pasta": "skyrim-platform/aetherius-server-main/skyrim-platform/src/tilted/ui_process/ProcessHandler.cpp",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": "base não registrada no .base.json (comparado com o oficial atual)",
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/skyrim-platform/src/tilted/ui_process/ProcessHandler.cpp.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-client",
+      "destino": "client/meridian/config.test.cjs",
+      "pasta": "testes/aetherius-client-main/client/meridian/config.test.cjs",
+      "estado": "alterado",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-client-main/client/meridian/config.test.cjs.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-client",
+      "destino": "client/tests/cef-host.test.cjs",
+      "pasta": "testes/aetherius-client-main/client/tests/cef-host.test.cjs",
+      "estado": "novo",
+      "docs": [
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/northstar/character-sheet.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gamemode/northstar/character-sheet.test.cjs",
+      "estado": "novo",
+      "docs": [
+        "CHARACTER-MENU.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/map-corruption.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gamemode/sky-houses/src/map-corruption.test.cjs",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/sky-houses/src/political-map.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gamemode/sky-houses/src/political-map.test.cjs",
+      "estado": "novo",
+      "docs": [
+        "MAPA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skyinventory/tests/lifecycle.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gamemode/skyinventory/tests/lifecycle.test.cjs",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md",
+        "inventario-dependencias.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skyinventory/tests/lifecycle.test.cjs.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gamemode/skyrobbery/tests/client.test.js",
+      "pasta": "testes/aetherius-server-main/server/gamemode/skyrobbery/tests/client.test.js",
+      "estado": "alterado",
+      "docs": [
+        "REMOCAO-MERIDIAN-PRISMA.md"
+      ],
+      "linhasNorthstar": 0,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (0 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gamemode/skyrobbery/tests/client.test.js.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/tests/contract/meridian-ui.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gameplay/professions/tests/contract/meridian-ui.test.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 1,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (1 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/tests/contract/meridian-ui.test.cjs.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/tests/postgres/herbalism-gathering.integration.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gameplay/professions/tests/postgres/herbalism-gathering.integration.test.cjs",
+      "estado": "novo",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "COLETA-ERVAS.md"
+      ],
+      "linhasNorthstar": 6,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs",
+      "pasta": "testes/aetherius-server-main/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs",
+      "estado": "alterado",
+      "docs": [
+        "PROFISSOES-PONTE.md",
+        "BASE-CEF.md"
+      ],
+      "linhasNorthstar": 2,
+      "drift": null,
+      "reaplicar": "só se o oficial passar de v0.51.0: aplicar o patch; em conflito, reaplicar o diff (2 linha(s) \"Northstar\")",
+      "patch": "patches/aetherius-server-main/server/gameplay/professions/tests/unit/item-catalog-adapter.test.cjs.patch"
+    },
+    {
+      "categoria": "testes",
+      "repositorio": "aetherius-server",
+      "destino": "unit/NorthstarItemGuardTest.cpp",
+      "pasta": "testes/aetherius-server-main/unit/NorthstarItemGuardTest.cpp",
+      "estado": "novo",
+      "docs": [
+        "INVENTARIO-NATIVO.md",
+        "TESTE-LOCAL.md"
+      ],
+      "linhasNorthstar": 13,
+      "drift": null,
+      "reaplicar": "não: arquivo inteiro",
+      "patch": null
+    }
+  ]
+}

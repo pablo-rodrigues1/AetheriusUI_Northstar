@@ -1,0 +1,41 @@
+/* Roda de gestos (tecla K). Estilo de NaoTemJuju/Aetherius_Roda_Animacoes ui/emotes.css
+   (GPL-3.0-or-later), com as regras presas a #aetherius-emotes para não mexer no shell. */
+#aetherius-emotes{--emote-ink:#ece9e1;--emote-green:#e6e6e6;--emote-gold:#c4b374;--emote-blue:#83b6cd;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--emote-ink);font-family:'Segoe UI',sans-serif;opacity:0;pointer-events:none;transition:opacity .18s}
+#aetherius-emotes.is-open{opacity:1;pointer-events:auto}
+#aetherius-emotes *{box-sizing:border-box}
+#aetherius-emotes button{font:inherit;cursor:pointer}
+#aetherius-emotes button:focus-visible{outline:none;color:var(--emote-green);filter:drop-shadow(0 0 4px var(--emote-gold))}
+#aetherius-emotes .emote-wheel{position:relative;width:min(88vh,96vw,860px);height:min(88vh,96vw,860px);filter:drop-shadow(0 3px 5px rgba(0,0,0,.75))}
+#aetherius-emotes .emote-orbit{position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:var(--emote-ink);stroke-width:1.2;opacity:.32;pointer-events:none}
+#aetherius-emotes .emote-orbit .gold{stroke:var(--emote-gold)}
+#aetherius-emotes .emote-node,#aetherius-emotes .emote-category,#aetherius-emotes .emote-center{position:absolute;transform:translate(-50%,-50%);border:0;background:transparent;color:var(--emote-ink);padding:0;display:flex;align-items:center;justify-content:center;flex-direction:column;text-shadow:0 2px 6px #000}
+#aetherius-emotes .emote-node{width:17%;height:18%;gap:7px}
+#aetherius-emotes .emote-node::before{content:'';position:absolute;inset:-8%;z-index:-1;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.44),transparent 70%)}
+#aetherius-emotes .emote-node svg{width:clamp(45px,8vh,83px);height:clamp(45px,8vh,83px);overflow:visible;transition:transform .18s}
+#aetherius-emotes .emote-node-label{font-family:Georgia,'Times New Roman',serif;font-size:clamp(15px,2.05vh,21px);line-height:1.12;max-width:135px;text-align:center;letter-spacing:.02em}
+#aetherius-emotes .emote-node:hover svg,#aetherius-emotes .emote-node:focus-visible svg{transform:scale(1.12) rotate(-2deg)}
+#aetherius-emotes .emote-node:hover,#aetherius-emotes .emote-node.is-selected{color:var(--emote-green)}
+#aetherius-emotes .emote-node.is-selected::after{content:'';position:absolute;bottom:-2px;width:24px;height:1px;background:var(--emote-gold)}
+#aetherius-emotes .emote-category{width:17%;height:12%;gap:3px;color:#d3d1c8}
+#aetherius-emotes .emote-category svg{width:clamp(28px,4.3vh,44px);height:clamp(28px,4.3vh,44px);opacity:.8}
+#aetherius-emotes .emote-category-label{font-size:clamp(11px,1.55vh,15px);letter-spacing:.01em}
+#aetherius-emotes .emote-category.active,#aetherius-emotes .emote-category:hover{color:var(--emote-green)}
+#aetherius-emotes .emote-category.active svg{opacity:1}
+#aetherius-emotes .emote-center{left:50%;top:50%;width:23%;height:24%;gap:7px}
+#aetherius-emotes .emote-center::before{content:'';position:absolute;inset:-12%;border-radius:50%;background:radial-gradient(ellipse,rgba(0,0,0,.55),transparent 72%);z-index:-1}
+#aetherius-emotes .emote-preview-art svg{width:clamp(40px,6vh,67px);height:clamp(40px,6vh,67px)}
+#aetherius-emotes .emote-preview-name{font-family:Georgia,serif;font-size:clamp(19px,2.6vh,28px);line-height:1.13;text-align:center;max-width:170px}
+#aetherius-emotes .emote-preview-group{color:var(--emote-green);font-size:clamp(10px,1.25vh,13px);letter-spacing:.08em;text-align:center}
+#aetherius-emotes .emote-center-hint{font-size:9px;letter-spacing:.1em;color:#c2bfb6;margin-top:2px}
+#aetherius-emotes .emote-hints{position:fixed;bottom:2.4vh;left:0;right:0;text-align:center;color:#e0ded5;font-size:13px;letter-spacing:.03em;margin:0;text-shadow:0 2px 6px #000}
+#aetherius-emotes .emote-hints span{margin:0 12px;color:var(--emote-gold)}
+#aetherius-emotes kbd{padding:0;border:0;background:none;font:inherit;color:var(--emote-gold)}
+#aetherius-emotes .emote-toast{position:absolute;top:94%;left:50%;transform:translateX(-50%);color:var(--emote-gold);font-size:15px;opacity:0;transition:opacity .2s;white-space:nowrap;text-shadow:0 2px 5px #000;pointer-events:none}
+#aetherius-emotes .emote-toast.visible{opacity:1}
+#aetherius-emotes .sketch{fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+#aetherius-emotes .sketch .echo{opacity:.32;stroke-width:.65}
+#aetherius-emotes .sketch .accent{color:var(--emote-green);stroke-width:1.4}
+#aetherius-emotes .sketch .spark{color:var(--emote-gold);stroke-width:1.2}
+#aetherius-emotes .sketch .cool{color:var(--emote-blue)}
+@media(max-width:550px){#aetherius-emotes .emote-wheel{width:98vw;height:98vw}#aetherius-emotes .emote-node svg{width:43px;height:43px}#aetherius-emotes .emote-node-label{font-size:14px;max-width:85px}#aetherius-emotes .emote-category svg{width:25px;height:25px}#aetherius-emotes .emote-category-label{font-size:10px}#aetherius-emotes .emote-center{gap:4px}#aetherius-emotes .emote-preview-name{font-size:18px}#aetherius-emotes .emote-preview-art svg{width:36px;height:36px}#aetherius-emotes .emote-preview-group{font-size:9px}#aetherius-emotes .emote-center-hint{display:none}#aetherius-emotes .emote-hints{font-size:11px}#aetherius-emotes .emote-hints span{margin:0 5px}#aetherius-emotes .emote-category{width:20%}#aetherius-emotes .emote-toast{font-size:12px}}
+@media(prefers-reduced-motion:reduce){#aetherius-emotes,#aetherius-emotes *{transition:none!important}}

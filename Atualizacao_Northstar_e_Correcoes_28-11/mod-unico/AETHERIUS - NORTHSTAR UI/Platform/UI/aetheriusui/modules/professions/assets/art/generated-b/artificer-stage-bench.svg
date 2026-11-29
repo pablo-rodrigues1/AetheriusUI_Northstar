@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="goldLine" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="50%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7f4e"/>
+    </linearGradient>
+    <linearGradient id="hotBlade" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fff0c2"/>
+      <stop offset="45%" stop-color="#f0b865"/>
+      <stop offset="100%" stop-color="#c97b32"/>
+    </linearGradient>
+    <radialGradient id="amberHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2c070" stop-opacity="0.48"/>
+      <stop offset="55%" stop-color="#c88d44" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c88d44" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="gemGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#fff4d2" stop-opacity="0.62"/>
+      <stop offset="45%" stop-color="#e3be7c" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.92"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.96"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Soft warm candlelight/work-lamp glow over bench top -->
+    <ellipse cx="218" cy="248" rx="135" ry="96" fill="url(#gemGlow)" opacity="0.35"/>
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Back right & left rear legs -->
+      <path d="M 194 294 L 194 432 L 208 436 L 208 298 Z" fill="url(#darkFill)" stroke="#a88e64" stroke-width="1.4" opacity="0.72"/>
+      <path d="M 358 294 L 358 464 L 372 456 L 372 288 Z" fill="url(#darkFill)" stroke="#c5a46f" stroke-width="1.7"/>
+
+      <!-- Lower wooden stretchers & catch shelf -->
+      <path d="M 74 426 L 238 492 L 238 504 L 74 438 Z" fill="url(#darkFill)" stroke="#c9a76e" stroke-width="1.65"/>
+      <path d="M 252 492 L 362 430 L 362 442 L 252 504 Z" fill="url(#darkFill)" stroke="#c9a76e" stroke-width="1.65"/>
+
+      <!-- Front left & front center-right legs -->
+      <path d="M 60 288 L 60 478 L 76 486 L 76 294 Z" fill="url(#darkFill)" stroke="#d9b980" stroke-width="1.9"/>
+      <path d="M 234 366 L 234 542 L 252 536 L 252 362 Z" fill="url(#darkFill)" stroke="#e4ca98" stroke-width="2.0"/>
+
+      <!-- Raised wooden tool rail along rear edges of bench -->
+      <path d="M 60 246 L 194 176 L 378 242 L 378 264 L 194 198 L 60 268 Z"
+            fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.85"/>
+
+      <!-- Main isometric jeweler's tabletop with semicircular cutout & protruding bench pin -->
+      <path d="M 52 266 L 194 192 L 384 260 L 246 348 L 196 328 C 186 306, 154 294, 134 304 L 52 272 Z"
+            fill="#16110c" stroke="#ebd5a7" stroke-width="2.1"/>
+      <!-- Tabletop front thickness & side apron -->
+      <path d="M 52 266 L 134 304 L 134 328 L 52 290 Z" fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.8"/>
+      <path d="M 196 328 L 246 348 L 246 374 L 196 352 Z" fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.8"/>
+      <path d="M 246 348 L 384 260 L 384 288 L 246 374 Z" fill="url(#darkFill)" stroke="#cfa96e" stroke-width="1.85"/>
+      <!-- Side tool drawers built into right apron -->
+      <polygon points="262,346 312,315 312,332 262,363" fill="#120e09" stroke="#b99864" stroke-width="1.25"/>
+      <circle cx="287" cy="339" r="2.2" fill="#ebd5a7"/>
+      <polygon points="322,308 368,280 368,296 322,324" fill="#120e09" stroke="#b99864" stroke-width="1.25"/>
+      <circle cx="345" cy="302" r="2.2" fill="#ebd5a7"/>
+
+      <!-- Jeweler's wooden bench pin jutting into semicircular cutout -->
+      <polygon points="154,294 176,302 162,320 142,312" fill="#1e1710" stroke="#f0d8a8" stroke-width="1.7"/>
+      <!-- Leather catch pan under cutout -->
+      <path d="M 122 332 L 204 366 L 222 350 L 140 318 Z" fill="#130f0a" stroke="#c5a46f" stroke-width="1.5"/>
+
+      <!-- Wood grain lines on tabletop -->
+      <path d="M 96 258 L 202 204 M 142 276 L 252 220 M 204 294 L 314 238 M 242 318 L 352 256"
+            stroke="#8e7855" stroke-width="0.9" opacity="0.45"/>
+
+      <!-- Prominent brass jeweler's magnifying loupe resting center-left -->
+      <g transform="translate(178, 256) rotate(-18)">
+        <path d="M -52 14 L -18 4 L -14 14 L -48 24 C -54 25, -56 17, -52 14 Z" fill="#1a140d" stroke="#e8cfa0" stroke-width="1.75"/>
+        <circle cx="14" cy="-2" r="24" fill="#18120c" stroke="#f2deb2" stroke-width="2.1"/>
+        <circle cx="14" cy="-2" r="17.5" fill="#231b12" stroke="#c9a46a" stroke-width="1.3"/>
+        <path d="M 4 -10 A 13 13 0 0 1 21 -12" stroke="#fff2cf" stroke-width="1.8"/>
+      </g>
+
+      <!-- Fine pliers & engraving files resting on right side -->
+      <g stroke="#e2c691" stroke-width="1.6">
+        <path d="M 224 282 L 266 266 L 284 252" fill="none"/>
+        <path d="M 230 290 L 268 270 L 288 260" fill="none"/>
+        <circle cx="266" cy="268" r="3.2" fill="#1b140d" stroke="#f0d8a8" stroke-width="1.4"/>
+        <!-- Fine files lined neatly near back rail -->
+        <line x1="126" y1="228" x2="188" y2="202" stroke-width="1.8"/>
+        <line x1="138" y1="234" x2="200" y2="208" stroke-width="1.6"/>
+      </g>
+
+      <!-- Tiny brass Dwemer gears & faceted gem dish on upper-right tabletop -->
+      <path d="M 295.5 255.8 L 299.0 256.5 L 298.2 260.6 L 294.7 259.9 L 292.8 262.6 L 294.8 265.6 L 291.4 267.8 L 289.4 264.9 L 286.2 265.5 L 285.5 269.0 L 281.4 268.2 L 282.1 264.7 L 279.4 262.8 L 276.4 264.8 L 274.2 261.4 L 277.1 259.4 L 276.5 256.2 L 273.0 255.5 L 273.8 251.4 L 277.3 252.1 L 279.2 249.4 L 277.2 246.4 L 280.6 244.2 L 282.6 247.1 L 285.8 246.5 L 286.5 243.0 L 290.6 243.8 L 289.9 247.3 L 292.6 249.2 L 295.6 247.2 L 297.8 250.6 L 294.9 252.6 Z" fill="#1a140d" stroke="#e8cfa0" stroke-width="1.45"/>
+      <circle cx="286" cy="256" r="4.2" fill="#100c08" stroke="#c9a46a" stroke-width="1.1"/>
+      <path d="M 312.9 271.4 L 315.1 272.7 L 313.2 276.2 L 310.9 275.0 L 308.2 276.7 L 308.2 279.2 L 304.2 279.3 L 304.1 276.7 L 301.3 275.2 L 299.1 276.5 L 297.0 273.1 L 299.2 271.8 L 299.1 268.6 L 296.9 267.3 L 298.8 263.8 L 301.1 265.0 L 303.8 263.3 L 303.8 260.8 L 307.8 260.7 L 307.9 263.3 L 310.7 264.8 L 312.9 263.5 L 315.0 266.9 L 312.8 268.2 Z" fill="#1a140d" stroke="#dfc38e" stroke-width="1.3"/>
+      <circle cx="306" cy="270" r="2.8" fill="#100c08" stroke="#c9a46a" stroke-width="1.0"/>
+      <!-- Small stone dish with two glowing faceted gems -->
+      <ellipse cx="238" cy="232" rx="22" ry="10" fill="#15100b" stroke="#d4b37a" stroke-width="1.5"/>
+      <polygon points="232,226 239,229 237,235 230,235 228,229" fill="#f0d8a8" stroke="#231a10" stroke-width="1"/>
+      <polygon points="244,228 250,231 247,236 241,235" fill="#e2c48c" stroke="#231a10" stroke-width="1"/>
+
+      <!-- Small brass oil work-lamp at back center-right -->
+      <g transform="translate(324, 212)">
+        <ellipse cx="0" cy="24" rx="16" ry="6" fill="#17120c" stroke="#d9b980" stroke-width="1.5"/>
+        <path d="M -8 22 C -12 8, -10 -4, 0 -8 C 10 -4, 12 8, 8 22 Z" fill="url(#darkFill)" stroke="#e4ca98" stroke-width="1.6"/>
+        <path d="M 0 -10 C -6 -22, 0 -34, 2 -38 C 6 -30, 8 -20, 0 -10 Z" fill="#f5d288" filter="url(#warmGlow)"/>
+      </g>
+    </g>
+
+  </g>
+</svg>

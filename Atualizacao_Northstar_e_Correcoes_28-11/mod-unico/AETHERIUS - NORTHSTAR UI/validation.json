@@ -1,0 +1,33 @@
+{
+  "plugin": "C:\\Code\\Aetherius - Mods\\Aetherius - Black Logo\\mod\\Aetherius - Black Logo.esp",
+  "records": 380,
+  "flags": "ESL (0x200)",
+  "new_records": 0,
+  "masters": [
+    "Skyrim.esm",
+    "Update.esm",
+    "Dawnguard.esm",
+    "HearthFires.esm",
+    "Dragonborn.esm",
+    "ccBGSSSE001-Fish.esm",
+    "ccQDRSSE001-SurvivalMode.esl",
+    "ccBGSSSE025-AdvDSGS.esm",
+    "unofficial skyrim special edition patch.esp",
+    "DawnguardArsenal.esp",
+    "CeykyndArmor.esp"
+  ],
+  "null_models": 380,
+  "empty_descriptions": 380,
+  "conditions": "removed: identical blank presentation",
+  "binary_readback": "passed",
+  "game_test": "not run",
+  "housecarl_write": "two 300-second timeouts; locally serialized from housecarl winner exports",
+  "housecarl_readback": "passed: 380 empty descriptions, 380 null models, all original FormIDs match",
+  "sha256": {
+    "Aetherius - Black Logo.esp": "ccf3147f113fdd13bb7ff84996ccf73157d84699e3ba2f83499486c16f6c5abf",
+    "README-AETHERIUS.txt": "04111c76577ea49a51af1d7231ac36c3b7d6df3ab14f90d60134c73f68ae2963",
+    "Interface\\loadingmenu.swf": "7bcd64231851f2cd4f5d02d9ef8bfe690f95e9dd9dc8238e4ef794956a84998e",
+    "Interface\\startmenu.swf": "3a5cc1c4d5003f3860971390c581b2c2d09b10945a21cc7bc51edd9afa3d54ee",
+    "Interface\\loadwaitspinner.swf": "5e8d54425e44a3e1a761918559ebd180f5496fcd75ddf625e39ffc75612a7af7"
+  }
+}

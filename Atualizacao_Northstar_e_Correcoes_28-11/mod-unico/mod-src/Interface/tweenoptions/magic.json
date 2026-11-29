@@ -1,0 +1,7 @@
+{
+ "skseName": "MagicMenu",
+ "menuName": "MAGIA",
+ "icon": "magic_alt",
+ "priority": 20,
+ "category": "left"
+}

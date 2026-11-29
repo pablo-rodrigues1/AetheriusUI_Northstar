@@ -1,0 +1,14 @@
+{
+	"worldName":"SOLSTHEIM",
+	"worldID":"0x800",
+	"mapRegion":"morrowind",
+	"plugin":"Dragonborn.esm",
+	"description":"Solstheim is a large island in the Sea of Ghosts, off the northern coast of Tamriel. Once part of Skyrim, it now falls under the rule of House Redoran of Morrowind. The island's climate was dramatically altered by the eruption of Red Mountain two hundred years ago.",
+	"symbol":57,
+	"priority": 20,
+	"clouds":"DLC02/Sky/DLC2WorldMapCloudBank_Low.nif",	
+	"mapCenter": {
+    "x": 50000.0,
+    "y": 50000.0
+  }
+}

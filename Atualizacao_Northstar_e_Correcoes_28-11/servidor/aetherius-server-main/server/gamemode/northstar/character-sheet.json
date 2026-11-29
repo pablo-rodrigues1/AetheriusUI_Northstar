@@ -1,0 +1,12 @@
+{
+  "descricao": "Adaptadores da ficha do Character Menu (gamemode/northstar/character-sheet.cjs). true liga, false desliga; reiniciar o servidor. Os reservados (guilda, casa, grupo, staff) só aparecem com true e depois que o collect deles for implementado.",
+  "adapters": {
+    "classe": true,
+    "sobrenatural": true,
+    "profissao": true,
+    "guilda": false,
+    "casa": false,
+    "grupo": false,
+    "staff": false
+  }
+}

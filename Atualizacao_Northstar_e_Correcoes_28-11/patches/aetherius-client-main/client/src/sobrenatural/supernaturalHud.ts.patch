@@ -1,0 +1,13 @@
+diff --git a/client/src/sobrenatural/supernaturalHud.ts b/client/src/sobrenatural/supernaturalHud.ts
+--- a/client/src/sobrenatural/supernaturalHud.ts
++++ b/client/src/sobrenatural/supernaturalHud.ts
+@@ -61,7 +61,7 @@ export class SupernaturalHud {
+   private movementBlocked(): boolean {
+     try {
+       return !!this.sp.browser?.isFocused() || this.sp.Utility.isInMenuMode() ||
+-        this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu") || this.sp.Ui.isMenuOpen("Console");
++        (this.sp.storage.aetheriusUiFocused === true) || this.sp.Ui.isMenuOpen("Console");
+     } catch { return true; }
+   }
+ 
+

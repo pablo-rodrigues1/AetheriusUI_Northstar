@@ -1,0 +1,63 @@
+diff --git a/client/src/index.ts b/client/src/index.ts
+--- a/client/src/index.ts
++++ b/client/src/index.ts
+@@ -9,6 +9,9 @@ import { SkympClient } from "./services/services/skympClient";
+ 
+ import * as sp from "skyrimPlatform";
+ import { VoiceRangeService } from "./services/services/Voicerangeservice";
++import { ProfessionNativeService } from "./services/services/professionNativeService";
++import { PoliticalMapService } from "./services/services/politicalMapService";
++import { CharacterSheetService } from "./services/services/characterSheetService";
+ import { VoiceSpatialService } from "./services/services/Voicespatialservice";
+ import { AccessRevokedService } from "./services/services/Accessrevokedservice";
+ import { ServerDownService } from "./services/services/Serverdownservice";
+@@ -55,7 +58,7 @@ import { SweetTaffyPlayerCombatService } from "./services/services/sweetTaffyPla
+ import { WorldCleanerService } from "./services/services/worldCleanerService";
+ import { WeaponRackService } from "./services/services/weaponRackService";
+ import { CellDiagnosticsService } from "./services/services/cellDiagnosticsService";
+-import { MeridianDiagnosticsService } from "./services/services/meridianDiagnosticsService";
++import { AetheriusHostService } from "./services/services/aetheriusHostService";
+ import { SecurityModulesService } from "./services/services/securityModulesService";
+ import { AetheriusDiagnosticsService } from "./services/services/aetheriusDiagnosticsService";
+ import { PublicDoorsService } from "./services/services/publicDoorsService";
+@@ -69,7 +72,6 @@ import { TimersService } from "./services/services/timersService";
+ import { PlayerBowShotService } from "./services/services/playerBowShotService";
+ import { GamemodeEventSourceService } from "./services/services/gamemodeEventSourceService";
+ import { GamemodeUpdateService } from "./services/services/gamemodeUpdateService";
+-import { FrontHotReloadService } from "./services/services/frontHotReloadService";
+ import { BlockedAnimationsService } from "./services/services/blockedAnimationsService";
+ import { WorldView } from "./view/worldView";
+ import { KeyboardEventsService } from "./services/services/keyboardEventsService";
+@@ -113,11 +115,15 @@ const main = () => {
+       new VoipToggleService(sp, controller),
+       new BridgeService(sp, controller),
+       new AetheriusUiService(sp, controller),
++      new ProfessionNativeService(sp, controller),
++      new CharacterSheetService(sp, controller),
++      new PoliticalMapService(sp, controller),
+       new UiSoundService(sp, controller),
+       new AdminToolsService(sp, controller),
+       new StaffTagsService(sp, controller),
+       new MapMarkerService(sp, controller),
+       new BrowserService(sp, controller),
++      new AetheriusHostService(sp, controller),
+       new BlockPapyrusEventsService(sp, controller),
+       new LoadGameService(sp, controller),
+       new SinglePlayerService(sp, controller),
+@@ -158,7 +164,6 @@ const main = () => {
+       new WorldCleanerService(sp, controller),
+       new WeaponRackService(sp, controller),
+       new CellDiagnosticsService(sp, controller),
+-      new MeridianDiagnosticsService(sp, controller),
+       new SecurityModulesService(sp, controller),
+       new AetheriusDiagnosticsService(sp, controller),
+       new PublicDoorsService(sp, controller),
+@@ -170,7 +175,6 @@ const main = () => {
+       new PlayerBowShotService(sp, controller),
+       new GamemodeEventSourceService(sp, controller),
+       new GamemodeUpdateService(sp, controller),
+-      new FrontHotReloadService(sp, controller),
+       new BlockedAnimationsService(sp, controller),
+       new WorldView(sp, controller),
+       new KeyboardEventsService(sp, controller),
+

@@ -1,0 +1,9 @@
+{
+	"worldName":"ALIK'R DESERT",
+	"worldID":"0x200000",
+	"mapRegion":"hammerfell",
+	"plugin":"Gray Fox Cowl.esm",
+	"description":"The Alik'r Desert is a vast sea of sand and dunes stretching across Hammerfell, bordered by mountains to the east and grasslands along the coast. The Alik'r nomads are divided into numerous tribes whose cultural influences can be traced to either the Nedes or the Yokudans.",
+	"symbol":23,
+	"priority": 100
+}

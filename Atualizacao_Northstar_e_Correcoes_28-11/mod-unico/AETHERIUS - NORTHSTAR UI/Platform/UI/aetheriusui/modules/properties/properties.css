@@ -1,0 +1,83 @@
+/* Classes / estudo UI/UX de 03/11/2026. Tokens restritos a este módulo. */
+/* O CORE fornece o cabeçalho, a área de montagem e o botão de fechar. */
+#aetherius-shell.ar-properties-open,
+#aetherius-shell.ar-properties-open .workspace-view,
+#aetherius-shell.ar-properties-open .workspace-frame,
+#aetherius-shell.ar-properties-open .module-content {
+  background:transparent;
+  border:0;
+  box-shadow:none;
+}
+#aetherius-shell.ar-properties-open .world-shade,
+#aetherius-shell.ar-properties-open::before,
+#aetherius-shell.ar-properties-open .workspace-topline,
+#aetherius-shell.ar-properties-open .workspace-rule,
+#aetherius-shell.ar-properties-open .workspace-footer,
+#aetherius-shell.ar-properties-open .shell-footer {display:none}
+#aetherius-shell.ar-properties-open .workspace-view {inset:calc(4.3vh + 74px) 16px 3vh;animation:none}
+#aetherius-shell.ar-properties-open .module-content {
+  display:flex; flex-direction:column; align-self:center;
+  width:100%; max-width:850px; min-height:0; padding:0; overflow-y:auto;
+}
+#aetherius-shell.ar-properties-open .module-mount.ar-properties {width:100%;flex:none;letter-spacing:normal}
+
+.ar-properties {
+  --arp-surface:rgba(0,0,0,.73); --arp-raised:#101010;
+  --arp-line:rgba(255,255,255,.11); --arp-control-line:rgba(255,255,255,.22);
+  --arp-text:#f0f1f1; --arp-secondary:#d4d8db; --arp-muted:#b7bec2;
+  --arp-accent:#e6e6e6; --arp-action:#e6e6e6; --arp-warning:#c4b374; --arp-danger:#d98a7c;
+  color:var(--arp-text); background:var(--arp-surface);
+  font:17px/1.7 'Segoe UI',Arial,sans-serif;
+  max-width:850px; margin:auto; padding:24px; position:relative; color-scheme:dark;
+  border:0; border-radius:4px; box-shadow:0 22px 60px rgba(0,0,0,.32);
+}
+.ar-properties *{box-sizing:border-box}
+.ar-properties h2{font:500 30px/1.3 Georgia,serif;color:var(--arp-text);margin:0 0 20px;overflow-wrap:anywhere}
+.ar-properties h3{font-size:19px;font-weight:500;line-height:1.5;margin:0 0 12px;color:var(--arp-text)}
+.ar-properties p{margin:0 0 12px}
+.ar-properties .arp-card{background:transparent;border:0;border-top:1px solid var(--arp-line);border-radius:0;padding:20px 0;margin:0}
+.ar-properties .arp-card:last-of-type{padding-bottom:0}
+.ar-properties .arp-muted{color:var(--arp-muted);font-size:15px}
+.ar-properties .arp-tax-note{margin:12px 0 0}
+.ar-properties .arp-time{font:500 24px/1.4 Georgia,serif;color:var(--arp-text);font-variant-numeric:tabular-nums}
+.ar-properties button,.ar-properties input[type=text],.ar-properties select{font:inherit;color:var(--arp-secondary);background:rgba(255,255,255,.015);border:1px solid var(--arp-control-line);border-radius:3px;padding:10px 13px;max-width:100%}
+.ar-properties button{cursor:pointer;white-space:normal;overflow-wrap:anywhere;transition:background-color .12s,border-color .12s}
+.ar-properties button:hover:not(:disabled){background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.4);color:var(--arp-text)}
+.ar-properties button:disabled{opacity:.4;cursor:not-allowed}
+.ar-properties .is-disabled{opacity:.4;cursor:not-allowed}
+.ar-properties .is-disabled input{cursor:not-allowed}
+.ar-properties :focus-visible{outline:2px solid var(--arp-accent);outline-offset:3px}
+.ar-properties .arp-check{display:flex;align-items:center;gap:9px}
+.ar-properties input[type=checkbox]{accent-color:var(--arp-accent);width:18px;height:18px;flex-shrink:0;cursor:pointer}
+.ar-properties .arp-add{display:flex;gap:10px;margin:14px 0;flex-wrap:wrap}
+.ar-properties .arp-add input{flex:1 1 200px;min-width:0}
+.ar-properties input::placeholder{color:var(--arp-muted);opacity:1}
+/* Destaque suave das ações/campos, conforme referência de Moderação. */
+.ar-properties .arp-primary,.ar-properties .arp-add button,.ar-properties .arp-add input[type=text]{color:var(--arp-accent);background:rgba(255,255,255,.015);border-color:rgba(230, 230, 230,.3);box-shadow:inset 0 1px 0 rgba(230, 230, 230,.65)}
+.ar-properties .arp-primary,.ar-properties .arp-add button{font-weight:500}
+.ar-properties .arp-add input[type=text]{color:var(--arp-secondary)}
+.ar-properties .arp-add input::placeholder{color:var(--arp-muted)}
+.ar-properties .arp-primary:hover:not(:disabled),.ar-properties .arp-add button:hover:not(:disabled){color:var(--arp-accent);background:rgba(255,255,255,.04);border-color:rgba(230, 230, 230,.55)}
+.ar-properties .arp-primary:disabled{color:var(--arp-muted);border-color:var(--arp-control-line);box-shadow:none;opacity:.65}
+.ar-properties .arp-add input:disabled{opacity:.4;cursor:not-allowed}
+.ar-properties .arp-member{display:flex;align-items:center;gap:16px;padding:12px 0;border-bottom:1px solid var(--arp-line)}
+.ar-properties .arp-member-name{flex:1;overflow-wrap:anywhere;min-width:0}
+.ar-properties .arp-remove{margin-left:auto;color:var(--arp-danger)}
+.ar-properties .arp-warning,.ar-properties .arp-notice{background:rgba(255,255,255,.025);color:var(--arp-secondary);padding:14px;border-left:3px solid var(--arp-warning)}
+.ar-properties .arp-notice{border-left-color:var(--arp-control-line)}
+.ar-properties .arp-confirm-overlay{position:fixed;inset:0;z-index:1000;display:flex;align-items:center;justify-content:center;padding:16px;background:transparent;overscroll-behavior:contain}
+.ar-properties .arp-confirm{width:440px;max-width:100%;max-height:calc(100vh - 32px);overflow-y:auto;overscroll-behavior:contain;padding:24px;background:var(--arp-raised);border:1px solid var(--arp-control-line);box-shadow:0 18px 60px rgba(0,0,0,.5);border-radius:4px}
+.ar-properties .arp-confirm button{margin:12px 12px 0 0}
+.ar-properties .arp-confirm>button:first-of-type{border-color:var(--arp-accent);color:var(--arp-action)}
+.ar-properties .arp-confirm-tax{padding:28px;border-top-color:rgba(230, 230, 230,.55)}
+.ar-properties .arp-confirm-tax .arp-confirm-house{margin:0 0 6px;color:var(--arp-muted);font-size:14px;overflow-wrap:anywhere}
+.ar-properties .arp-confirm-tax h3{font:500 26px/1.3 Georgia,serif;margin:0 0 8px}
+.ar-properties .arp-confirm-tax .arp-confirm-detail{color:var(--arp-secondary);margin:0;font-size:14px}
+.ar-properties .arp-confirm-total{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;margin:24px 0;padding:18px 0;border-block:1px solid var(--arp-line)}
+.ar-properties .arp-confirm-total span{color:var(--arp-muted);font-size:14px}
+.ar-properties .arp-confirm-total strong{font:500 24px/1.4 Georgia,serif;color:var(--arp-text);font-variant-numeric:tabular-nums}
+.ar-properties .arp-confirm-actions{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.ar-properties .arp-confirm-actions button{margin:0}
+@media(max-width:560px){.ar-properties{padding:16px}.ar-properties .arp-add button{width:100%}.ar-properties .arp-member{gap:8px;flex-wrap:wrap}.ar-properties .arp-member-name{flex-basis:100%}.ar-properties .arp-confirm{padding:16px}}
+@media(prefers-reduced-motion:reduce){.ar-properties button{transition:none}}
+/* Aetherius (03/11): fontes maiores que o pacote (texto 17, títulos 30/19, notas 15). */

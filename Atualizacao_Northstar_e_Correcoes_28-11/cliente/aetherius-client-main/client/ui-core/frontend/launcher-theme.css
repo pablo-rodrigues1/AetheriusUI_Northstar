@@ -1,0 +1,443 @@
+/* Visual inspirado nos tokens do launcher. A fonte principal continua sendo Futura. */
+:root {
+  --launcher-green-deep: #1d3e2d;
+  --launcher-green-line: #2a5a40;
+  --launcher-cream: #fffaf0;
+}
+
+html,
+body {
+  background: transparent;
+}
+
+.world-shade {
+  pointer-events: none;
+  background: transparent;
+  transition: background-color .16s ease-out;
+}
+
+.shell.is-workspace:not(.is-server-workspace) .world-shade {
+  background: #000;
+}
+
+.shell.is-workspace.is-returning-to-radial .world-shade {
+  background: transparent;
+}
+
+.shell.is-server-workspace .world-shade {
+  background: rgba(0, 0, 0, .12);
+}
+
+.shell-header,
+.shell-footer {
+  border-color: var(--launcher-green-deep);
+  background: transparent;
+  text-shadow: 0 2px 7px #000;
+}
+
+.shell-header {
+  height: 62px;
+}
+
+.wordmark {
+  gap: 9px;
+  letter-spacing: normal;
+}
+
+.wordmark-logo {
+  position: relative;
+  display: block;
+  width: 48px;
+  height: 40px;
+  overflow: hidden;
+  filter: drop-shadow(0 2px 8px rgba(0, 0, 0, .65));
+}
+
+.wordmark-logo img {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 80px;
+  height: 80px;
+  transform: translateX(-50%);
+}
+
+.wordmark-copy {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  line-height: 1;
+}
+
+.wordmark-copy strong {
+  color: #e6e6e6;
+  font: bold 13px Georgia, serif;
+  letter-spacing: 2px;
+}
+
+.wordmark-copy small {
+  color: #958a79;
+  font-size: 8px;
+  letter-spacing: 3.7px;
+}
+
+.header-context .eyebrow,
+.workspace-heading .eyebrow {
+  color: var(--accent);
+  font-weight: 800;
+}
+
+#header-title {
+  color: var(--launcher-cream);
+  font-size: 11px;
+  font-weight: 800;
+}
+
+.close-button,
+.back-button {
+  border-color: var(--launcher-green-line);
+  border-radius: 7px;
+  background: transparent;
+}
+
+.close-button:hover,
+.back-button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+/* O anel deixa o jogo visível; apenas os botões circulares recebem fundo. */
+.radial-orbit,
+.radial-center-glow {
+  display: none;
+}
+
+.radial-node,
+.radial-node-center {
+  border: 0;
+  background: radial-gradient(circle at 46% 38%, rgba(0, 0, 0, .88) 12%, rgba(0, 0, 0, .79) 60%, rgba(0, 0, 0, .67) 100%);
+  color: #e6e6e6;
+  box-shadow: 0 9px 26px rgba(0, 0, 0, .20);
+  text-shadow: 0 2px 7px #000;
+}
+
+.radial-node-outer,
+.radial-node-center {
+  border-radius: 50%;
+}
+
+.radial-node:hover,
+.radial-node:focus-visible,
+.radial-node.is-selected {
+  border: 0;
+  background: radial-gradient(circle at 46% 38%, rgba(0, 0, 0, .94) 12%, rgba(0, 0, 0, .84) 60%, rgba(0, 0, 0, .71) 100%);
+  color: #e6e6e6;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
+}
+
+.radial-node .node-icon {
+  color: #aab5bb;
+  opacity: 1;
+}
+
+.radial-node.is-unavailable .node-icon {
+  opacity: 1;
+}
+
+.radial-node .node-icon svg,
+.radial-node-center .node-icon svg {
+  width: clamp(42px, 5.1vh, 49px);
+  height: clamp(42px, 5.1vh, 49px);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.radial-node .node-label {
+  color: #e6e6e6;
+  font-size: clamp(6px, .78vh, 7.5px);
+  font-weight: 400;
+  letter-spacing: .015em;
+}
+
+.radial-node-center {
+  border: 0;
+}
+
+.radial-node-center .node-label {
+  color: #e6e6e6;
+  font: 400 clamp(7px, .84vh, 8px) AetheriusFutura, sans-serif;
+  letter-spacing: .015em;
+}
+
+.radial-view.is-entering {
+  animation: radial-elastic-in .24s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.radial-view.is-entering .radial-node-outer {
+  animation: radial-node-elastic-in .2s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+.radial-view.is-entering.is-returning {
+  animation-duration: .14s;
+}
+
+.radial-view.is-returning .radial-node-outer {
+  animation-duration: .12s;
+}
+
+@keyframes radial-elastic-in {
+  0% { opacity: 0; transform: scale(.62, 1.22); }
+  36% { opacity: 1; transform: scale(1.09, .92); }
+  62% { transform: scale(.96, 1.04); }
+  82% { transform: scale(1.025, .985); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes radial-node-elastic-in {
+  0% { opacity: 0; transform: translate(-50%, -50%) scale(.55, 1.2); }
+  48% { opacity: 1; transform: translate(-50%, -50%) scale(1.15, .88); }
+  72% { transform: translate(-50%, -50%) scale(.94, 1.06); }
+  100% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+}
+
+.workspace-view {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .world-shade,
+  .shell::before {
+    transition-duration: .16s !important;
+  }
+
+  .shell .radial-view.is-entering {
+    animation-duration: .24s !important;
+  }
+
+  .shell .radial-node-outer {
+    animation-duration: .2s !important;
+  }
+
+  .shell .radial-view.is-entering.is-returning {
+    animation-duration: .14s !important;
+  }
+
+  .shell .radial-view.is-returning .radial-node-outer {
+    animation-duration: .12s !important;
+  }
+
+  .shell.is-server-workspace .server-preview-empty {
+    animation-duration: .18s !important;
+  }
+}
+
+.radial-caption {
+  color: var(--launcher-cream);
+  font-weight: 800;
+  text-shadow: 0 2px 7px #000;
+}
+
+.caption-line {
+  background: linear-gradient(90deg, transparent, var(--accent));
+}
+
+.shell-footer {
+  color: #b8ac99;
+  font-weight: 800;
+}
+
+kbd {
+  border-color: var(--launcher-green-line);
+  background: transparent;
+}
+
+/* Os módulos ocupam uma superfície preta sólida, com detalhes do launcher. */
+.workspace-frame,
+.workspace-topline,
+.module-content,
+.workspace-footer {
+  background: #000;
+}
+
+.workspace-frame {
+  border-color: var(--launcher-green-line);
+  border-radius: 11px;
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .65);
+}
+
+.shell.is-server-workspace .workspace-frame {
+  border: 0;
+  background: rgba(0, 0, 0, .68);
+  box-shadow: 0 22px 60px rgba(0, 0, 0, .32);
+}
+
+.shell.is-server-workspace .shell-header,
+.shell.is-server-workspace .shell-footer,
+.shell.is-server-workspace .workspace-footer,
+.shell.is-server-workspace .close-button,
+.shell.is-server-workspace kbd {
+  border: 0;
+}
+
+.shell.is-server-workspace .close-button {
+  color: #fff;
+  filter: drop-shadow(0 1px 4px #000);
+}
+
+.shell.is-server-workspace .workspace-rule {
+  display: none;
+}
+
+.shell.is-server-workspace .workspace-topline,
+.shell.is-server-workspace .module-content,
+.shell.is-server-workspace .workspace-footer {
+  background: transparent;
+}
+
+.shell.is-server-workspace .server-preview-empty {
+  border: 0;
+  background: rgba(0, 0, 0, .38);
+  animation: server-content-in .18s cubic-bezier(.2, .75, .25, 1) both;
+}
+
+@keyframes server-content-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.workspace-heading h1 {
+  color: var(--launcher-cream);
+  font: 600 clamp(22px, 2.4vw, 30px)/1.15 Georgia, serif;
+  letter-spacing: 0;
+}
+
+.workspace-rule,
+.workspace-footer {
+  border-color: var(--launcher-green-deep);
+}
+
+.workspace-rule {
+  background: var(--launcher-green-deep);
+}
+
+.back-button {
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: none;
+  color: #fff;
+  font: 700 11px/1.2 'Segoe UI', Arial, sans-serif;
+  letter-spacing: .08em;
+  text-shadow: 0 2px 6px #000;
+}
+
+.back-button:hover,
+.back-button:focus-visible {
+  border: 0;
+  outline: none;
+  background: none;
+  color: #fff;
+  text-decoration: underline;
+}
+
+.unavailable-card,
+.showcase-panel,
+.fixture-panel,
+.ui-panel,
+.ui-item-row,
+.ui-search,
+.server-preview-empty {
+  border-color: var(--launcher-green-line);
+  border-radius: 9px;
+  background: #000;
+}
+
+.unavailable-copy h2 {
+  color: var(--launcher-cream);
+  font: 600 23px/1.2 Georgia, serif;
+}
+
+.unavailable-copy p,
+.ui-panel-copy,
+.ui-empty-state p {
+  color: var(--muted);
+}
+
+.status-badge {
+  border-color: var(--launcher-green-line);
+  border-radius: 20px;
+  background: var(--launcher-green-deep);
+  color: #e6e6e6;
+  font-weight: 800;
+}
+
+.status-badge .status-dot {
+  background: var(--accent);
+}
+
+.fixture-action,
+.ui-button {
+  border-color: #326e4e;
+  border-radius: 7px;
+  background: var(--launcher-green-deep);
+  color: #e6e6e6;
+  font-weight: 800;
+}
+
+.fixture-action:hover,
+.ui-button:hover,
+.ui-button:focus-visible {
+  border-color: var(--accent);
+  background: #245238;
+}
+
+.ui-modal {
+  border-color: var(--launcher-green-line);
+  border-radius: 11px;
+  background: #000;
+}
+
+@media (max-width: 600px) {
+  .wordmark-copy strong {
+    font-size: 11px;
+  }
+
+  .wordmark-copy small {
+    font-size: 7px;
+  }
+
+  .header-context {
+    margin-right: 10px;
+  }
+}
+
+/* Aetherius: a roleta fica só com os ícones (sem nomes, legenda, logo/título e enfeites). */
+.shell:not(.is-workspace) .shell-header .wordmark,
+.shell:not(.is-workspace) .shell-header .header-context,
+.radial-orbit,
+.radial-center-glow,
+.radial-caption,
+.radial-node .node-label {
+  display: none !important;
+}
+
+/* Só o nome da opção sob o mouse (ou focada) aparece, logo abaixo do ícone; fora do botão para
+   não mexer no tamanho dele. */
+.radial-node:hover .node-label,
+.radial-node:focus-visible .node-label,
+.radial-node.is-selected .node-label {
+  display: block !important;
+  position: absolute;
+  top: calc(100% + 8px);
+  left: 50%;
+  transform: translateX(-50%);
+  max-width: none;
+  font-size: 13px;
+  letter-spacing: .14em;
+  color: var(--text);
+  text-shadow: 0 1px 4px rgba(0, 0, 0, .9);
+  pointer-events: none;
+}

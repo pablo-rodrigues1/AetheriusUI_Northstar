@@ -1,0 +1,29 @@
+<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Criação de personagem</title><link rel="stylesheet" href="chargen.css"><script src="../aetherius-host.js"></script></head><body><div id="aetherius-creator" lang="pt-BR">
+  <main class="mc-workspace">
+    <aside class="mc-left mc-panel" aria-label="Identidade do personagem">
+      <span class="mc-overline">01 / IDENTIDADE</span>
+      <label class="mc-name">Nome<input id="mc-name" type="text" maxlength="32" placeholder="Seu nome em Tamriel" autocomplete="off"></label>
+      <div class="mc-sex"><span class="mc-field-label">Sexo</span><div><button type="button" data-sex="male" aria-pressed="true">Masculino</button><button type="button" data-sex="female" aria-pressed="false">Feminino</button></div></div>
+      <div class="mc-section-heading mc-origins"><h2>Origens</h2><p>Escolha a raça do seu personagem.</p></div>
+      <div id="mc-races" class="mc-race-grid" aria-label="Raças"></div>
+      <div class="mc-race-description"><h3 id="mc-race-name">Nórdico</h3><p id="mc-race-copy"></p></div>
+
+    </aside>
+    <section class="mc-stage" aria-label="Personagem no Skyrim">
+      <div class="mc-view-wrap"><div id="mc-character" role="img" aria-label="Arraste para girar ou mover a câmera."></div>
+        <div class="mc-zoom"><div class="mc-zoom-group" id="mc-zoom-camera" role="group" aria-label="Zoom da câmera"><span class="mc-zoom-label">Zoom</span><button type="button" id="mc-zoom-out" class="mc-zoom-step" aria-label="Afastar a câmera">−</button><input type="range" id="mc-zoom" aria-label="Zoom da câmera"><button type="button" id="mc-zoom-in" class="mc-zoom-step" aria-label="Aproximar a câmera">+</button></div><span class="mc-zoom-sep" aria-hidden="true"></span><div class="mc-zoom-group" id="mc-zoom-ui" role="group" aria-label="Tamanho dos menus"><span class="mc-zoom-label">Interface</span><button type="button" id="mc-ui-smaller" class="mc-zoom-step mc-zoom-text" aria-label="Diminuir os menus">A−</button><input type="range" id="mc-ui-scale" aria-label="Tamanho dos menus"><button type="button" id="mc-ui-bigger" class="mc-zoom-step mc-zoom-text" aria-label="Aumentar os menus">A+</button><output id="mc-ui-value" class="mc-zoom-value">100%</output></div></div></div>
+    </section>
+    <aside class="mc-right mc-panel" aria-label="Ajustes de aparência">
+      <div class="mc-section-heading"><div class="mc-panel-kicker"><span class="mc-overline">02 / APARÊNCIA</span><span class="mc-kicker-actions"><button type="button" id="mc-cancel" class="mc-primary mc-review-overlay mc-cancel" hidden>Cancelar <span aria-hidden="true">✕</span></button><button type="button" id="mc-finish" class="mc-primary mc-review-overlay">Finalizar personagem <span aria-hidden="true">✓</span></button></span></div><h2>Os seus traços</h2><p>Pequenos detalhes. Uma identidade.</p></div>
+      <nav id="mc-categories" aria-label="Categorias de aparência"></nav>
+      <div class="mc-current-heading"><h3 id="mc-category-name">Cabeça</h3><span id="mc-category-count">5 ajustes</span></div>
+      <div id="mc-sliders" role="region" aria-label="Ajustes da categoria" tabindex="0"></div>
+      <div id="mc-scroll-cue" class="mc-scroll-cue" aria-hidden="true">Mais ajustes abaixo <span>↓</span></div>
+      <div class="mc-category-footer"><p id="mc-category-help">Ajustes disponíveis no menu vanilla.</p><div class="mc-tool-actions"><div class="mc-tool-row"><button id="mc-reset-category" class="mc-quiet" type="button"><span class="mc-tool-icon" aria-hidden="true">↺</span> Restaurar categoria</button><button id="mc-randomize-category" class="mc-quiet" type="button"><span class="mc-tool-icon" aria-hidden="true">✧</span> Sortear categoria</button></div><div class="mc-tool-row"><button id="mc-reset-all" class="mc-quiet" type="button"><span class="mc-tool-icon" aria-hidden="true">↺</span> Restaurar tudo</button><button id="mc-randomize" class="mc-quiet" type="button"><span class="mc-tool-icon" aria-hidden="true">✧</span> Sortear aparência</button></div></div></div>
+    </aside>
+  </main>
+
+  <div class="mc-toast" id="mc-toast" role="status" aria-live="polite"></div>
+  <dialog id="mc-confirm"><button type="button" class="mc-dialog-close" aria-label="Fechar confirmação">×</button><span class="mc-overline">CONFIRMAÇÃO</span><h2>Finalizar personagem?</h2><p id="mc-confirm-name"></p><div class="mc-dialog-actions"><button type="button" class="mc-primary" id="mc-confirm-finish">Confirmar finalização <span aria-hidden="true">✓</span></button></div></dialog>
+</div>
+<script src="ui-sounds.js"></script><script src="chargen-visuals.js"></script><script src="chargen-finish.js"></script><script src="chargen.js"></script></body></html>

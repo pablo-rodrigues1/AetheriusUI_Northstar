@@ -1,0 +1,372 @@
+diff --git a/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json b/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json
+--- a/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json
++++ b/server/gameplay/professions/config/catalogo-itens/Artifice_Novato.json
+@@ -17,11 +17,11 @@
+     "masterGloballyBlocked": false
+   },
+   "counts": {
+-    "total": 19,
+-    "enabled": 19,
++    "total": 24,
++    "enabled": 24,
+     "disabled": 0,
+     "withVanillaRecipe": 17,
+-    "withoutVanillaRecipe": 2
++    "withoutVanillaRecipe": 7
+   },
+   "recipes": [
+     {
+@@ -1005,8 +1005,23 @@
+       },
+       "vanillaStation": null,
+       "recipeStatus": "no-vanilla-recipe",
+-      "inputs": [],
+-      "inputsSource": "pending-no-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|0800E4",
++          "editorId": "LeatherStrips",
++          "name": "Tiras de Couro",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar:lenha-e-couro",
+       "requiredMemberships": [],
+       "enabled": true,
+       "disabledReason": null,
+@@ -1049,8 +1064,23 @@
+       },
+       "vanillaStation": null,
+       "recipeStatus": "no-vanilla-recipe",
+-      "inputs": [],
+-      "inputsSource": "pending-no-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|0800E4",
++          "editorId": "LeatherStrips",
++          "name": "Tiras de Couro",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar:lenha-e-couro",
+       "requiredMemberships": [],
+       "enabled": true,
+       "disabledReason": null,
+@@ -1070,6 +1100,300 @@
+       "stats": {
+         "value": 5
+       }
++    },
++    {
++      "recipeId": "artificer.iron.pickaxe",
++      "profession": "artificer",
++      "displayName": "Picareta",
++      "itemKind": "tool",
++      "slot": "pickaxe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Skyrim.esm|0E3C16",
++        "editorId": "weapPickaxe",
++        "type": "Weapon",
++        "count": 1
++      },
++      "requiredRank": "novice",
++      "catalogTag": "artificer.hoes",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Iron Ingot",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Firewood",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar:receita-compartilhada",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-PICARETAS-COMPARTILHADAS",
++        "criterion": 1,
++        "rationale": "Decisão do dev: Artífice e Ferreiro Novato podem criar picaretas.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": "GlassMaking&Recycling.esp",
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
++        "alternateRecipes": []
++      },
++      "stats": {
++        "value": 7,
++        "damage": 5
++      }
++    },
++    {
++      "recipeId": "artificer.tool.ssdrocksplinter-pickaxe",
++      "profession": "artificer",
++      "displayName": "Quebra-Pedra",
++      "itemKind": "tool",
++      "slot": "pickaxe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Skyrim.esm|06A707",
++        "editorId": "SSDRocksplinterPickaxe",
++        "type": "Weapon",
++        "count": 1
++      },
++      "requiredRank": "novice",
++      "catalogTag": "artificer.hoes",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Lingote de Ferro",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar:receita-compartilhada",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-PICARETAS-COMPARTILHADAS",
++        "criterion": 1,
++        "rationale": "Decisão do dev: Artífice e Ferreiro Novato podem criar picaretas.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": "weapons armor clothing & clutter fixes.esp",
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
++        "alternateRecipes": []
++      },
++      "stats": {
++        "value": 7,
++        "damage": 5
++      }
++    },
++    {
++      "recipeId": "artificer.tool.pitchfork001",
++      "profession": "artificer",
++      "displayName": "Forcado 1",
++      "itemKind": "tool",
++      "slot": "hoe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Skyrim.esm|0F5D07",
++        "editorId": "Pitchfork001",
++        "type": "MiscItem",
++        "count": 1
++      },
++      "requiredRank": "novice",
++      "catalogTag": "artificer.tool",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Lingote de Ferro",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-29-11",
++        "criterion": 1,
++        "rationale": "Ferramenta de coleta disponível no grau inicial.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": null,
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "Skyrim.esm",
++        "alternateRecipes": []
++      },
++      "stats": {}
++    },
++    {
++      "recipeId": "artificer.tool.pitchfork002",
++      "profession": "artificer",
++      "displayName": "Forcado 2",
++      "itemKind": "tool",
++      "slot": "hoe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Skyrim.esm|0F5D08",
++        "editorId": "Pitchfork002",
++        "type": "MiscItem",
++        "count": 1
++      },
++      "requiredRank": "novice",
++      "catalogTag": "artificer.tool",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Lingote de Ferro",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-29-11",
++        "criterion": 1,
++        "rationale": "Ferramenta de coleta disponível no grau inicial.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": null,
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "Skyrim.esm",
++        "alternateRecipes": []
++      },
++      "stats": {}
++    },
++    {
++      "recipeId": "artificer.bag.alchemist-satchel",
++      "profession": "artificer",
++      "displayName": "Bolsa de Alquimista",
++      "itemKind": "bag",
++      "slot": "bag",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Alchemist Outfit Variations.esp|000861",
++        "editorId": "ARMOAlchSatchelLight",
++        "type": "Armor",
++        "count": 1
++      },
++      "requiredRank": "novice",
++      "catalogTag": "artificer.bag",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|0DB5D2",
++          "editorId": "Leather01",
++          "name": "Couro",
++          "count": 1,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|0800E4",
++          "editorId": "LeatherStrips",
++          "name": "Tiras de Couro",
++          "count": 4,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar:ingredientes-cobj-estacao-alterada",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-29-11",
++        "criterion": 1,
++        "rationale": "Ferramenta de coleta disponível no grau inicial.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": "Alchemist Outfit Variations.esp",
++        "recipeFormKey": "Alchemist Outfit Variations.esp|000860",
++        "recipeEditorId": "COBJAlchSatchelLight",
++        "outputPlugin": "Alchemist Outfit Variations.esp",
++        "alternateRecipes": []
++      },
++      "stats": {}
+     }
+   ]
+ }
+

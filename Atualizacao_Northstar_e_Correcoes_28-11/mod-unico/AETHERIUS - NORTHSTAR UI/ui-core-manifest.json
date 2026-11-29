@@ -1,0 +1,1459 @@
+{
+  "schemaVersion": 1,
+  "generated": "2026-11-28T23:35:54.739Z",
+  "runtime": "1.6.1170.0",
+  "gameplayMutations": false,
+  "distribution": "unsigned-development",
+  "files": [
+    {
+      "path": "Interface/tweenoptions/aetherius-class.json",
+      "size": 136,
+      "sha256": "935561f3ce96fa9d2cc0a630466ff92efc8e7ce7c523d863260d122b8da166db"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-house.json",
+      "size": 147,
+      "sha256": "f3f4535520a81ab650f237399316628a61faedee3ba68f1ce13afa0ca59f93f7"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-party.json",
+      "size": 136,
+      "sha256": "af27e95cdf73226d361f31bfa3ed63657b0b7cda2fa6dac37dec11b4e695609d"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-professions.json",
+      "size": 163,
+      "sha256": "0842aa3a60c5d2a3892a684eb25dcc3f2c37436a7da9259a19c31cdc5edbd3e6"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-properties.json",
+      "size": 162,
+      "sha256": "80745f64c175479062730e4e66766c537a3d5422d0e7fd4abaf2a7925947d66e"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-shop.json",
+      "size": 142,
+      "sha256": "9d0ffc65934d43a8e3db223add6ab5bb81157b9ab26a67efca0aae4dc67d3332"
+    },
+    {
+      "path": "Interface/tweenoptions/aetherius-supernatural.json",
+      "size": 153,
+      "sha256": "fdd2ce171de828f53248ae532ab6b8a87d9682a9ab5f722ae5db4e967f8b2936"
+    },
+    {
+      "path": "Platform/Distribution/RuntimeDependencies/SkyrimPlatformCEF.exe.hidden",
+      "size": 430080,
+      "sha256": "b6210db09aeea905152ddbbe35cd1e94cdaa60b95c8eb7b1d080f2158d9e9b1e"
+    },
+    {
+      "path": "Platform/Plugins/skymp5-client.js",
+      "size": 3039823,
+      "sha256": "c0c46f5f1a7670ee7d5a348102747b1ff4803751970bd62d49bc1c88afb8f908"
+    },
+    {
+      "path": "Platform/UI/admin-panel/admin.css",
+      "size": 59823,
+      "sha256": "2078d12ebb53195b73b4868baf4f5282dd9db84a040262102bd36c98e109c7d0"
+    },
+    {
+      "path": "Platform/UI/admin-panel/app.js",
+      "size": 196451,
+      "sha256": "867aef8ab31d1302553e61599e98c083c9dfdb1cc2e1a8cd3d3cdbf5a11e16ca"
+    },
+    {
+      "path": "Platform/UI/admin-panel/assets/ink-frame.svg",
+      "size": 420,
+      "sha256": "161631fdf71c03fcc3312c31a654713da61f0f66affd28356bd4e48c6c8b71d9"
+    },
+    {
+      "path": "Platform/UI/admin-panel/assets/logo-branco.webp",
+      "size": 52536,
+      "sha256": "7366e869929457164a03da776fdb1be29ed22cd6a3dc93d04d7253aad00c5a89"
+    },
+    {
+      "path": "Platform/UI/admin-panel/assets/spawn-map.webp",
+      "size": 638354,
+      "sha256": "f4c14594acd0f4cd30586587f2cf01511e99b816efd7ec7c50b1e0324975f60b"
+    },
+    {
+      "path": "Platform/UI/aetherius-host.js",
+      "size": 10389,
+      "sha256": "31bd01f9c2e6fe5cccdebef36e548b9e019c3867d5562ad15a1f1f4503f4672d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/brand/carregando.png",
+      "size": 22365,
+      "sha256": "d24535aacd4b0d21f2093b3edd1ac0d1a67555e1a2c5269338de484f4658ab55"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/brand/server-logo.png",
+      "size": 26200,
+      "sha256": "da4683b63f2266c5a1419de129724c5fce4956012ac240eb81fc18da300ae71f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/chargen-finish.js",
+      "size": 1343,
+      "sha256": "e9eeb0114c74634aada7f805b319db4caf5fc213f92760cd5abf575d1e6f86be"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/chargen-visuals.js",
+      "size": 7290,
+      "sha256": "ca787975c633a1a7ad6e41fdd6a1b6b33b032ca601172b9ae7512ab6a744f110"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/chargen.css",
+      "size": 21728,
+      "sha256": "8952443fdff254b01a5056ac594f388394f072c636dd822b0acda20540e15695"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/chargen.html",
+      "size": 4814,
+      "sha256": "ebc4dad0762e5e62bb6c288f6687dbf2b264704980f008106c9800e51e36e758"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/chargen.js",
+      "size": 19598,
+      "sha256": "6fc4acc5627da5138a817c68fed0434b2fea41ce480e88a46a438cb4494ecaa6"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/components.css",
+      "size": 5310,
+      "sha256": "41eb3b2b46c2285fe7d00f275fa40779be2bcfd17cbac2dd142c81fdb96722f1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/container/container.css",
+      "size": 8410,
+      "sha256": "19c0432a7979d6ed4692c9849b2498395141898350426be9c60a3c5eae0c28d5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/container/container.js",
+      "size": 15683,
+      "sha256": "26020a3229f053878ef91bef4cadaa4d9ba4a70538b50d9357176b1a2e9b2873"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/emotes/emote-art.js",
+      "size": 5236,
+      "sha256": "ee4893241188ea9d906d3d9138a3bfb7c2f78ad0afd3ee21c9fc801d69265d40"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/emotes/emotes.css",
+      "size": 5434,
+      "sha256": "5c6e6d00422830689c7b1a725bb2beacd63ae3a9d34723c87079b6172147a5bb"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/emotes/emotes.js",
+      "size": 7065,
+      "sha256": "3a7f9f3bd855f92c3804813896abafa843d4d0a9744adae82e7b012bf1fb5e25"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/fonts/Sovngarde-Bold.ttf",
+      "size": 70136,
+      "sha256": "a4abb4f2cf49f7e52d87f45d59b1fe2592d464c94f049094f66520072317c2ef"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/fonts/Sovngarde-OFL.txt",
+      "size": 4231,
+      "sha256": "beb729413bd1bb04bfecbfd530eb0b899777fdd57472c8496a26e2cd53ef8bd5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/hud.html",
+      "size": 2979,
+      "sha256": "5af8e8c06dec9854bf6f60239be8dee9c03832033ab9bf33900b7b93ca42ca39"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/hud.js",
+      "size": 1322,
+      "sha256": "814a2f0b682dee339e3eb9bd313353fd62d15dc6fbef242ec19341fc32597609"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/icons/icons.svg",
+      "size": 3441,
+      "sha256": "bd9c3c86db3fb94d257a361b7ab76b33bfe11bc66bfc4bc9087d3fb23e3e63e8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/icons/nav-icons.svg",
+      "size": 6319,
+      "sha256": "7304eadf13b20f302e9893a24e9e814b4783097aabc7d82708d5424fc60b10bc"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/index.html",
+      "size": 14942,
+      "sha256": "a71f1dc3974c3d92d61e28963bc38da6474430a037dc02015d5beccf6727ea52"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/isolation.html",
+      "size": 395,
+      "sha256": "1f68b4909df2a2b0cb0243af99ca9567bec18f0ac955bed92c684173cfb5cbb4"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/launcher-theme.css",
+      "size": 9124,
+      "sha256": "363de721af1bab8a9384f951850f53e837f3b55c1ccd1fbd7abda638bc1ae277"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/loading.html",
+      "size": 948,
+      "sha256": "9261906855982306daa0c4be840f63f0966c4f112f0a8bc83824fbd479093df5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/character/character-module.css",
+      "size": 752,
+      "sha256": "3b30904d7c74d9fd9d915c8d997444d15490ae736f18e1d57105e8e7474cbb80"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/character/character-module.js",
+      "size": 3492,
+      "sha256": "035a19caa90dbef6d5ca68fb73cb55513deb388d95dd173cd006d35a4d4b89f0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/character/race-catalog.js",
+      "size": 10502,
+      "sha256": "f37d355a0745cb8183372e111ac157026a0029b13a85ee94a398e925af1c78bf"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/anti_mago.svg",
+      "size": 281,
+      "sha256": "57f4d3418588a3813f21ec2350f01e5307853e9a4ba262eda4b29730f9b737ef"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/arqueiro.svg",
+      "size": 425,
+      "sha256": "f2f8c922c72e87b54568bf1df30aecfd68a34644d49e4c21e4b1be2dbc11ee2f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/assassino.svg",
+      "size": 333,
+      "sha256": "ec9960be66def7dde0cba3a176e9c3a9c5780c3cb7ff2230900705624f28922b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/berserker.svg",
+      "size": 389,
+      "sha256": "389d7e4da87b0f02e24c06a2b9ca3a948b77234e5cbe0b1f244ebad82ce705f1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/cavaleiro_negro.svg",
+      "size": 327,
+      "sha256": "41d385c65c24eeecf125b1263075489c5bdfe96b67828dcd9fb38c0e7ae0e749"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/criomante.svg",
+      "size": 373,
+      "sha256": "5fbcd7ce4a1389bc05fba0effb38f086a1f8703ef2b76b4155fd0c6603e92333"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/curandeiro.svg",
+      "size": 376,
+      "sha256": "5c90871bd64a679529ba6b1e7a097dc2325c8bfe997b1ec64c838d9c44b3f2af"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/druida.svg",
+      "size": 314,
+      "sha256": "1a6e6a0ae74daf1a223148356fbbe25b2ad5537a9749933df372b35ee6c2b771"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/elementalista.svg",
+      "size": 544,
+      "sha256": "df43b3b046cea38abb922b39ea0164091ab80f2bfb675b6e466ad32f580b6885"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/eletromante.svg",
+      "size": 192,
+      "sha256": "d2be0042374bad7bf92c11bf19db963f4ec9492b7f501dc50e1fac79b446e7fd"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/guardiao.svg",
+      "size": 403,
+      "sha256": "1f4b6a393ef34c414da7d97a7c8fe45b3d2e2cbcaf0542fe711a8fac20c82fd5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/invocador.svg",
+      "size": 352,
+      "sha256": "0067f2e64c6171633bf3a23a8d1aa1a78635254873949f7db6b91d2974e4f2cb"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/mestre_espadachim.svg",
+      "size": 443,
+      "sha256": "ffcebb1323e51dd73e32ab502518d9bcd01ae03cb84c90aa8227c774289c5a2b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/paladino.svg",
+      "size": 1015,
+      "sha256": "a5867944bbd0b44c53a2d7253c12c0587e5772dd86b9259843270678b0b3faf4"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/piromante.svg",
+      "size": 330,
+      "sha256": "596748ec7f33cd5cb2513ee530a232bcca953647ccb0146a1e04f0a12460f631"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/ranger.svg",
+      "size": 400,
+      "sha256": "50e33e5413224b8a49fbdec205477905f47dbcd1ffa4243a8b7de18e3d60144b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/trapaceiro.svg",
+      "size": 422,
+      "sha256": "05d3901759985c9239c3108f3016b66b3fbe81df5aee89f9ece56c00d03a6ec5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/accents/viper.svg",
+      "size": 272,
+      "sha256": "50f38f7663ec5bc419113b1c533aac6829553d727e2a2986d6eccc7bf78a4d24"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/anti_mago.svg",
+      "size": 692,
+      "sha256": "6101546a78d311475bfdc1bf541697529bbdf42fba5e7595da4332f10083a0b0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/arqueiro.svg",
+      "size": 644,
+      "sha256": "20c9130470b3d5aed77928f7c86a1e9353e47b4f48559f2e4b921386c35e26c0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/assassino.svg",
+      "size": 673,
+      "sha256": "a44899fc0f18dc3f6ec08c591c49cef3203a17d662ef29e1d6a5048e9376065c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/berserker.svg",
+      "size": 709,
+      "sha256": "74799164892b6adc8630474403ecda149d942edaae552beda88115d6d61770d7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/cavaleiro_negro.svg",
+      "size": 790,
+      "sha256": "d1ac7723b55e6043a222cd3e8fc5343683198e82c5747940f60b867dab5fe91a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/criomante.svg",
+      "size": 879,
+      "sha256": "aeec3e06f522cd09fa8c1c003148e7539fcb24029299f7a173b9ba5e2b0ea16b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/curandeiro.svg",
+      "size": 708,
+      "sha256": "a358ebadc4be34651acdc2b992d9136fc22539eed11f721d0c3da36448f95b69"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/druida.svg",
+      "size": 790,
+      "sha256": "b36655b162f9ca309d9690a6b23b4344112058c3b20833f11985a6ebd62841b0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/elementalista.svg",
+      "size": 858,
+      "sha256": "c4abd226eafeea9c5ce3e251613b70fc86675ebc2aafffba95098c06bc3490c9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/eletromante.svg",
+      "size": 516,
+      "sha256": "bf5ad3802d5022ec009a6c8e201716668ad44b96483999c4e62129233860f8f1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/guardiao.svg",
+      "size": 705,
+      "sha256": "df78c9808e311d992fa153a9b56dd965bda3bb608f5d7ba1bbd9f4a79f55996b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/invocador.svg",
+      "size": 686,
+      "sha256": "21297ad4b542267d41b39bd7d1a5540e4b66805e9a8833dcbf33e9a02d2fe920"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/mestre_espadachim.svg",
+      "size": 660,
+      "sha256": "884745004ae286d9e862cbd0b5f696d7fb4c2e81d7ef2abc89a14b68ac64fa49"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/paladino.svg",
+      "size": 705,
+      "sha256": "402b742a3a9b8771d965799035c3decdae8fde6cd1d7de55c3c861f5658d1468"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/piromante.svg",
+      "size": 773,
+      "sha256": "9b7d0c69a7aa0023b7d73fd3c8067878d809840df3cce09423c4d7ab2b9d9e33"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/ranger.svg",
+      "size": 638,
+      "sha256": "4574e3da4d75efeaed3426d1c80ea3d73ed5088c42c12245f59b8467d22aab0f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/trapaceiro.svg",
+      "size": 705,
+      "sha256": "a6caba92f9c6ab6575aacccfaf4ae62308f86421fce016faef2ef78065db2b6d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/icons/viper.svg",
+      "size": 691,
+      "sha256": "a73fc08b6531d2beb11731e532784564e319e354ab8329e4016426321f0f1292"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/ui/conjuradores.svg",
+      "size": 686,
+      "sha256": "21297ad4b542267d41b39bd7d1a5540e4b66805e9a8833dcbf33e9a02d2fe920"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/ui/especialistas.svg",
+      "size": 644,
+      "sha256": "20c9130470b3d5aed77928f7c86a1e9353e47b4f48559f2e4b921386c35e26c0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/assets/ui/guerreiros.svg",
+      "size": 660,
+      "sha256": "884745004ae286d9e862cbd0b5f696d7fb4c2e81d7ef2abc89a14b68ac64fa49"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/class-module.css",
+      "size": 18333,
+      "sha256": "c9c4f64ecbfc48cc55c92660490a0cd94445b6faf8f6eb1e4c69fd56a1f88d2b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/class-module.js",
+      "size": 36874,
+      "sha256": "75e3bb820172fcb6d2b1bc5d86525f2dabc8106034340e22c73277c41dd21f25"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/class/data.js",
+      "size": 169552,
+      "sha256": "ab3600a6c3eb4a0da9079fdbf68cd24f61d58659af18dc06273a5c4f65f28bc0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/house/house-module.css",
+      "size": 5727,
+      "sha256": "db906196579c492cfffec7a689773771e65597983b15aa62b96e75133e285d54"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/house/house-module.js",
+      "size": 5561,
+      "sha256": "e265ccf1605b06b100d24e5590ced9e8b69222c249b51140f3660727395b9d55"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/house/house-render.js",
+      "size": 41212,
+      "sha256": "eb7883a26a567aef196edf822876a3628a83384e554ad5d3d45e85432abaaa07"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/inventory/inventory-module.css",
+      "size": 21092,
+      "sha256": "502ecf0b502170e6b8defa39d5bb36792469366498f5f8e9ceb753c04096941d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/inventory/inventory-module.js",
+      "size": 55026,
+      "sha256": "61183b32ced6b75fcf4f2e18669e8f7c823baddc960c9d4778b7346df475c7e1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/inventory/momentum-scroll.js",
+      "size": 1818,
+      "sha256": "d2259f4766ec0ae1f70d06e513a868cef6d458ffefacb7065ab8fa86bd53106f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/inventory/preview-controller.js",
+      "size": 3375,
+      "sha256": "34c891cbfaba2426b08f5ce2da42fbe39e05ec4e42ddba6b73e131e8e99373fb"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/inventory/sketch-icons.js",
+      "size": 6521,
+      "sha256": "47f2192de46ccb63bbaa5f14df461637fe31d0b9e76f935fd23e83d872acca81"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/map/map-module.js",
+      "size": 633,
+      "sha256": "1d8d4529887e4672a2e8bea88ae97ab5be38de48637567777addd178e727470f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/party/party-module.css",
+      "size": 2582,
+      "sha256": "f3d011ea80e7763591e6a2f8871e1a946e9203ad8174ae6da0482d941d5a9853"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/party/party-module.js",
+      "size": 6236,
+      "sha256": "c6ae21ed0ed15f6b30c564cbf83f22fd05b9a887d869daaf423e97043972f6ea"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/alchemy-module.css",
+      "size": 105651,
+      "sha256": "a81088bba09554a7eb72610b2ce176fe0e19c588cbf220ab6a160a5991d428b2"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/alchemy-module.js",
+      "size": 98347,
+      "sha256": "e4f21e4efec88ab36a2dee53f8f558423a49a14ca6e00fc70f7ca8f7469362ea"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/alchemy-footer.svg",
+      "size": 1529,
+      "sha256": "f2becb3a4f32da5cddfc2bfa7300c2f69337096cf65f132d1894c62e36436c81"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/icons/alchemy-star.svg",
+      "size": 411,
+      "sha256": "bb0f83033a4defe9d877f5995b4c78ff37c5b14883965b0613ec32a85c6cf706"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/icons/drop.svg",
+      "size": 411,
+      "sha256": "b476fd33583e1b7a0fc7cc8f507937e48c46181ee6f663a48b27f448e34b92a4"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/icons/flask.svg",
+      "size": 435,
+      "sha256": "c17aeee64e61db50b1e9651fddd3996ff5f5ae067d445e737c6bd07e253fbc16"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/icons/herb.svg",
+      "size": 421,
+      "sha256": "bb47c373c712ebdc66f523be2069189b243bf2f67e7f96488179ef3948253ca9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/alchemy/assets/icons/mortar.svg",
+      "size": 462,
+      "sha256": "80ad146787d691f1f421842718dbc16edc166a9c044876fe717e114e524996ac"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/contact-sheet-svg.png",
+      "size": 379212,
+      "sha256": "62d236012b2d35a04c0efba5b4633b39e67a40a8f4d664b3c0122066f210fcf7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/contact-sheet.png",
+      "size": 528006,
+      "sha256": "b121da04d56c514da6ffe00afb3dc8c361aeacbfffa846d7cc80ed7694e2039f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-emblem.png",
+      "size": 17616,
+      "sha256": "38348410de86d16ad0a6519b6d799b4829d20564878f135a5eb1d5652b6cdad8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-recipe-bread.svg",
+      "size": 3112,
+      "sha256": "119f27ee81e52999cabf00a620a29cdb75679565bac225cedb51ba722d4e5fa9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-recipe-fish.svg",
+      "size": 3359,
+      "sha256": "2839785d3df381783fafb00d9d4adf87455302703c5e922acfed6a7e315fc535"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-recipe-roast.svg",
+      "size": 3428,
+      "sha256": "c00d86cd07c52271d1f03e6a1a664dabcb45b61919d4b30eeb9b74f4a8b71493"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-recipe-soup.svg",
+      "size": 3627,
+      "sha256": "07244c01dc0cad133962b891324ea3dd6693e4cf18486cf0e08e776c4f24cd8e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-recipe-sweetroll.svg",
+      "size": 3300,
+      "sha256": "75bf5ab65bd72e7986183069f24f2f0ed263bcdf912bdb32e74a7bc70cdb3d72"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-stage-cook.svg",
+      "size": 7842,
+      "sha256": "30e492017614cce07173d4981fcc6b77253c142a5cbe7a46f3b1b48ca837e7b7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-stage-kindle.svg",
+      "size": 7780,
+      "sha256": "bb548e6c12914ddfbd5f0a02e3e56204be5244aab5406aa5c4cf61923258ebc7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-stage-prepare.svg",
+      "size": 9118,
+      "sha256": "f4b440413104c90c780c3368291a968f0b425d342a9a3a2b2f962f23b0f9d2e1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-stage-season.svg",
+      "size": 8036,
+      "sha256": "954dc3a2df15ae65f34e857ff141df58c976021ee73a65458e202c4865c30faf"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-step-cook.png",
+      "size": 7399,
+      "sha256": "cb426fec6cf2b8c535524125390101528804de84fe3088b38ce5690429a5c3b0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-step-kindle.png",
+      "size": 6876,
+      "sha256": "f760db31ece99a110ba9fdfd6a3f7a7c7b44efa936164090400ecdde25b27a53"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-step-prepare.png",
+      "size": 11438,
+      "sha256": "a305672a40375555558a8f116db067123adf1d7a6c70f12b1b83f0ee9beff277"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/cook-step-season.png",
+      "size": 7884,
+      "sha256": "ca24f0eba8f000327de0472cb52508485c0035aa646afc64a5a3500c24b5ce01"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-butter.svg",
+      "size": 3257,
+      "sha256": "e4ff9b17a5ea9a3c4fcd7d3a15a175ade42aea15f6a19af5038997bcd70b18c8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-charcoal.png",
+      "size": 16604,
+      "sha256": "182379beceda5d4e1ca63908feee95bf1796cb64e863d1b5bc572ab7e414d8f6"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-charcoal.svg",
+      "size": 3805,
+      "sha256": "c4b7329bed8e6b15e2e943ccbe3109d4f026abbebcc79f218204a1cfdfcfe011"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-firewood.svg",
+      "size": 3961,
+      "sha256": "66ff8371901a86ee8bb7b4373fbaeebf45050347fcd53aa699ec87e14486806a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-fur-scrap.svg",
+      "size": 3229,
+      "sha256": "d041b322e71851b33f9f0d2bf6c506c57e363e0de34462b1b6f8bc59c160010c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-linen.png",
+      "size": 15472,
+      "sha256": "85f4e46cf735c87bc22993eb3354afd29cc3d8f65b2cd937a69720e973d12454"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-meat.svg",
+      "size": 3252,
+      "sha256": "d658a3771736367cc0a68a126c4c428f308a778f455e0e7914200345284510da"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-milk.svg",
+      "size": 3264,
+      "sha256": "6ce6c913f522274bb64cca63cb1b5e205a3cb20cd491700b0e60d035f5d5f2aa"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-potato.svg",
+      "size": 3223,
+      "sha256": "aa44ac3faf65704dbf0801c137b4bfd206d12438b1d6cdb0434b0d47ea9e83ba"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-salt.svg",
+      "size": 3583,
+      "sha256": "c5e641ef6b599dbdf91fa8c4f945298b91939838f48f764cabd2ef5df279ebff"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/material-thread.png",
+      "size": 18753,
+      "sha256": "3df9a902c8322c5e7758de0b942ed2939341f0e255a5a961b1394578e0a9bef8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-emblem.png",
+      "size": 21971,
+      "sha256": "fd2cc946a8fd048bdf8944b78fee50d7ae23b041578d128380f42d3e97ea0d4b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-recipe-boots.png",
+      "size": 13488,
+      "sha256": "96b42495fbea27e0ba31b448fa83a8329836540c0acac6839786f53a8bec732d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-recipe-circlet.png",
+      "size": 16696,
+      "sha256": "d799271e236afd20c1557139adcc7279f804f08745e881934ecfa8de19916265"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-recipe-gloves.png",
+      "size": 14578,
+      "sha256": "72db3bb4569cddcab5a7124a4d811d945f4180f674d5f151f560347ebe3f12e8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-recipe-hood.png",
+      "size": 15532,
+      "sha256": "5c5198e3a7f7fcb7dd2f902c9cdd4380fad771ceae2f74b5f3d973dc98b8027f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-recipe-robe.png",
+      "size": 19242,
+      "sha256": "a001a90b47744784aa6261205c71432c0e8446f43c2dc402b165212b53f4230d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-stage-cloth.png",
+      "size": 217706,
+      "sha256": "7f123266b389b1cfe87e5b4bafcec360025b2f1ddc3dce868450b17740a718af"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-stage-hem.png",
+      "size": 410115,
+      "sha256": "c4534f57879186d597e1ede06e707d252144c3a6bab1f2b3cd7ba677f51ae1f3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-stage-pattern.png",
+      "size": 469014,
+      "sha256": "4f08cc430817e91911d99a1d7e5c23af6ec3a2f5353928b12a9a2625da7424a8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-stage-stitch.png",
+      "size": 342046,
+      "sha256": "f3bf01aa4b30ad6e9c33b681a54c5244d610a727a9e693807ef000e137a13f87"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-step-cloth.png",
+      "size": 6031,
+      "sha256": "e2524b0e163b82b58e9f4371d0d2e31df1a75eb41b196c06cef1d8dd190ad9a9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-step-hem.png",
+      "size": 6822,
+      "sha256": "8c8290a12a520f68072092297c40610d883358b0bc397c475b0a114a5ceb989b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-step-pattern.png",
+      "size": 6857,
+      "sha256": "553dacad7775955a95cce0bf96dc62987d2b90323a3d98bf72e083aaa2439f36"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tailor-step-stitch.png",
+      "size": 7782,
+      "sha256": "68f31226fd2994b08d03cfebe7015d3efb5f3ee05b071f88f2cbb1d9ad5b7945"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-cookpot.svg",
+      "size": 3444,
+      "sha256": "341a0c280969a196ab9d97727ce681046022eba19facdbf2537ef3c8fcd80247"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-fire.svg",
+      "size": 3224,
+      "sha256": "d0dee160055c6fff070c76d8f8de8632ce9df6f5bacf6ea33268f483608e8e77"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-ladle.svg",
+      "size": 3329,
+      "sha256": "11ec0f8faec0302984ccdff3d29ab07bdf322efd9ae3da569c518caf909bd234"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-needle.svg",
+      "size": 3237,
+      "sha256": "7089922960ab3a10728bef9c1fec0feb6115bf7073b96b93e699aab58c4e2165"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-scissors.svg",
+      "size": 3841,
+      "sha256": "cd3d89f66964a2820dc7fd792525b2870363f1b862213d0f32393d87a2aa5e8e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-a/tool-sewing-table.svg",
+      "size": 4013,
+      "sha256": "843356501e77a519269733d24aa770ca1422eab312723f48b6071c8f4db50a1a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-emblem.svg",
+      "size": 4765,
+      "sha256": "17dbb7e1d8436b5ca93e829cc2301e5b61e26a64f0c0397c830edd98bcb46f41"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-recipe-backpack.svg",
+      "size": 3937,
+      "sha256": "1ec6e4c27c281af50ea470beb44553b8d71e3f223eceabd886a2f30055ff0806"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-recipe-gear.svg",
+      "size": 4460,
+      "sha256": "a562eb11532d82e096d5fd13222b416a9b54359175cdd7a64d2c942b3b776173"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-recipe-necklace.svg",
+      "size": 4465,
+      "sha256": "cf3d94841f7f55f058eec679baaeb73f110d7542f5d7ac73874191323bd8df8a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-recipe-ring.svg",
+      "size": 3941,
+      "sha256": "d94a071d486393e89926f25453751572a9564739b74a28671418cc22125a8bcd"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-stage-bench.svg",
+      "size": 8628,
+      "sha256": "0823b11b47cd5b978e52db3647c2b531f404948f9f3edbb234308fb167ca5716"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-stage-design.svg",
+      "size": 8439,
+      "sha256": "59d0ddd925af28bcad3dd1f0fca63c60f87e2762c8a84e3be630ba39c1463692"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-stage-polish.svg",
+      "size": 9974,
+      "sha256": "6948a6aef9d607616b9c550833c8312340e2ff0b054721602a5d67f8649d685e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-stage-set.svg",
+      "size": 8363,
+      "sha256": "4be038333882417d61ae32a8637c8373f99154ccc8b747c576c7152eeda8a950"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-step-bench.svg",
+      "size": 2247,
+      "sha256": "369aa6a7dc88c877eb1299f6d988fa1a532e8d889f8c78148e1d9978304738c9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-step-design.svg",
+      "size": 2124,
+      "sha256": "b5d256fd497a6d8b9dbfb0e5f56da2c053c68df80be5037f7cf5e366b628c788"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-step-polish.svg",
+      "size": 2283,
+      "sha256": "213fb4d7301c52e14dd7d936a16403d6a0896162f97932a7e54c486602d99e9f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/artificer-step-set.svg",
+      "size": 2608,
+      "sha256": "974133008f8b6831d11730eac49ed3ce374dd0bac36818ef90b302333a01fd15"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/blacksmith-stage-cool.svg",
+      "size": 10470,
+      "sha256": "38642c13b882792123c654ab77d0f4c150e7d71a604f221fcc367ade479f53d4"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/blacksmith-stage-melt.png",
+      "size": 404779,
+      "sha256": "7cce30888474d9f1eab4ba17eb828eaa816ef9ab287773e027272e05e4e77961"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/blacksmith-stage-shape.svg",
+      "size": 13895,
+      "sha256": "7f3fabd380fc1c2d8127ecff41845af8a976de2d799cceeedc26731910c141b0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/contact-sheet.png",
+      "size": 540544,
+      "sha256": "a101c007baadb8e8bf51560de20e250b2e6ba3b5684121c2e404c06944c9d496"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/material-corundum-ingot.png",
+      "size": 8978,
+      "sha256": "90d9bb08d6ee1e6e0903d90150440152a134794b5e7f3f101fb2ae6dc10c903c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/material-dwemer-scrap.svg",
+      "size": 3526,
+      "sha256": "f5702bfead6231375e10d8eeeb8159de1834748106eb3d8d19e4b32e11c16ac4"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/material-gem.svg",
+      "size": 3152,
+      "sha256": "6eff3f658e78aa3c78fb8c5519ac0b014d23c46664fa0c551cf5b2b2e30e8727"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/material-silver-ingot.png",
+      "size": 7913,
+      "sha256": "48080238b3e1fdefbd10c61cc75459e6a0ff3a9f63e4d4eb45ba1c2bd4d9d79a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tanner-stage-finish.svg",
+      "size": 7586,
+      "sha256": "072b83a1d04957113ea4850021f41f441913a6664aac78363314b63f79ac1b10"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tanner-stage-mold.svg",
+      "size": 6575,
+      "sha256": "7ca62dd8976c9916087dc7e6665e90cbf9c2c2a91d5097ec144a6aa4ce286b2c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tanner-stage-sew.svg",
+      "size": 8442,
+      "sha256": "ecfc012fc255f448efd528a892856418230e5d2c9ed8f6e76c299c1f82cfdaca"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tanner-stage-table.png",
+      "size": 144870,
+      "sha256": "3b0eb33090f4780332a255e959b9750a194a67ef4ae4a03fe86984712ae1fab8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tool-jeweler-bench.svg",
+      "size": 3422,
+      "sha256": "89551e051671fb6727cc20a7bfb6e0212cd68172e3db5c0c474c12a67f8863da"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tool-loupe.svg",
+      "size": 3202,
+      "sha256": "c552b166d7dc9bac742e89c43669cef5476e2923cdd4d7a21309c62370c0a697"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/generated-b/tool-pliers.svg",
+      "size": 2763,
+      "sha256": "8adce488bfa1d9ac373b9f4ef66d5bc9f2ffd46a18f9a1c7d0c83ff09a3eadff"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-emblem-glyph.png",
+      "size": 16398,
+      "sha256": "7e536742d214768c0df62209be764c807f519de5c55ac2eec28999af5ab2feff"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-emblem.png",
+      "size": 58999,
+      "sha256": "f09e010a8e88302038ff7e3788b2d135af0a7516a3c1c7ad1e3b4ff929d80f0c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-header-sword.png",
+      "size": 34328,
+      "sha256": "ebf231db174be0a525485dd365d1332d7f3dc257fa445d5eebd3e6e6b5197c63"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-armor.png",
+      "size": 24961,
+      "sha256": "22949994eeef6b0bd363b12e93b0d104e6a599e8349704ac3ba12ae566ed5253"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-axe.png",
+      "size": 20315,
+      "sha256": "71f80aebb75204b64c8c8d23d5661224fd3de1104d5f74e786dbcde7bffc8716"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-kit.png",
+      "size": 25307,
+      "sha256": "fdee6259efc3afad544b566e2ece7a791e98653d848d3c698fe98d9a210793d3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-pickaxe.png",
+      "size": 19774,
+      "sha256": "578811125582051a1f44f2035fb56c47f21aeb1a4b19981b449af16e2581db8a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-shield.png",
+      "size": 20968,
+      "sha256": "bc1113961a702d8efba3d6071f234fbf8558cd666df343fce9c9e63fbef4781d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-recipe-sword.png",
+      "size": 18320,
+      "sha256": "4b49a03aa916dc87ce995f77d42116490f09339d8f6ae241d9e30b941af9996a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-stage-heat.png",
+      "size": 133187,
+      "sha256": "9196eeb69c722b067a7cc5c5fa1296fe2cf91a18a5cdc489f3c22d694fb442f3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-step-cool.png",
+      "size": 18681,
+      "sha256": "ec7547856f7916aefb8bdffff6d8ce29f072d0851cc8f2d00aceef10c2c552d7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-step-heat.png",
+      "size": 17982,
+      "sha256": "a611dd8926b8154bd54b2c0657be092e216ebc92176fd27690b2879a87545f11"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-step-melt.png",
+      "size": 17154,
+      "sha256": "3c67c724835cfdb3daaed343498f5b20f47689722a188c34daf5c15ee5f19df3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/blacksmith-step-shape.png",
+      "size": 15584,
+      "sha256": "b4ce3bb4a3e8bf3725390958e5c53fc9d55070acc87841ea753b4da732512580"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-ingot.png",
+      "size": 14394,
+      "sha256": "17de1f1ae8ab8944a2aa82d64e3e7843a9e31a7fc0a209ed55b211d57c6cba00"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-leather-strips.png",
+      "size": 15892,
+      "sha256": "84b4b79660bcd93c5c48a9f70d90c72ef2c1c672323dd63323ab825e6fd11234"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-leather-thread.png",
+      "size": 15176,
+      "sha256": "18abc924d2017dac02326e9a7ca7ff888fe9563124e75db6e136c50e64698351"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-leather.png",
+      "size": 13760,
+      "sha256": "c7ea45946b407f4f1cf870964c513f75583cd5452e8d0bb24de4004858f2b8d7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-nail.png",
+      "size": 13149,
+      "sha256": "536e0cdd55e8f73254067c5575ab61d93d4e2e6cf1ebdf15fbdd3137f51646cb"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/material-strip.png",
+      "size": 16603,
+      "sha256": "b5d0cf6f6b8a41868f19fe44c13e655e17003b3a7ac60a27ce0392de3339a7a2"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/rank-diamond.png",
+      "size": 33210,
+      "sha256": "631317ce6f6529264dd5b9e0fa5221898d5e7e7144f6f573ef6d38c20ac00ebf"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-emblem-glyph.png",
+      "size": 21913,
+      "sha256": "36864ced0cb9c7907d46cfab31bc8d6ca1bfe2c0de565302afe277531af7bc2b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-emblem.png",
+      "size": 56132,
+      "sha256": "42ec3f77a86053ee4dfcc53b33f02648aa3d20f35be2211cc15438f437077c78"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-header-chest.png",
+      "size": 32879,
+      "sha256": "4675f69bba7c8a1e7759b9c156953226a9dd07d5a11f1c25d075213b0eaab08c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-belt.png",
+      "size": 14870,
+      "sha256": "6adaaa8770ce7d4f051416ba996d075401ad59d986b985fcf610704189d6aad1"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-boots.png",
+      "size": 12856,
+      "sha256": "de6755b9642dca242369d594d28e286109ada78926212d6d274ea1abe09ede6c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-bracers.png",
+      "size": 12710,
+      "sha256": "cbe1b41ffb564f604a2c303717d57b34bd68848b9602f9995655c2f7fd915930"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-chest.png",
+      "size": 18526,
+      "sha256": "848e88b61021e792983e9a67026d8e78c5921796ed8cf9118587b0b886968d45"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-gloves.png",
+      "size": 15292,
+      "sha256": "eabe68fe18bd5d9bf3aa930c12d7fd327dca0a716911d1131f4845d8e630e07b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-recipe-hood.png",
+      "size": 14308,
+      "sha256": "8ba6146bdf56cd5d1832e8fc347e213157593cef540d0140c849eee2ad4bf87e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-stage-chest.png",
+      "size": 106848,
+      "sha256": "a5db900a1bc3deb5830752da538805bc40c1433a866c79ab6f91d336cf8a065a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-step-finish.png",
+      "size": 12291,
+      "sha256": "fc0a632194f32a43df41731fcf37d39682f3014ff4bb8281ed802df8e30aeb60"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-step-mold.png",
+      "size": 14264,
+      "sha256": "79b9ca75b46d60a242fce9b022513c4ea5510fe2ad90b20525a13e946fd0bff9"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-step-sew.png",
+      "size": 12212,
+      "sha256": "c578e2be3f622b012158b5cff8bfd14c052f1cd6bbda5da6bf51b2e979421dbe"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tanner-step-table.png",
+      "size": 14389,
+      "sha256": "b5ffa34973236aec7bf39cd02746d959d17765eea3e32e18f022b138e18dd296"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tool-anvil.png",
+      "size": 11506,
+      "sha256": "3ccefc1c2556cea95bc2a235c6bd50d22011fd7c07a53726560b8b74b8cf1c7c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tool-forge.png",
+      "size": 14062,
+      "sha256": "287b5b3fe67d3939b3ff3bf8e73d112af0c8a7415341a9537a767ca29325a40a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/art/reference/tool-hammer.png",
+      "size": 13945,
+      "sha256": "ddece3b8a003c06fe2dd402c6ae8c746fa3bb7cd19dbdf2f32a9dde932acca6d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/alchemist.svg",
+      "size": 659,
+      "sha256": "ef58e9e38440a3aebb7c9764db2cf9aad22b2f4b18b0ce4f7f486c73c9b052a0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/artificer.svg",
+      "size": 691,
+      "sha256": "9329ed05977d4bb9b3621e35e5b6279cf7ef27cac67fbd2e51f20250d5e537a0"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/blacksmith.svg",
+      "size": 613,
+      "sha256": "cc650be0613bbcb4393059966c69953f7686a878a331255cf7462755d26a0627"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/cook.svg",
+      "size": 710,
+      "sha256": "dbd6105e11167cb30b54160b5579db5f01f814b64023cdf7936d7fb7b66e50b3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/enchanter.svg",
+      "size": 636,
+      "sha256": "c0b4cfdb6f2a8436a95a7193c749ee0a08247d96b7a397ff2bd52bdac051ad9a"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/farmer.svg",
+      "size": 822,
+      "sha256": "c229a7b6df9fa523ce1626e0abbf01037ab64de9e636c8dd6db48a57ded6ee32"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/herbalist.svg",
+      "size": 702,
+      "sha256": "5f1d7eedf42e9f04e21f71fbec6d98820c715fa75c86eaf2955064afbeb30d23"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/hunter.svg",
+      "size": 559,
+      "sha256": "76e16d56442f8fec7a3b0b8c61827f35abb0fbb6df6fb2f6e164d8e725e8d5b3"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/miner.svg",
+      "size": 714,
+      "sha256": "2e3a924f282fcdc1066d136f928259ef01cc569007684093c773209b5e7b9ada"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/tailor.svg",
+      "size": 658,
+      "sha256": "593fee31b18bb97d0ac5b70ac6d56b63798402a6d74f0814286d9cecf1439fc2"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/icons/tanner.svg",
+      "size": 671,
+      "sha256": "88f0ab8614992e45a6f3cfdcff253da8581c4dc8d2196d577682ecdd0bf1c3e7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/ui/artes.svg",
+      "size": 491,
+      "sha256": "bac6332f094e4f336208763eadb021038d71ff5b27ca868c94c7ef46c0016a94"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/ui/coleta.svg",
+      "size": 462,
+      "sha256": "5e10d9189a08437dbc4bd0b2a90e5441a351772f34641d503208ddbef07af9fd"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/assets/ui/oficio.svg",
+      "size": 488,
+      "sha256": "cacb086beb25872953833975086ab1ee3b1628205800c46df0def1ca2334e0ac"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/professions-module.css",
+      "size": 92458,
+      "sha256": "1e715622d04ad2f7fca331b0b724c1e1087fb2dba63defdc3333c90d293c94c2"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/professions-module.js",
+      "size": 157679,
+      "sha256": "6172b455a89ccfc228877ed4f7d3014ce27c826b488c784169ad0f0f3b6526ad"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/professions/workshop-illustrations.jpg",
+      "size": 358696,
+      "sha256": "6a2a8a8e9d71f609b1fc7948940d2f7b81013f7bb8ed0c443e726c2a4586f4c2"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/properties/properties.css",
+      "size": 6982,
+      "sha256": "624a71f69bd5528309120c1a29b6fe58aa72be460d74f469ee2731cb3b981553"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/properties/properties.js",
+      "size": 13064,
+      "sha256": "c3b71fefbbfb91743c873af400a2296cee1c8f6da7aa44d0af5147996e103460"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/shop/shop-module.css",
+      "size": 15077,
+      "sha256": "6e5ee850d85bdd9bda196ba15ce96a1d2256c0c570827e7afabc85ca921ffcc8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/shop/shop-module.js",
+      "size": 32293,
+      "sha256": "c0ecbd87d94dcbc6f4e01fd4daa32be6b32979b93fe0aa37b39668f77f1b3c04"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/spells/spells-module.js",
+      "size": 726,
+      "sha256": "aa27dd9a475a71771924a6c946c35659dcd64ceffffd0d5ead52055e9cd51a19"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/blood-reserve-hud.js",
+      "size": 4534,
+      "sha256": "531b2cfbdbe53cf513934587518c00ed69ff29f08085af59f0fa32ea74492304"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/icons.js",
+      "size": 18025,
+      "sha256": "e56edb5566cd3ab0dbecef84d5569ace748d9997c7738692409827507168e831"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/moon-hud.js",
+      "size": 3020,
+      "sha256": "f86de8c0e57a3547792ed6ccfa41640459af9b2d41d5747c219c749345b3aa52"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/ritual-screen.css",
+      "size": 1297,
+      "sha256": "1f3a5471f8b63e5058a1b7b651e8676765647b311712d0ff4a23a1fac3d517f6"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/ritual-screen.js",
+      "size": 7385,
+      "sha256": "2e2ee701128dc38368ae985dcc8dbf30cd3b7ab107a6b81d54d8d69977f5ef56"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/supernatural-data.js",
+      "size": 5382,
+      "sha256": "873586e20bf97ec195b50bd0e2c7bd0869cc8571a97a13ee9bfd552d9276d663"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/supernatural-hud.css",
+      "size": 4618,
+      "sha256": "905e0b60e09277fa63e23d0ca4c0c567e7af6cd58a652879a577e359352670e6"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/supernatural-hud.js",
+      "size": 2938,
+      "sha256": "eaa830480b7353611644f08955aaf31c2b554a5514dcc1e999cc897514fc2220"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/supernatural-module.css",
+      "size": 29740,
+      "sha256": "5078c16cacba57392169cdd3cb735e44e523b36bdb7a58b45d632674a2470774"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/supernatural-module.js",
+      "size": 23635,
+      "sha256": "788c4b9b60dc1782d1148a414bd6797aa25e151f3c0a938783afa4d5d95d4379"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/veil-hud.js",
+      "size": 1293,
+      "sha256": "395d7874b14544674f4d9b3bd34a950e87a6643b8bad08ea29df0bccadd27ffc"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/veil-seal.css",
+      "size": 4592,
+      "sha256": "6336124fd7167af9337020b921872c25adb7be8b1420c87aaa4420e35023f01c"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/veil-seal.js",
+      "size": 6805,
+      "sha256": "8830325f7fc7f5128b64930c49a9a3fd50b8678eb5ca36441d5a64b3e10a0d69"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/veil-terror-presentation.css",
+      "size": 262,
+      "sha256": "b070900d8a6e7fdd98dcf582ce8d6059463dc947a6b329a498ff55c070d704fb"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/veil-terror-presentation.js",
+      "size": 1421,
+      "sha256": "5b0603ec27113eb7bb44053c5acb2d163c880f11effdd4b9a08aba1ce6ac76fc"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules/supernatural/witch-gauge-reference.png",
+      "size": 395195,
+      "sha256": "02e7abfa2771ad99c8200d6e6e260e2bb3497dede0cf9edd8ccc110d0a769cf7"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules-config.js",
+      "size": 2020,
+      "sha256": "2ecd70586d1c3b58d12317d6c458b9e964ba78855b1cecccf2d721812c27c65d"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/modules-loader.js",
+      "size": 3613,
+      "sha256": "967386d690fc5b07b6de116c0f46c39668acadcfc3d8dbf1a921cb915726bf45"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/native-presentation.js",
+      "size": 3976,
+      "sha256": "8e9a3b1796d3b15b3b671a7dc82f0a2620f8db99fa6814d8d0379da206d590b5"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/refine/refine.css",
+      "size": 7553,
+      "sha256": "bca58c506ca3b349066b89da2f3a960f19f781d2d5c8158a7fe930e01f3ee9e8"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/refine/refine.js",
+      "size": 14032,
+      "sha256": "d350f13a7ed4b2d2175503672f283d874d0d42b0c2d9d2822e78edf1cc95475b"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/shell.js",
+      "size": 59026,
+      "sha256": "18c23388b5e6bd9356fe416c7c759bd1ac54ea6cddb518643cb8cf76c099a91e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/styles.css",
+      "size": 9773,
+      "sha256": "bfa96d70a817a1358c03ee8e75a4f17d2610c93fd9960ac067e95b169ef6861e"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/theme.css",
+      "size": 17652,
+      "sha256": "51e7d37e5151058093b1ba9dee40c999b4ac14b5c15d1d4b74dcee6f3dd1e84f"
+    },
+    {
+      "path": "Platform/UI/aetheriusui/ui-sounds.js",
+      "size": 12695,
+      "sha256": "5b2486f0c91d35ed7d52df22dffb2241c4479b8bb43f4df45d302cf3a4f391a4"
+    },
+    {
+      "path": "Platform/UI/bootstrap.js",
+      "size": 1131,
+      "sha256": "d4d130889e196d7d60d419924257aad6a977013dd54b2d2ebcc2022f621c2ca5"
+    },
+    {
+      "path": "Platform/UI/fonts/Sovngarde-Bold.ttf",
+      "size": 70136,
+      "sha256": "a4abb4f2cf49f7e52d87f45d59b1fe2592d464c94f049094f66520072317c2ef"
+    },
+    {
+      "path": "Platform/UI/fonts/Sovngarde-OFL.txt",
+      "size": 4231,
+      "sha256": "beb729413bd1bb04bfecbfd530eb0b899777fdd57472c8496a26e2cd53ef8bd5"
+    },
+    {
+      "path": "Platform/UI/index.html",
+      "size": 51562,
+      "sha256": "83031dac8d457ba09702d3bd9d58d997dcb529770ed4fa5a179cc8484fca466b"
+    },
+    {
+      "path": "Platform/UI/loaders/skyrimPlatformLoader.js",
+      "size": 83,
+      "sha256": "c6360f69d6349e8a1edc000002db621eee17ea42f9c388c6594bb5ab12c9fa56"
+    },
+    {
+      "path": "Platform/UI/page-theme.css",
+      "size": 4244,
+      "sha256": "dfcf48887b030626a22cfd6d4b5d6906c5f2b36b4a824e41245c2bbd045682fd"
+    },
+    {
+      "path": "Platform/UI/residences/app.js",
+      "size": 7760,
+      "sha256": "32774f3ae72f05ce8b8ab33faf45990f6e030eaca419301cc586c4c840d31bb9"
+    },
+    {
+      "path": "Platform/UI/residences/style.css",
+      "size": 4213,
+      "sha256": "62cc9270877f2bc0a2cfedd740be8f0de7d77aac4515f47a520cd971e9bc2fee"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/blood-reserve-hud.js",
+      "size": 4534,
+      "sha256": "531b2cfbdbe53cf513934587518c00ed69ff29f08085af59f0fa32ea74492304"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/icons.js",
+      "size": 18025,
+      "sha256": "e56edb5566cd3ab0dbecef84d5569ace748d9997c7738692409827507168e831"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/moon-hud.js",
+      "size": 3020,
+      "sha256": "f86de8c0e57a3547792ed6ccfa41640459af9b2d41d5747c219c749345b3aa52"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/ritual-screen.css",
+      "size": 1297,
+      "sha256": "1f3a5471f8b63e5058a1b7b651e8676765647b311712d0ff4a23a1fac3d517f6"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/ritual-screen.js",
+      "size": 7385,
+      "sha256": "2e2ee701128dc38368ae985dcc8dbf30cd3b7ab107a6b81d54d8d69977f5ef56"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/supernatural-data.js",
+      "size": 5382,
+      "sha256": "873586e20bf97ec195b50bd0e2c7bd0869cc8571a97a13ee9bfd552d9276d663"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/supernatural-hud.css",
+      "size": 4618,
+      "sha256": "905e0b60e09277fa63e23d0ca4c0c567e7af6cd58a652879a577e359352670e6"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/supernatural-hud.js",
+      "size": 2938,
+      "sha256": "eaa830480b7353611644f08955aaf31c2b554a5514dcc1e999cc897514fc2220"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/supernatural-module.css",
+      "size": 29740,
+      "sha256": "5078c16cacba57392169cdd3cb735e44e523b36bdb7a58b45d632674a2470774"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/supernatural-module.js",
+      "size": 23635,
+      "sha256": "788c4b9b60dc1782d1148a414bd6797aa25e151f3c0a938783afa4d5d95d4379"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/veil-hud.js",
+      "size": 1293,
+      "sha256": "395d7874b14544674f4d9b3bd34a950e87a6643b8bad08ea29df0bccadd27ffc"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/veil-seal.css",
+      "size": 4592,
+      "sha256": "6336124fd7167af9337020b921872c25adb7be8b1420c87aaa4420e35023f01c"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/veil-seal.js",
+      "size": 6805,
+      "sha256": "8830325f7fc7f5128b64930c49a9a3fd50b8678eb5ca36441d5a64b3e10a0d69"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/veil-terror-presentation.css",
+      "size": 262,
+      "sha256": "b070900d8a6e7fdd98dcf582ce8d6059463dc947a6b329a498ff55c070d704fb"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/veil-terror-presentation.js",
+      "size": 1421,
+      "sha256": "5b0603ec27113eb7bb44053c5acb2d163c880f11effdd4b9a08aba1ce6ac76fc"
+    },
+    {
+      "path": "Platform/UI/ui-core/modules/supernatural/witch-gauge-reference.png",
+      "size": 395195,
+      "sha256": "02e7abfa2771ad99c8200d6e6e260e2bb3497dede0cf9edd8ccc110d0a769cf7"
+    },
+    {
+      "path": "Platform/UI/widgets.js",
+      "size": 2376,
+      "sha256": "4b4a5b8aaa026aa2706e67fe916d4482163b394c47a6aaf9a629328626c10a2a"
+    },
+    {
+      "path": "SKSE/Plugins/AetheriusUIBridge.dll",
+      "size": 1112576,
+      "sha256": "c37e4f12271d97eb122421a5ddd663285e40ebde2b02c7e29071bef8862e8eaf"
+    },
+    {
+      "path": "SKSE/Plugins/AetheriusUIBridge.ini",
+      "size": 201,
+      "sha256": "281e3dcaf498d49842c0e355869125d8e8c926b7c4122f15cc39d92f8c0d17d3"
+    },
+    {
+      "path": "SKSE/Plugins/SkyrimPlatform.ini",
+      "size": 233,
+      "sha256": "0ee5a6f3344adcaab389f21dcb6dfd43e57cc1fcdc4777333745b2f1f5593211"
+    }
+  ]
+}

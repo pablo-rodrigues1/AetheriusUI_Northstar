@@ -1,0 +1,7 @@
+{
+  "papyrus_event": "AetheriusTween_properties",
+  "menuName": "PROPRIEDADES",
+  "icon": "aetherius_property",
+  "priority": 64,
+  "category": "bottom"
+}

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <path d="M 58.23 24.92 L 58.80 15.28 L 69.20 15.28 L 69.77 24.92 L 78.54 27.27 L 83.86 19.21 L 92.86 24.40 L 88.54 33.04 L 94.96 39.46 L 103.60 35.14 L 108.79 44.14 L 100.73 49.46 L 103.08 58.23 L 112.72 58.80 L 112.72 69.20 L 103.08 69.77 L 100.73 78.54 L 108.79 83.86 L 103.60 92.86 L 94.96 88.54 L 88.54 94.96 L 92.86 103.60 L 83.86 108.79 L 78.54 100.73 L 69.77 103.08 L 69.20 112.72 L 58.80 112.72 L 58.23 103.08 L 49.46 100.73 L 44.14 108.79 L 35.14 103.60 L 39.46 94.96 L 33.04 88.54 L 24.40 92.86 L 19.21 83.86 L 27.27 78.54 L 24.92 69.77 L 15.28 69.20 L 15.28 58.80 L 24.92 58.23 L 27.27 49.46 L 19.21 44.14 L 24.40 35.14 L 33.04 39.46 L 39.46 33.04 L 35.14 24.40 L 44.14 19.21 L 49.46 27.27 Z" fill="url(#goldWarm)" stroke="#231a10" stroke-width="2.2" stroke-linejoin="round"/>
+    <circle cx="64" cy="64" r="36.5" fill="none" stroke="#f5e3ba" stroke-width="1.1" opacity="0.6"/>
+    <!-- Recessed interior void -->
+    <circle cx="64" cy="64" r="30.5" fill="#18120c" stroke="#231a10" stroke-width="2"/>
+    <line x1="78.0" y1="64.0" x2="96.0" y2="64.0" stroke="#231a10" stroke-width="9"/><line x1="78.0" y1="64.0" x2="96.0" y2="64.0" stroke="url(#goldFill)" stroke-width="5.6"/><line x1="71.0" y1="76.1" x2="80.0" y2="91.7" stroke="#231a10" stroke-width="9"/><line x1="71.0" y1="76.1" x2="80.0" y2="91.7" stroke="url(#goldFill)" stroke-width="5.6"/><line x1="57.0" y1="76.1" x2="48.0" y2="91.7" stroke="#231a10" stroke-width="9"/><line x1="57.0" y1="76.1" x2="48.0" y2="91.7" stroke="url(#goldFill)" stroke-width="5.6"/><line x1="50.0" y1="64.0" x2="32.0" y2="64.0" stroke="#231a10" stroke-width="9"/><line x1="50.0" y1="64.0" x2="32.0" y2="64.0" stroke="url(#goldFill)" stroke-width="5.6"/><line x1="57.0" y1="51.9" x2="48.0" y2="36.3" stroke="#231a10" stroke-width="9"/><line x1="57.0" y1="51.9" x2="48.0" y2="36.3" stroke="url(#goldFill)" stroke-width="5.6"/><line x1="71.0" y1="51.9" x2="80.0" y2="36.3" stroke="#231a10" stroke-width="9"/><line x1="71.0" y1="51.9" x2="80.0" y2="36.3" stroke="url(#goldFill)" stroke-width="5.6"/>
+    <circle cx="93.9" cy="81.2" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/><circle cx="64.0" cy="98.5" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/><circle cx="34.1" cy="81.3" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/><circle cx="34.1" cy="46.8" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/><circle cx="64.0" cy="29.5" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/><circle cx="93.9" cy="46.8" r="2.2" fill="#f0dcaf" stroke="#231a10" stroke-width="1.1"/>
+    <!-- Central hub & square dwemer axle bore -->
+    <circle cx="64" cy="64" r="16" fill="url(#goldWarm)" stroke="#231a10" stroke-width="2.1"/>
+    <circle cx="64" cy="64" r="12" fill="none" stroke="#6c502b" stroke-width="1.2"/>
+    <polygon points="64,56 72,64 64,72 56,64" fill="#18120c" stroke="#231a10" stroke-width="1.6"/>
+  </g>
+
+</svg>

@@ -1,0 +1,181 @@
+diff --git a/server/gameplay/professions/integration/ui/modules/professions/professions-module.js b/server/gameplay/professions/integration/ui/modules/professions/professions-module.js
+--- a/server/gameplay/professions/integration/ui/modules/professions/professions-module.js
++++ b/server/gameplay/professions/integration/ui/modules/professions/professions-module.js
+@@ -259,7 +259,6 @@
+   const tierRoman = ['I', 'II', 'III', 'IV', 'V'];
+   const tierOf = recipe => tierRoman[Math.max(0, workshopRankIds.indexOf(recipeRank(recipe)))];
+   // L: free in every Aetherius system (artifacts/research/2026-11-22-hotkeys-census.md) and unbound in vanilla Skyrim. V is push-to-talk.
+-  const PREVIEW_KEY = { code: 'KeyL', label: 'L' };
+ 
+   const workshopMeta = {
+     blacksmith: {
+@@ -388,63 +387,8 @@
+     container.classList.add('aetherius-professions', 'craft-workshop', 'ws');
+     container.addEventListener('input', onSearch);
+ 
+-    // Visualizar Item: hides the bench and shows the selected output in 3D on the left, through the inventory's native preview.
+-    let lastArgs = null;
+-    let previewing = false;
+-    let previewer = null;
+-    const shell = typeof document !== 'undefined' ? document.getElementById?.('aetherius-shell') : null;
+-    const typing = target => target?.matches?.('input, textarea, [contenteditable="true"]');
+-
+-    function openPreview() {
+-      const recipe = lastArgs?.recipe;
+-      if (!recipe || previewing) return;
+-      previewing = true;
+-      const [, categoryLabel] = recipeCategory(professionId, recipe);
+-      const Controller = window.AetheriusInventoryPreviewController;
+-      const ready = typeof Controller === 'function';
+-      container.classList.add('is-previewing');
+-      shell?.classList.add('is-professions-preview');
+-      container.innerHTML = `<div class="ws-preview-stage" data-ws-preview>
+-        <div class="ws-preview-area" data-preview-area><span class="ws-preview-status" data-preview-status>${ready ? 'Carregando modelo…' : 'A prévia 3D não está disponível neste cliente.'}</span></div>
+-        <aside class="ws-preview-caption"><span class="ws-kicker">VISUALIZAR ITEM</span><strong>${esc(materialNames[recipe.output?.editorId] || recipe.output?.name || recipe.name)}</strong>
+-          <small>${esc(categoryLabel)} · TIER ${tierOf(recipe)}</small><p>Arraste para girar · role para aproximar</p>
+-          <button type="button" data-action="close-preview">Voltar à bancada<kbd>${PREVIEW_KEY.label}</kbd></button></aside></div>`;
+-      if (!ready) return;
+-      // The token is asked for on demand (workshopPreviewToken) so bench snapshots stay under the router payload limit.
+-      const mount = token => {
+-        if (!previewing || lastArgs?.recipe?.id !== recipe.id) return;
+-        const area = container.querySelector('[data-preview-area]');
+-        if (!token) { const status = area?.querySelector('[data-preview-status]'); if (status) status.textContent = 'A prévia 3D não está disponível para este item.'; return; }
+-        previewer = previewer || new Controller();
+-        previewer.mount(area, token);
+-      };
+-      if (recipe.previewToken || !options.fetchPreviewToken) { mount(recipe.previewToken || null); return; }
+-      Promise.resolve(options.fetchPreviewToken(recipe.id)).then(result => mount(result?.ok ? result.previewToken : null), () => mount(null));
+-    }
+-
+-    function closePreview() {
+-      if (!previewing) return;
+-      previewing = false;
+-      previewer?.hide();
+-      container.classList.remove('is-previewing');
+-      shell?.classList.remove('is-professions-preview');
+-      if (lastArgs) api.render(lastArgs);
+-    }
+-
+     const api = {
+-      get previewing() { return previewing; },
+-      onKey(event) {
+-        if (typing(event.target) || event.repeat) return false;
+-        if (event.code !== PREVIEW_KEY.code && !(previewing && event.code === 'Escape')) return false;
+-        event.preventDefault?.();
+-        if (previewing) closePreview(); else openPreview();
+-        return true;
+-      },
+       onFilterClick(event) {
+-        const previewAction = event.target.closest('[data-action]')?.dataset.action;
+-        if (previewAction === 'preview-item') { openPreview(); return true; }
+-        if (previewAction === 'close-preview') { closePreview(); return true; }
+-        if (previewing) return true;
+         const button = event.target.closest('[data-workshop-filter]');
+         if (!button || !container.contains(button)) return false;
+         filter = button.dataset.workshopFilter;
+@@ -456,17 +400,12 @@
+       },
+       dispose() {
+         container.removeEventListener('input', onSearch);
+-        previewer?.dispose?.();
+-        shell?.classList.remove('is-professions-preview');
+       },
+       /**
+        * stageIndex: current step (-1 idle, stages.length when ready). stages: [[id, label]].
+        * process: minigame markup (kept as is). action: primary button markup. secondary: extra buttons.
+        */
+       render(args) {
+-        lastArgs = args;
+-        // The bench stays hidden while the item is on display; the latest state is drawn on return.
+-        if (previewing) return;
+         const { view, recipes, recipe, busy, message, project, stages = null, stageIndex = -1, process = '', art, action = '', secondary = '', caption = '' } = args;
+         const rank = view?.profession?.rank;
+         const rankIndex = workshopRankIds.indexOf(rank);
+@@ -509,7 +448,9 @@
+             <strong class="${owned === null ? '' : owned >= required ? 'recipe-ready' : 'recipe-missing'}">${owned === null ? `× ${required}` : `${owned} / ${required}`}</strong></li>`;
+         }).join('');
+         const tools = meta.tools.map(([file, name]) => `<li><span class="ws-icon-box is-small">${artImg(file, 'ws-icon')}</span><span class="ws-req-name">${esc(name)}</span><span class="ws-check" aria-label="Disponível na bancada">✓</span></li>`).join('');
+-        const prep = meta.prep && (!recipe || stages) ? `<h4>${esc(meta.prep[0])}</h4><ul class="ws-req-list"><li><span class="ws-icon-box is-small">${artImg(meta.prep[1], 'ws-icon')}</span><span class="ws-req-name">${esc(meta.prep[2])}</span><strong>× ${meta.prep[3]}</strong></li></ul>` : '';
++        const prepInfo = recipe?.preparation;
++        const prepOwned = Number.isSafeInteger(prepInfo?.owned) ? prepInfo.owned : null;
++        const prep = meta.prep && (!recipe || stages) ? `<h4>${esc(meta.prep[0])}</h4><ul class="ws-req-list"><li><span class="ws-icon-box is-small">${artImg(meta.prep[1], 'ws-icon')}</span><span class="ws-req-name">${esc(meta.prep[2])}${prepInfo?.exempt ? ' (não exigido nesta receita)' : ''}</span><strong class="${prepOwned === null || prepInfo?.exempt ? '' : prepOwned >= prepInfo.count ? 'recipe-ready' : 'recipe-missing'}">${prepOwned === null ? `× ${meta.prep[3]}` : `${prepOwned} / ${prepInfo.count}`}</strong></li></ul>` : '';
+         const [, categoryLabel] = recipe ? recipeCategory(professionId, recipe) : [null, ''];
+         const outputName = materialNames[recipe?.output?.editorId] || recipe?.output?.name || recipe?.name;
+         const current = stages && stageIndex >= 0 && stageIndex < stages.length ? stages[stageIndex] : stages && stageIndex < 0 ? stages[0] : null;
+@@ -521,7 +462,7 @@
+         const stageArtFile = art && (meta.stages[art] || meta.stages[stages?.[0]?.[0]]);
+         const stageHeading = stageIndex >= (stages?.length ?? 1) ? 'Peça pronta' : current ? `${stageNumber}. ${current[1]}` : 'Preparar os materiais';
+         const stageText = stageIndex >= (stages?.length ?? 1) ? '' : current ? meta.stageText[current[0]] || '' : '';
+-        const previewButton = recipe ? `<button type="button" class="ws-preview" data-action="preview-item" aria-keyshortcuts="${PREVIEW_KEY.label}"><svg viewBox="0 0 20 14" aria-hidden="true"><path d="M1 7C3.6 2.6 6.6 1 10 1s6.4 1.6 9 6c-2.6 4.4-5.6 6-9 6S3.6 11.4 1 7Z"/><circle cx="10" cy="7" r="2.6"/></svg>Visualizar Item<kbd>${PREVIEW_KEY.label}</kbd></button>` : '';
++        const previewButton = '';
+         container.innerHTML = `<header class="ws-header">
+           <span class="ws-emblem">${emblemFrame}${artImg(meta.emblem, 'ws-emblem-glyph')}</span>
+           <div class="ws-heading"><span class="ws-kicker">${esc(label.toUpperCase())}</span><h2>${esc(meta.title)}</h2><p>${esc(meta.subtitle)}</p></div>
+@@ -633,9 +574,7 @@
+     const profile = precisionProfiles[professionId];
+     const usesCraftingApi = profile.api.snapshot === 'craftingWorkshopSnapshot';
+     const withProfession = payload => usesCraftingApi ? { profession: professionId, ...payload } : payload;
+-    const layout = createWorkshopLayout(container, professionId, {
+-      fetchPreviewToken: recipeId => context.request('professions', 'workshopPreviewToken', { profession: professionId, recipeId })
+-    });
++    const layout = createWorkshopLayout(container, professionId, {});
+     let view = null;
+     let busy = false;
+     let message = '';
+@@ -882,7 +821,7 @@
+         const result = await context.request('professions', name, withProfession(payload));
+         // A rejected trace still returns the server's retry state; keep it so the next attempt is correct.
+         if (!result?.ok && result?.workflow) updateWorkflow(result.workflow);
+-        if (!result?.ok) throw Object.assign(new Error(result?.message || ''), { code: result?.code });
++        if (!result?.ok) throw Object.assign(new Error(result?.message || result?.error?.message || result?.code || result?.error?.code || ''), { code: result?.code || result?.error?.code });
+         message = result.message || 'Etapa registrada pelo servidor.';
+         updateWorkflow(result.workflow);
+         if (payload.action === 'mold' && result.workflow?.stage === traceStage) await pullSnapshot();
+@@ -1096,7 +1035,7 @@
+     }
+ 
+     function onWorkshopClick(event) {
+-      if (layout.onFilterClick(event)) { if (layout.previewing) cancelLeather(); return; }
++      if (layout.onFilterClick(event)) return;
+       const selected = event.target.closest('[data-select-recipe]');
+       if (selected && container.contains(selected)) {
+         selectedRecipeId = selected.dataset.selectRecipe; render(); return;
+@@ -1159,8 +1098,6 @@
+     window.addEventListener?.('blur', cancelLeather);
+     function handleFinishKey(event) {
+       if (disposed) return;
+-      if (layout.onKey(event)) { cancelLeather(); return; }
+-      if (layout.previewing) return;
+       if (event.code !== 'Space' || view?.workflow?.stage !== finishStage || view.workflow.challenge?.kind !== 'finish-timing' || event.defaultPrevented
+         || event.target?.matches?.('input, textarea, [contenteditable="true"]')) return;
+       event.preventDefault();
+@@ -1191,9 +1128,7 @@
+ 
+   function mountForgeWorkshop(container, context, professionId) {
+     const profile = forgeProfiles[professionId];
+-    const layout = createWorkshopLayout(container, professionId, {
+-      fetchPreviewToken: recipeId => context.request('professions', 'workshopPreviewToken', { profession: professionId, recipeId })
+-    });
++    const layout = createWorkshopLayout(container, professionId, {});
+     let view = null;
+     let selectedRecipeId = null;
+     let busy = false;
+@@ -1632,7 +1567,7 @@
+     }
+ 
+     function onWorkshopClick(event) {
+-      if (layout.onFilterClick(event)) { if (layout.previewing) cancelForgePointer(); return; }
++      if (layout.onFilterClick(event)) return;
+       if (event.target.closest('[data-forge-bellows]')) { forgePumpBellows(); return; }
+       if (event.target.closest('[data-season-serve]') && forgeGame?.entries.length && !forgeGame.sent) { forgeGame.sent = true; void interactWithForge('season'); return; }
+       if (event.target.closest('[data-season-reset]') && forgeGame && !forgeGame.sent) { forgeGame.entries = []; forgeGame.start = 0; message = ''; render(); return; }
+@@ -1657,8 +1592,6 @@
+     const releaseFire = () => setFire(false);
+     const heatKey = event => {
+       if (disposed) return;
+-      if (event.type === 'keydown' && layout.onKey(event)) { cancelForgePointer(); return; }
+-      if (layout.previewing) return;
+       if (event.code === 'Space' && event.type === 'keydown' && forgeGame?.c.kind === 'forge-bellows' && !event.repeat
+         && !event.target?.matches?.('input, textarea, [contenteditable="true"]')) {
+         event.preventDefault();
+

@@ -1,0 +1,160 @@
+diff --git a/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json b/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json
+--- a/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json
++++ b/server/gameplay/professions/config/catalogo-itens/Ferreiro_Mestre.json
+@@ -19,11 +19,11 @@
+     "note": "Itens listados e prontos; o runtime só os libera quando o dev retirar a profissão da lista."
+   },
+   "counts": {
+-    "total": 165,
+-    "enabled": 157,
++    "total": 167,
++    "enabled": 159,
+     "disabled": 8,
+     "withVanillaRecipe": 105,
+-    "withoutVanillaRecipe": 60
++    "withoutVanillaRecipe": 62
+   },
+   "recipes": [
+     {
+@@ -11599,6 +11599,140 @@
+         "value": 395,
+         "damage": 10
+       }
++    },
++    {
++      "recipeId": "blacksmith.tool.dlc2-ancient-nord-pickaxe",
++      "profession": "blacksmith",
++      "displayName": "Picareta Nórdica Ancestral",
++      "itemKind": "tool",
++      "slot": "pickaxe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Dragonborn.esm|0398E6",
++        "editorId": "DLC2AncientNordPickaxe",
++        "type": "Weapon",
++        "count": 1
++      },
++      "requiredRank": "master",
++      "catalogTag": "blacksmith.tool",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Lingote de Ferro",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|05AD9D",
++          "editorId": "IngotEbony",
++          "name": "Lingote de Ébano",
++          "count": 3,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-dev-29-11: 2 lingotes de ferro + 1 lenha + 3 lingotes de ébano",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-PICARETA-NORDICA-MESTRE",
++        "criterion": null,
++        "rationale": "Decisão do dev (29/11): a picareta nórdica é receita apenas do Ferreiro Mestre (sai do Ferreiro Novato e do Artífice).",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": "weapons armor clothing & clutter fixes.esp",
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
++        "alternateRecipes": []
++      },
++      "stats": {
++        "value": 500,
++        "damage": 5
++      }
++    },
++    {
++      "recipeId": "blacksmith.tool.dlc2-rr03-nord-pickaxe",
++      "profession": "blacksmith",
++      "displayName": "Picareta Nórdica Ancestral",
++      "itemKind": "tool",
++      "slot": "pickaxe",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Dragonborn.esm|0206F2",
++        "editorId": "DLC2RR03NordPickaxe",
++        "type": "Weapon",
++        "count": 1
++      },
++      "requiredRank": "master",
++      "catalogTag": "blacksmith.tool",
++      "station": {
++        "stableFormKey": "Skyrim.esm|088105",
++        "editorId": "CraftingSmithingForge"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|05ACE4",
++          "editorId": "IngotIron",
++          "name": "Lingote de Ferro",
++          "count": 2,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|06F993",
++          "editorId": "Firewood01",
++          "name": "Lenha",
++          "count": 1,
++          "preservationEligible": true
++        },
++        {
++          "itemKey": "Skyrim.esm|05AD9D",
++          "editorId": "IngotEbony",
++          "name": "Lingote de Ébano",
++          "count": 3,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-dev-29-11: 2 lingotes de ferro + 1 lenha + 3 lingotes de ébano",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-PICARETA-NORDICA-MESTRE",
++        "criterion": null,
++        "rationale": "Decisão do dev (29/11): a picareta nórdica é receita apenas do Ferreiro Mestre (sai do Ferreiro Novato e do Artífice).",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": "weapons armor clothing & clutter fixes.esp",
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
++        "alternateRecipes": []
++      },
++      "stats": {
++        "value": 500,
++        "damage": 5
++      }
+     }
+   ]
+ }
+

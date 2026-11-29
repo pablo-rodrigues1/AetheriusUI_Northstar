@@ -1,0 +1,51 @@
+diff --git a/client/src/services/services/aetheriusUiService.ts b/client/src/services/services/aetheriusUiService.ts
+--- a/client/src/services/services/aetheriusUiService.ts
++++ b/client/src/services/services/aetheriusUiService.ts
+@@ -336,7 +336,9 @@ export class AetheriusUiService extends ClientListener {
+         }
+         // Forja e curtume tocam a animação vanilla da bancada enquanto a oficina estiver aberta.
+         if (content.pose === "forge" || content.pose === "tanning") this.startAlchemyPose(content.pose);
+-        this.sendToView({ type: "professionWorkshop", profession: content.profession });
++        // Northstar: recipeId vem do menu de criação nativo (ProfessionNativeService).
++        const recipeId = typeof content.recipeId === "string" && content.recipeId.length <= 160 ? content.recipeId : undefined;
++        this.sendToView({ type: "professionWorkshop", profession: content.profession, ...(recipeId ? { recipeId } : {}) });
+       }
+       return;
+     }
+@@ -553,7 +555,7 @@ export class AetheriusUiService extends ClientListener {
+         this.sp.Game.disablePlayerControls(true, true, false, false, false, true, true, false, 0);
+       }
+ 
+-      const uiOpen = this.coreFocused || this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu");
++      const uiOpen = this.coreFocused || (this.sp.storage.aetheriusUiFocused === true);
+       if (!uiOpen) {
+         this.researchSessionUiSeenClosed = true;
+       }
+@@ -638,7 +640,7 @@ export class AetheriusUiService extends ClientListener {
+ 
+   private updateResearchBlip() {
+     try {
+-      if (!this.sessionId || this.coreFocused || this.researchSession || this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu") || this.sp.Utility.isInMenuMode() || !this.controller.lookupListener(NetworkingService).isConnected()) {
++      if (!this.sessionId || this.coreFocused || this.researchSession || (this.sp.storage.aetheriusUiFocused === true) || this.sp.Utility.isInMenuMode() || !this.controller.lookupListener(NetworkingService).isConnected()) {
+         this.destroyResearchBlip();
+         return;
+       }
+@@ -981,7 +983,7 @@ export class AetheriusUiService extends ClientListener {
+         this.alchemyExiting = false;
+         this.alchemyExitStopAt = 0;
+       } else {
+-        const uiOpen = this.coreFocused || this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu");
++        const uiOpen = this.coreFocused || (this.sp.storage.aetheriusUiFocused === true);
+         if (uiOpen) {
+           this.alchemyExitStopAt = Math.max(this.alchemyExitStopAt, now + 450);
+         } else {
+@@ -1029,7 +1031,7 @@ export class AetheriusUiService extends ClientListener {
+       } else if (this.workshopPose.alchemy && (!this.alchemyPendingAnim || this.alchemyTableSoundNextAt > 0)) {
+         this.advanceAlchemySoundCycle("table", now);
+       }
+-      const focusMenu = this.sp.Ui.isMenuOpen("MeridianUI_FocusMenu");
++      const focusMenu = (this.sp.storage.aetheriusUiFocused === true);
+       if (this.coreFocused || focusMenu) {
+         this.alchemyFocusSeen = true;
+         this.alchemyFocusLostSince = 0;
+

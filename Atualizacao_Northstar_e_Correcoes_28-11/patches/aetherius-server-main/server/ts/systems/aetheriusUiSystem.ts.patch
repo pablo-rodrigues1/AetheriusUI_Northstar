@@ -1,0 +1,13 @@
+diff --git a/server/ts/systems/aetheriusUiSystem.ts b/server/ts/systems/aetheriusUiSystem.ts
+--- a/server/ts/systems/aetheriusUiSystem.ts
++++ b/server/ts/systems/aetheriusUiSystem.ts
+@@ -122,7 +122,7 @@ export class AetheriusUiSystem implements System {
+     const professionsUiEnabled = process.env.AETHERIUS_PROFESSIONS_UI === "true";
+     if (!professionsUiEnabled) this.unavailableReasons.set("professions", "Profissões em reformulação.");
+     if (professionsUiEnabled) this.registerExternalModule("professions", router => {
+-      const actions = ["snapshot", "select", "change", "staffSetCareerStatus", "staffRefreshProgression", "tannerWorkshopSnapshot", "tannerWorkshopBegin", "tannerWorkshopAdvance", "tannerWorkshopInput", "tannerWorkshopCraft", "craftingWorkshopSnapshot", "craftingWorkshopBegin", "craftingWorkshopAdvance", "craftingWorkshopInput", "craftingWorkshopCraft", "forgeWorkshopAction", "workshopPreviewToken"];
++      const actions = ["snapshot", "select", "change", "staffSetCareerStatus", "staffRefreshProgression", "tannerWorkshopSnapshot", "tannerWorkshopBegin", "tannerWorkshopAdvance", "tannerWorkshopInput", "tannerWorkshopCraft", "craftingWorkshopSnapshot", "craftingWorkshopBegin", "craftingWorkshopAdvance", "craftingWorkshopInput", "craftingWorkshopCraft", "forgeWorkshopAction"];
+       const disposers = actions.map(action => router.register("professions", action, (context, payload) => {
+         const professions = (globalThis as any).aetheriusProfessionsBridge;
+         return professions?.request(context, action, payload) ?? { ok: false, code: "PROFESSIONS_NOT_READY" };
+

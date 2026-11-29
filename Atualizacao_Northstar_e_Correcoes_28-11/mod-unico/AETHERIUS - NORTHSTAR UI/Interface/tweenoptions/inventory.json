@@ -1,0 +1,7 @@
+{
+ "skseName": "InventoryMenu",
+ "menuName": "ITENS",
+ "icon": "inventory",
+ "priority": 10,
+ "category": "left"
+}

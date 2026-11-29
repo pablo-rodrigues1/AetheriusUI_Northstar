@@ -1,0 +1,40 @@
+diff --git a/client/src/services/services/uiSoundService.ts b/client/src/services/services/uiSoundService.ts
+--- a/client/src/services/services/uiSoundService.ts
++++ b/client/src/services/services/uiSoundService.ts
+@@ -6,7 +6,7 @@ import { UI_SOUND_SCRIPT } from "./uiSoundScript";
+ // Aetherius (pedido do Meleky, 19/11/2026): sons nas telas próprias, só com sons do Skyrim.
+ // As páginas (ui-core/frontend/ui-sounds.js) avisam o clique/hover e o cliente toca o SOUN.
+ // Só local: nada vai ao servidor.
+-//  - UI Meridian: envelope "presentation/sound" sem sessionId pelo aetheriusUiSend; o
++//  - UI CEF: envelope "presentation/sound" sem sessionId pelo aetheriusUiSend; o
+ //    AetheriusUiService descarta (sem sessão não repassa) e este serviço toca. Também:
+ //    abrir/fechar a UI (FocusState) e abrir o inventário (presentation/inventory).
+ //  - Navegador do SkyMP (chat, login, painel da Staff, residências): o script é injetado aqui
+@@ -44,7 +44,7 @@ const BROWSER_MESSAGE = "aetherius-ui:som";
+ // pequena pergunta se ele está instalado; só a página recarregada pede o script de novo.
+ const INSTALL_MESSAGE = "aetherius-ui:som-instalar";
+ const PROBE_SCRIPT = "window.__aetheriusUiSounds||(window.skyrimPlatform&&typeof window.skyrimPlatform.sendMessage==='function'&&window.skyrimPlatform.sendMessage('" + INSTALL_MESSAGE + "'))";
+-// A AetheriusUIBridge toca os sons da UI Meridian no motor; ela precisa saber das opções.
++// A AetheriusUIBridge toca os sons da UI CEF no motor; ela precisa saber das opções.
+ const PREFS_EVENT = "AetheriusUI.SoundPrefs";
+ const PREFS_INTERVAL_MS = 30000;
+ const MAX_RAW_BYTES = 1024;
+@@ -57,7 +57,7 @@ export function isPageKind(kind: unknown): kind is string {
+   return typeof kind === "string" && PAGE_KINDS.indexOf(kind) >= 0;
+ }
+ 
+-// Lê o envelope cru da UI Meridian. Devolve o som a tocar ou null.
++// Lê o envelope cru da UI CEF. Devolve o som a tocar ou null.
+ export function soundFromEnvelope(raw: unknown): string | null {
+   if (typeof raw !== "string" || raw.length > MAX_RAW_BYTES || raw.indexOf('"presentation"') < 0) return null;
+   let parsed: any;
+@@ -82,7 +82,7 @@ export class UiSoundService extends ClientListener {
+     const settings = this.settings();
+     this.hover = settings?.["aetherius-ui-sounds-hover"] !== false;
+     this.enabled = settings?.["aetherius-ui-sounds"] !== false;
+-    // As preferências vão à bridge mesmo com os sons desligados (é ela que toca os da UI Meridian).
++    // As preferências vão à bridge mesmo com os sons desligados (é ela que toca os da UI CEF).
+     this.controller.on("update", () => this.onUpdate());
+     if (!this.enabled) {
+       logTrace(this, "sons das telas desligados (aetherius-ui-sounds = false)");
+

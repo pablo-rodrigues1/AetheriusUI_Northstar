@@ -1,0 +1,1200 @@
+diff --git a/src/CMakeLists.txt b/src/CMakeLists.txt
+index d857150..5e4fbf0 100644
+--- a/src/CMakeLists.txt
++++ b/src/CMakeLists.txt
+@@ -57,7 +57,6 @@ if("${CMAKE_CXX_COMPILER_ID}" STREQUAL "MSVC")
+ 			"/utf-8"	# Set Source and Executable character sets to UTF-8
+ 			"/Zi"	# Debug Information Format
+ 
+-			"/await"
+ 
+ 			"/permissive-"	# Standards conformance
+ 			"/Zc:preprocessor"	# Enable preprocessor conformance mode
+diff --git a/src/PCH.h b/src/PCH.h
+index f8f5d4c..1ef53ac 100644
+--- a/src/PCH.h
++++ b/src/PCH.h
+@@ -1,6 +1,10 @@
+ 
+ #pragma once
+ #define IMGUI_DEFINE_MATH_OPERATORS
++#ifndef NOMINMAX
++# define NOMINMAX
++#endif
++#include <coroutine>
+ 
+ #pragma warning(push)
+ #include <RE/Skyrim.h>
+diff --git a/src/bin/Animation/TimeInterpolator/TimeFloatInterpolator.cpp b/src/bin/Animation/TimeInterpolator/TimeFloatInterpolator.cpp
+index ea040db..f1adf9e 100644
+--- a/src/bin/Animation/TimeInterpolator/TimeFloatInterpolator.cpp
++++ b/src/bin/Animation/TimeInterpolator/TimeFloatInterpolator.cpp
+@@ -39,7 +39,7 @@ bool TimeFloatInterpolator::Update(double dt)
+ {
+ 	if (elapsedTime < duration) {
+ 		elapsedTime += dt;
+-		float t = min(elapsedTime / duration, 1.0f);
++		const auto t = static_cast<float>(std::min(elapsedTime / duration, 1.0));
+ 		value = value + (target - value) * t;
+ 		if (elapsedTime >= duration) { // we're done
+ 			for (auto& callback : this->_callbacks) {
+diff --git a/src/bin/Hooks.cpp b/src/bin/Hooks.cpp
+index 15b0714..e21b131 100644
+--- a/src/bin/Hooks.cpp
++++ b/src/bin/Hooks.cpp
+@@ -1,3 +1,4 @@
++#include "Wheeler/Wheeler.h"
+ #include "Hooks.h"
+ #include "Utilities/UniqueIDHandler.h"
+ #include "bin/UserInput/Input.h"
+@@ -186,6 +187,7 @@ namespace Hooks
+ 	private:
+ 		static void DispatchInputEvent(RE::BSTEventSource<RE::InputEvent*>* a_dispatcher, RE::InputEvent** a_evns)
+ 		{
++			Wheeler::SyncSession();
+ 			if (!a_evns) {
+ 				_DispatchInputEvent(a_dispatcher, a_evns);
+ 				return;
+diff --git a/src/bin/Serialization/SerializationEntry.cpp b/src/bin/Serialization/SerializationEntry.cpp
+deleted file mode 100644
+index 87fec6c..0000000
+--- a/src/bin/Serialization/SerializationEntry.cpp
++++ /dev/null
+@@ -1,153 +0,0 @@
+-#include "nlohmann/json.hpp"
+-
+-#include "SerializationEntry.h"
+-#include "bin/Wheeler/Wheeler.h"
+-
+-namespace Serial
+-{
+-	template <typename T>
+-	bool Write(SKSE::SerializationInterface* a_interface, const T& data)
+-	{
+-		return a_interface->WriteRecordData(&data, sizeof(T));
+-	}
+-
+-	template <>
+-	bool Write(SKSE::SerializationInterface* a_interface, const std::string& data)
+-	{
+-		const std::size_t size = data.length();
+-		return a_interface->WriteRecordData(size) && a_interface->WriteRecordData(data.data(), static_cast<std::uint32_t>(size));
+-	}
+-
+-	template <typename T>
+-	bool Read(SKSE::SerializationInterface* a_interface, T& result)
+-	{
+-		return a_interface->ReadRecordData(&result, sizeof(T));
+-	}
+-
+-	template <>
+-	bool Read(SKSE::SerializationInterface* a_interface, std::string& result)
+-	{
+-		std::size_t size = 0;
+-		if (!a_interface->ReadRecordData(size)) {
+-			return false;
+-		}
+-		if (size > 0) {
+-			result.resize(size);
+-			if (!a_interface->ReadRecordData(result.data(), static_cast<std::uint32_t>(size))) {
+-				return false;
+-			}
+-		} else {
+-			result = "";
+-		}
+-		return true;
+-	}
+-}
+-void SerializationEntry::BindSerializationCallbacks(const SKSE::SerializationInterface* a_in)
+-{
+-	a_in->SetLoadCallback(SerializationEntry::Load);
+-	a_in->SetSaveCallback(SerializationEntry::Save);
+-	a_in->SetRevertCallback(SerializationEntry::Revert);
+-}
+-void SerializationEntry::Save(SKSE::SerializationInterface* a_intfc)
+-{
+-	INFO("Serializing wheel into save...");
+-	if (!a_intfc->OpenRecord(WHEELER_JSON_STRING_TYPE, SERIALIZER_VERSION)) {
+-		INFO("Failed to open record");
+-		return;
+-	}
+-	nlohmann::json j_wheeler;
+-	Wheeler::SerializeIntoJsonObj(j_wheeler);
+-	
+-	std::string writeBuffer = j_wheeler.dump();
+-	INFO("Serializing following record: {}", writeBuffer);
+-	
+-	Serial::Write(a_intfc, writeBuffer);
+-
+-}
+-
+-void SerializationEntry::Load(SKSE::SerializationInterface* a_intfc)
+-{
+-	std::uint32_t type, version, length;
+-	if (!a_intfc->GetNextRecordInfo(type, version, length)) {
+-		INFO("Failed to obtain record, abort loading");
+-		return;
+-	}
+-	if (type != WHEELER_JSON_STRING_TYPE) {
+-		INFO("Load: wrong type, abort loading");
+-		return;
+-	}
+-	if (version != SERIALIZER_VERSION) {
+-		INFO("Load: wrong version, abort loading");
+-		return;
+-	}
+-	std::string readBuffer;
+-
+-	Serial::Read(a_intfc, readBuffer);
+-	INFO("Read str: {}", readBuffer);
+-	try {
+-		nlohmann::json j_wheeler = nlohmann::json::parse(readBuffer);
+-		Wheeler::Clear();
+-		Wheeler::SerializeFromJsonObj(j_wheeler, a_intfc);
+-	} catch (const std::exception& e) {
+-		INFO("Failed to parse json: {}", e.what());
+-		return;
+-	}
+-
+-
+-}
+-
+-void SerializationEntry::Revert(SKSE::SerializationInterface* a_intfc)
+-{
+-	Wheeler::Clear();
+-}
+-
+-// serialization example:
+-/**
+-
+-"activeWheel" : 0,
+-"wheels" :
+-[
+-	{
+-		"entries":
+-		[
+-			{
+-				"selectedItem" ： 3
+-				"items:
+-				[
+-					{
+-						"type": "WheelItemWeapon",
+-						"formID": 1234(uint),
+-						"uniqueID": 5(uint)							
+-					},
+-					{
+-						"type": "WheelItemArmor",
+-						"formID": 1324(uint),
+-						"uniqueID": 6(uint)
+-					},
+-					{
+-						"type": "WheelItemSpell",
+-						"formID": 1234(uint),
+-					}
+-				]
+-			},
+-			{
+-				"items:
+-				[
+-				]
+-			},
+-		]
+-	},
+-	{
+-		"entries":
+-		[
+-			{
+-				"items:
+-				[
+-				]
+-			},
+-		]
+-	},
+-]
+-	
+-
+-*/
+diff --git a/src/bin/Serialization/SerializationEntry.h b/src/bin/Serialization/SerializationEntry.h
+deleted file mode 100644
+index f573dcb..0000000
+--- a/src/bin/Serialization/SerializationEntry.h
++++ /dev/null
+@@ -1,23 +0,0 @@
+-#pragma once
+-constexpr std::uint32_t WHEELER_SERIALIZATION_ID = 'WHLR';
+-constexpr std::uint32_t WHEELER_JSON_STRING_TYPE = 'WJSN';
+-constexpr std::uint32_t SERIALIZER_VERSION = 2;
+-/// <summary>
+-/// Handles serialization interface callbacks. This class does not turn current datastructure into serialized data,
+-///  but rather serves as a caller to Wheeler::SerializeIntoJsonObj and Wheeler::SerializeFromJsonObj, which does 
+-/// further calls that traverse the data hierarchy to serialize and de-serialize.
+-/// For serialization, the result for serialization traversal is then dumped as a string by this class, and then written into the save file.
+-/// For de-serialization, we traverse the hierarchy the same way and build data structure.
+-/// </summary>
+-class SerializationEntry
+-{
+-
+-public:
+-	// Set up serialization
+-	static void BindSerializationCallbacks(const SKSE::SerializationInterface* a_in);
+-
+-protected:
+-	static void Save(SKSE::SerializationInterface* a_intfc);
+-	static void Load(SKSE::SerializationInterface* a_intfc);
+-	static void Revert(SKSE::SerializationInterface* a_intfc);
+-};
+diff --git a/src/bin/UserInput/Input.h b/src/bin/UserInput/Input.h
+index 35d058d..8ddbb85 100644
+--- a/src/bin/UserInput/Input.h
++++ b/src/bin/UserInput/Input.h
+@@ -22,7 +22,6 @@ public:
+ 		"Inventory",
+ 		"Stats",
+ 		"Map",
+-		"Tween Menu",
+ 		"Quick Inventory",
+ 		"Quick Magic",
+ 		"Quick Stats",
+diff --git a/src/bin/Wheeler/Wheel.cpp b/src/bin/Wheeler/Wheel.cpp
+index 77cd2ab..08ca209 100644
+--- a/src/bin/Wheeler/Wheel.cpp
++++ b/src/bin/Wheeler/Wheel.cpp
+@@ -141,7 +141,7 @@ void Wheel::Draw(ImVec2 a_wheelCenter, float a_cursorAngle, bool a_cursorCentere
+ void Wheel::PushEntry(std::unique_ptr<WheelEntry> a_entry) 
+ {
+ 	std::unique_lock<std::shared_mutex> lock(_lock);
+-    this->_entries.push_back(std::move(a_entry));
++    if (_entries.size() < 64) _entries.push_back(std::move(a_entry));
+ }
+ 
+ void Wheel::PushEmptyEntry()
+@@ -250,12 +250,13 @@ void Wheel::SerializeIntoJsonObj(nlohmann::json& j_wheel)
+ 	}
+ }
+ 
+-std::unique_ptr<Wheel> Wheel::SerializeFromJsonObj(const nlohmann::json& j_wheel, SKSE::SerializationInterface* a_intfc)
++std::unique_ptr<Wheel> Wheel::SerializeFromJsonObj(const nlohmann::json& j_wheel)
+ {
+ 	std::unique_ptr<Wheel> wheel = std::make_unique<Wheel>();
+-	nlohmann::json j_entries = j_wheel["entries"];
++	const auto& j_entries = j_wheel.at("entries");
++	if (!j_entries.is_array() || j_entries.size() > 64) throw std::runtime_error("invalid entries array");
+ 	for (const auto& j_entry : j_entries) {
+-		std::unique_ptr<WheelEntry> entry = WheelEntry::SerializeFromJsonObj(j_entry, a_intfc);
++		std::unique_ptr<WheelEntry> entry = WheelEntry::SerializeFromJsonObj(j_entry);
+ 		wheel->PushEntry(std::move(entry));
+ 	}
+ 	return std::move(wheel);
+diff --git a/src/bin/Wheeler/Wheel.h b/src/bin/Wheeler/Wheel.h
+index caeb7f3..2499a79 100644
+--- a/src/bin/Wheeler/Wheel.h
++++ b/src/bin/Wheeler/Wheel.h
+@@ -44,7 +44,7 @@ public:
+ 	void MoveHoveredEntryBack();
+ 
+     void SerializeIntoJsonObj(nlohmann::json& a_json);
+-	static std::unique_ptr<Wheel> SerializeFromJsonObj(const nlohmann::json& a_json, SKSE::SerializationInterface* a_intfc);
++	static std::unique_ptr<Wheel> SerializeFromJsonObj(const nlohmann::json& a_json);
+ 	
+ 	int GetNumEntries();
+ 
+diff --git a/src/bin/Wheeler/WheelEntry.cpp b/src/bin/Wheeler/WheelEntry.cpp
+index 26dfa72..981bd6d 100644
+--- a/src/bin/Wheeler/WheelEntry.cpp
++++ b/src/bin/Wheeler/WheelEntry.cpp
+@@ -162,6 +162,17 @@ bool WheelEntry::IsAvailable(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ 	return _items[_selectedItem]->IsAvailable(a_inv);
+ }
+ 
++namespace
++{
++	bool AvailableNow(WheelItem& item)
++	{
++		auto* player = RE::PlayerCharacter::GetSingleton();
++		if (!player) return false;
++		auto inventory = player->GetInventory();
++		return item.IsAvailable(inventory);
++	}
++}
++
+ void WheelEntry::ActivateItemSecondary(bool editMode)
+ {
+ 	std::unique_lock<std::shared_mutex> lock(this->_lock);
+@@ -170,6 +181,7 @@ void WheelEntry::ActivateItemSecondary(bool editMode)
+ 		return;
+ 	}
+ 	if (!editMode) {
++		if (!AvailableNow(*_items[_selectedItem])) return;
+ 		_items[_selectedItem]->ActivateItemSecondary();
+ 		_arcRadiusBounceInterpolator.InterpolateTo(Config::Animation::EntryInputBumpScale * (Config::Styling::Wheel::OuterCircleRadius - Config::Styling::Wheel::InnerCircleRadius), Config::Animation::EntryInputBumpTime);
+ 	} else {
+@@ -191,9 +203,11 @@ void WheelEntry::ActivateItemPrimary(bool editMode)
+ 		if (_items.size() == 0) {
+ 			return;  // nothing to do
+ 		}
++		if (!AvailableNow(*_items[_selectedItem])) return;
+ 		_items[_selectedItem]->ActivateItemPrimary();
+ 		_arcRadiusBounceInterpolator.InterpolateTo(Config::Animation::EntryInputBumpScale * (Config::Styling::Wheel::OuterCircleRadius - Config::Styling::Wheel::InnerCircleRadius), Config::Animation::EntryInputBumpTime);
+ 	} else {// append item to after _selectedItem index
++		if (_items.size() >= 64) return;
+ 		std::shared_ptr<WheelItem> newItem = WheelItemFactory::MakeWheelItemFromMenuHovered();
+ 		if (newItem) {
+ 			_items.insert(_items.begin() + _selectedItem, newItem);
+@@ -207,6 +221,7 @@ void WheelEntry::ActivateItemSpecial(bool editMode)
+ 	if (editMode || _items.size() == 0) {
+ 		return; // nothing to do
+ 	}
++	if (!AvailableNow(*_items[_selectedItem])) return;
+ 	_items[_selectedItem]->ActivateItemSpecial();
+ }
+ 
+@@ -287,23 +302,23 @@ void WheelEntry::SerializeIntoJsonObj(nlohmann::json& j_entry)
+ 	j_entry["selecteditem"] = this->_selectedItem;
+ }
+ 
+-std::unique_ptr<WheelEntry> WheelEntry::SerializeFromJsonObj(const nlohmann::json& j_entry, SKSE::SerializationInterface* a_intfc)
++std::unique_ptr<WheelEntry> WheelEntry::SerializeFromJsonObj(const nlohmann::json& j_entry)
+ {
+ 	std::unique_ptr<WheelEntry> entry = std::make_unique<WheelEntry>();
+ 
+-	nlohmann::json j_items = j_entry["items"];
+-	try {
+-		for (const auto& j_item : j_items) {
+-			std::shared_ptr<WheelItem> item = WheelItemFactory::MakeWheelItemFromJsonObject(j_item, a_intfc);
++	const auto& j_items = j_entry.at("items");
++	if (!j_items.is_array() || j_items.size() > 64) throw std::runtime_error("invalid items array");
++	for (const auto& j_item : j_items) {
++		try {
++			std::shared_ptr<WheelItem> item = WheelItemFactory::MakeWheelItemFromJsonObject(j_item);
+ 			if (item) {
+ 				entry->PushItem(std::move(item));
+ 			}
++		} catch (const std::exception&) {
++			// Skip just the invalid item.
+ 		}
+ 	}
+-	catch (std::exception exception) {
+-		logger::info("Exception serializing wheel entry: {}", exception.what());
+-	}
+-	int selectedItem = std::clamp(j_entry["selecteditem"].get<int>(), 0, entry->GetNumItems());
++	int selectedItem = std::clamp(j_entry["selecteditem"].get<int>(), 0, std::max(0, entry->GetNumItems() - 1));
+ 	entry->SetSelectedItem(selectedItem);
+ 
+ 	return std::move(entry);
+diff --git a/src/bin/Wheeler/WheelEntry.h b/src/bin/Wheeler/WheelEntry.h
+index ce297b7..50fc790 100644
+--- a/src/bin/Wheeler/WheelEntry.h
++++ b/src/bin/Wheeler/WheelEntry.h
+@@ -92,7 +92,7 @@ public:
+ 	int GetNumItems();
+ 
+     void SerializeIntoJsonObj(nlohmann::json& a_json);
+-	static std::unique_ptr<WheelEntry> SerializeFromJsonObj(const nlohmann::json& a_json, SKSE::SerializationInterface* a_intfc);
++	static std::unique_ptr<WheelEntry> SerializeFromJsonObj(const nlohmann::json& a_json);
+ 
+ 	void ResetAnimation();
+ 
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemAlchemy.cpp b/src/bin/Wheeler/WheelItems/WheelItemAlchemy.cpp
+index 952ec56..058d0e6 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemAlchemy.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemAlchemy.cpp
+@@ -86,7 +86,8 @@ bool WheelItemAlchemy::IsActive(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ 
+ bool WheelItemAlchemy::IsAvailable(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ {
+-	return a_inv.contains(this->_alchemyItem);
++	const auto item = a_inv.find(_alchemyItem);
++	return item != a_inv.end() && item->second.first > 0;
+ }
+ 
+ void WheelItemAlchemy::ActivateItemPrimary()
+@@ -135,9 +136,13 @@ void WheelItemAlchemy::consume()
+ 	if (!pc) {
+ 		return;
+ 	}
+-	if (this->_alchemyItem->IsDynamicForm() && pc->GetInventoryItemCount(this->_alchemyItem) <= 1) {
+-		Utils::NotificationMessage(Texts::GetText(Texts::TextType::AlchemyDynamicIDConsumptionWarning));
+-		return;
++	if (this->_alchemyItem->IsDynamicForm()) {
++		const auto counts = pc->GetInventoryCounts();
++		const auto item = counts.find(this->_alchemyItem);
++		if (item == counts.end() || item->second <= 1) {
++			Utils::NotificationMessage(Texts::GetText(Texts::TextType::AlchemyDynamicIDConsumptionWarning));
++			return;
++		}
+ 	}
+ 	RE::ActorEquipManager::GetSingleton()->EquipObject(pc, this->_alchemyItem);
+ }
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemAmmo.cpp b/src/bin/Wheeler/WheelItems/WheelItemAmmo.cpp
+index 835fe2c..66ce356 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemAmmo.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemAmmo.cpp
+@@ -51,7 +51,8 @@ bool WheelItemAmmo::IsActive(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ 
+ bool WheelItemAmmo::IsAvailable(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ {
+-	return a_inv.contains(this->_ammo);
++	const auto item = a_inv.find(_ammo);
++	return item != a_inv.end() && item->second.first > 0;
+ }
+ 
+ void WheelItemAmmo::ActivateItemSecondary()
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemFactory.cpp b/src/bin/Wheeler/WheelItems/WheelItemFactory.cpp
+index fe50a6f..b06278b 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemFactory.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemFactory.cpp
+@@ -156,88 +156,98 @@ std::shared_ptr<WheelItem> WheelItemFactory::MakeWheelItemFromMenuHovered()
+ 			}
+ 		}
+ 	}
+-	catch (std::exception exception) {
++	catch (const std::exception& exception) {
+ 		INFO("Exception: {}", exception.what());
+ 	}
+ 
+ 	return nullptr;
+ }
+ 
+-std::shared_ptr<WheelItem> WheelItemFactory::MakeWheelItemFromJsonObject(nlohmann::json a_json, SKSE::SerializationInterface* a_intfc)
++std::shared_ptr<WheelItem> WheelItemFactory::MakeWheelItemFromJsonObject(nlohmann::json a_json)
+ {
+ 	if (!a_json.contains("type")) {
+ 		throw std::exception("WheelItemFactory::MakeWheelItemFromJsonObject: Json object does not contain a \"type\" field.");
+ 	}
+-	if (!a_json.contains("formID")) {
+-		throw std::exception("WheelItemFactory::MakeWheelItemFromJsonObject: Json object does not contain a \"formID\" field.");
+-	}
+-	std::string type = a_json["type"];
+-	RE::FormID formID = a_json["formID"].get<RE::FormID>();
+-	if (!a_intfc->ResolveFormID(formID, formID)) {
+-		return nullptr;
+-	}
++	if (!a_json.is_object() || !a_json.contains("plugin") || !a_json.contains("formID") ||
++	    !a_json["formID"].is_number_unsigned()) return nullptr;
++	const auto rawID = a_json["formID"].get<std::uint64_t>();
++	if (rawID == 0 || rawID > 0xFFFFFF) return nullptr;
++	const auto plugin = a_json["plugin"].get<std::string>();
++	if (plugin.empty() || plugin.size() > 259 || plugin.find('\0') != std::string::npos) return nullptr;
++	auto* data = RE::TESDataHandler::GetSingleton();
++	const auto* file = data ? data->LookupModByName(plugin) : nullptr;
++	if (!file || (file->IsLight() && rawID > 0xFFF)) return nullptr;
++	auto* form = data->LookupForm(static_cast<RE::FormID>(rawID), plugin);
++	if (!form || form->IsDeleted() || form->GetFile(0) != file) return nullptr;
++	const auto type = a_json["type"].get<std::string>();
+ 	try
+ 	{
+ 		if (type == WheelItemWeapon::ITEM_TYPE_STR) {
+-			RE::TESObjectWEAP* weap = static_cast<RE::TESObjectWEAP*>(RE::TESForm::LookupByID(formID));
++			RE::TESObjectWEAP* weap = form->As<RE::TESObjectWEAP>();
+ 			if (!weap) {
+ 				return nullptr;
+ 			}
+-			uint16_t uniqueID = a_json["uniqueID"].get<uint16_t>();
++			if (!a_json["uniqueID"].is_number_unsigned() || a_json["uniqueID"].get<std::uint64_t>() > UINT16_MAX)
++				return nullptr;
++			const auto uniqueID = a_json["uniqueID"].get<std::uint16_t>();
+ 			std::shared_ptr<WheelItemWeapon> wheelItemweap = WheelItemMutable::CreateWheelItemMutable<WheelItemWeapon>(weap, uniqueID);
+ 			return wheelItemweap;
+ 		} else if (type == WheelItemArmor::ITEM_TYPE_STR) {
+-			RE::TESObjectARMO* armor = static_cast<RE::TESObjectARMO*>(RE::TESForm::LookupByID(formID));
++			RE::TESObjectARMO* armor = form->As<RE::TESObjectARMO>();
+ 			if (!armor) {
+ 				return nullptr;
+ 			}
+-			uint16_t uniqueID = a_json["uniqueID"].get<uint16_t>();
++			if (!a_json["uniqueID"].is_number_unsigned() || a_json["uniqueID"].get<std::uint64_t>() > UINT16_MAX)
++				return nullptr;
++			const auto uniqueID = a_json["uniqueID"].get<std::uint16_t>();
+ 			std::shared_ptr<WheelItemArmor> wheelItemArmo = WheelItemMutable::CreateWheelItemMutable<WheelItemArmor>(armor, uniqueID);
+ 			return wheelItemArmo;
+ 		} else if (type == WheelItemSpell::ITEM_TYPE_STR) {
+-			RE::SpellItem* spell = static_cast<RE::SpellItem*>(RE::TESForm::LookupByID(formID));
+-			if (!spell) {
++			RE::SpellItem* spell = form->As<RE::SpellItem>();
++			const auto* effect = spell ? spell->GetCostliestEffectItem() : nullptr;
++			if (!effect || !effect->baseEffect) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemSpell> wheelItemSpell = std::make_shared<WheelItemSpell>(spell);
+ 			return wheelItemSpell;
+ 		} else if (type == WheelItemShout::ITEM_TYPE_STR) {
+-			RE::TESShout* shout = static_cast<RE::TESShout*>(RE::TESForm::LookupByID(formID));
++			RE::TESShout* shout = form->As<RE::TESShout>();
+ 			if (!shout) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemShout> wheelItemShout = std::make_shared<WheelItemShout>(shout);
+ 			return wheelItemShout;
+ 		} else if (type == WheelItemLight::ITEM_TYPE_STR) {
+-			RE::TESObjectLIGH* light = static_cast<RE::TESObjectLIGH*>(RE::TESForm::LookupByID(formID));
++			RE::TESObjectLIGH* light = form->As<RE::TESObjectLIGH>();
+ 			if (!light) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemLight> wheelItemLight = std::make_shared<WheelItemLight>(light);
+ 			return wheelItemLight;
+ 		} else if (type == WheelItemAmmo::ITEM_TYPE_STR) {
+-			RE::TESAmmo* ammo = static_cast<RE::TESAmmo*>(RE::TESForm::LookupByID(formID));
++			RE::TESAmmo* ammo = form->As<RE::TESAmmo>();
+ 			if (!ammo) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemAmmo> wheelItemAmmo = std::make_shared<WheelItemAmmo>(ammo);
+ 			return wheelItemAmmo;
+ 		} else if (type == WheelItemAlchemy::ITEM_TYPE_STR) {
+-			RE::AlchemyItem* alchemyItem = static_cast<RE::AlchemyItem*>(RE::TESForm::LookupByID(formID));
+-			if (!alchemyItem) {
++			RE::AlchemyItem* alchemyItem = form->As<RE::AlchemyItem>();
++			const auto* effect = alchemyItem ? alchemyItem->GetCostliestEffectItem() : nullptr;
++			if (!effect || !effect->baseEffect) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemAlchemy> wheelItemAlchemy = std::make_shared<WheelItemAlchemy>(alchemyItem);
+ 			return wheelItemAlchemy;
+ 		} else if (type == WheelItemScroll::ITEM_TYPE_STR) {
+-			RE::ScrollItem* scrollItem = static_cast<RE::ScrollItem*>(RE::TESForm::LookupByID(formID));
++			RE::ScrollItem* scrollItem = form->As<RE::ScrollItem>();
+ 			if (!scrollItem) {
+ 				return nullptr;
+ 			}
+ 			std::shared_ptr<WheelItemScroll> wheelItemScroll = std::make_shared<WheelItemScroll>(scrollItem);
+ 			return wheelItemScroll;
+ 		} else if (type == WheelItemMisc::ITEM_TYPE_STR) {
+-			RE::TESObjectMISC* miscObj = static_cast<RE::TESObjectMISC*>(RE::TESForm::LookupByID(formID));
++			RE::TESObjectMISC* miscObj = form->As<RE::TESObjectMISC>();
+ 			if (!miscObj) {
+ 				return nullptr;
+ 			}
+@@ -245,7 +255,7 @@ std::shared_ptr<WheelItem> WheelItemFactory::MakeWheelItemFromJsonObject(nlohman
+ 			return wheelItemMisc;
+ 		}
+ 	}
+-	catch (std::exception exception) {
++	catch (const std::exception& exception) {
+ 		INFO("Exception when de-serializing wheel item: {}", exception.what());
+ 	}
+ 	
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemFactory.h b/src/bin/Wheeler/WheelItems/WheelItemFactory.h
+index 2b5303f..3f5ca3c 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemFactory.h
++++ b/src/bin/Wheeler/WheelItems/WheelItemFactory.h
+@@ -18,5 +18,5 @@ public:
+ 	/// Returns nullptr if no item is being currently hovered, or the item do not match any of the above types.
+ 	/// </summary>
+ 	/// <returns>Created item, or null if no item is applicable.</returns>
+-	static std::shared_ptr<WheelItem> MakeWheelItemFromJsonObject(nlohmann::json a_json, SKSE::SerializationInterface* a_intfc);
++	static std::shared_ptr<WheelItem> MakeWheelItemFromJsonObject(nlohmann::json a_json);
+ };
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemLight.cpp b/src/bin/Wheeler/WheelItems/WheelItemLight.cpp
+index 2436785..8bf5d4e 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemLight.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemLight.cpp
+@@ -35,7 +35,8 @@ bool WheelItemLight::IsActive(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ 
+ bool WheelItemLight::IsAvailable(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ {
+-	return a_inv.contains(this->_light);
++	const auto item = a_inv.find(_light);
++	return item != a_inv.end() && item->second.first > 0;
+ }
+ 
+ void WheelItemLight::ActivateItemSecondary()
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemMutable.cpp b/src/bin/Wheeler/WheelItems/WheelItemMutable.cpp
+index c293d6e..2a6bfc1 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemMutable.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemMutable.cpp
+@@ -28,18 +28,15 @@ std::pair<int, RE::ExtraDataList*> WheelItemMutable::GetItemExtraDataAndCount(RE
+ 	try {
+ 		std::pair<int, RE::ExtraDataList*> ret = { 0, nullptr };
+ 
+-		std::unique_ptr<RE::InventoryEntryData>* pp = nullptr;
+-		for (auto& [boundObj, data] : a_inv) {
+-			if (boundObj->formID == this->_obj->GetFormID()) {
+-				pp = &data.second;
+-			}
+-		}
+-		if (pp) {
++		const auto item = a_inv.find(this->_obj);
++		if (item != a_inv.end() && item->second.first > 0 &&
++		    item->second.second && item->second.second->extraLists) {
+ 			int cleanItemCount = 0;  // items not modified by enchantment, poison or tempering
+ 			uint16_t uniqueID = this->GetUniqueID();
+ 			// iterate through the entry, searching for extradata
+ 			bool targetClean = false;
+-			for (auto* extraList : *pp->get()->extraLists) {
++			for (auto* extraList : *item->second.second->extraLists) {
++				if (!extraList) continue;
+ 				bool thisClean = false;
+ 				if (!extraList->HasType(RE::ExtraDataType::kEnchantment) && !extraList->HasType(RE::ExtraDataType::kPoison) && !extraList->HasType(RE::ExtraDataType::kHealth)) {
+ 					thisClean = true;  // itme is not modified
+@@ -60,12 +57,12 @@ std::pair<int, RE::ExtraDataList*> WheelItemMutable::GetItemExtraDataAndCount(RE
+ 				}
+ 			}
+ 			if (targetClean) {
+-				ret.first = cleanItemCount;
++				ret.first = std::min(cleanItemCount, item->second.first);
+ 			}
+ 		}
+ 		return ret;
+ 	} catch (std::exception& e) {
+-		ERROR("Exception caught in WheelItemMutable::GetItemExtraDataAndCount: {}", e.what());
++		logger::error("Exception caught in WheelItemMutable::GetItemExtraDataAndCount: {}", e.what());
+ 		return { 0, nullptr };
+ 	}
+ }
+@@ -97,8 +94,9 @@ void WheelItemMutable::GetItemEnchantment(RE::TESObjectREFR::InventoryItemMap& a
+ 			break;
+ 		}
+ 	}
+-	if (pp) {
+-		for (auto* extraList : *pp->get()->extraLists) {
++	if (pp && *pp && (*pp)->extraLists) {
++		for (auto* extraList : *(*pp)->extraLists) {
++			if (!extraList) continue;
+ 			if (extraList->HasType(RE::ExtraDataType::kUniqueID)) {
+ 				if (this->GetUniqueID() == extraList->GetByType<RE::ExtraUniqueID>()->uniqueID) {
+ 					if (extraList->HasType(RE::ExtraDataType::kEnchantment)) {
+diff --git a/src/bin/Wheeler/WheelItems/WheelItemShout.cpp b/src/bin/Wheeler/WheelItems/WheelItemShout.cpp
+index 58b6b86..2249cf9 100644
+--- a/src/bin/Wheeler/WheelItems/WheelItemShout.cpp
++++ b/src/bin/Wheeler/WheelItems/WheelItemShout.cpp
+@@ -41,10 +41,10 @@ bool WheelItemShout::IsActive(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ 
+ bool WheelItemShout::IsAvailable(RE::TESObjectREFR::InventoryItemMap& a_inv)
+ {
+-	return false;
++	const auto* player = RE::PlayerCharacter::GetSingleton();
++	return player && player->HasShout(_shout);
+ }
+ 
+-//TODO: check if shout's been unlocked, block equipment if not unlocked.
+ void WheelItemShout::ActivateItemSecondary()
+ {
+ 	RE::PlayerCharacter* pc = RE::PlayerCharacter::GetSingleton();
+diff --git a/src/bin/Wheeler/Wheeler.cpp b/src/bin/Wheeler/Wheeler.cpp
+index 771257f..ebd7242 100644
+--- a/src/bin/Wheeler/Wheeler.cpp
++++ b/src/bin/Wheeler/Wheeler.cpp
+@@ -1,3 +1,7 @@
++#include <Windows.h>
++#include <atomic>
++#include <filesystem>
++#include <fstream>
+ #include <imgui_impl_dx11.h>
+ #include <imgui_impl_win32.h>
+ 
+@@ -17,9 +21,150 @@
+ #include "WheelItems/WheelItemSpell.h"
+ #include "WheelItems/WheelItemWeapon.h"
+ 
++namespace
++{
++	constexpr std::size_t maxLayoutBytes = 256 * 1024;
++	struct Snapshot
++	{
++		char character[80]{};
++		std::uint64_t generation = 0;
++		bool allowed = false;
++	};
++	std::atomic<std::uint64_t> loadedGeneration = 0;
++	std::string loadedCharacter;
++	bool wasOpen = false;
++
++	Snapshot BridgeState()
++	{
++		using ReadState = bool (*)(char*, std::uint32_t, std::uint64_t*);
++		Snapshot snapshot;
++		if (const auto module = GetModuleHandleW(L"AetheriusUIBridge.dll")) {
++			const auto read = reinterpret_cast<ReadState>(GetProcAddress(module, "AetheriusUIBridge_GetWheelerStateV1"));
++			if (read) snapshot.allowed = read(snapshot.character, sizeof(snapshot.character), &snapshot.generation);
++		}
++		return snapshot;
++	}
++
++	std::filesystem::path LayoutPath(std::string_view character)
++	{
++		// Encode case-sensitively and exclude every Windows filename metacharacter.
++		std::string id;
++		for (const unsigned char c : character) id += fmt::format("{:02x}", c);
++		const auto log = SKSE::log::log_directory();
++		if (!log) throw std::runtime_error("Skyrim documents directory unavailable");
++		return log->parent_path() / "Aetherius" / "wheeler" / (id + ".json");
++	}
++
++	void SaveLayout(std::string_view character)
++	{
++		if (character.empty()) return;
++		try {
++			nlohmann::json layout;
++			Wheeler::SerializeIntoJsonObj(layout);
++			const auto text = layout.dump();
++			if (text.size() > maxLayoutBytes) throw std::runtime_error("layout exceeds 256 KiB");
++			const auto path = LayoutPath(character);
++			std::filesystem::create_directories(path.parent_path());
++			auto temp = path;
++			temp += L"." + std::to_wstring(GetCurrentProcessId()) + L".tmp";
++			std::ofstream output(temp, std::ios::binary | std::ios::trunc);
++			output.exceptions(std::ios::failbit | std::ios::badbit);
++			output.write(text.data(), text.size());
++			output.close();
++			if (!MoveFileExW(temp.c_str(), path.c_str(), MOVEFILE_REPLACE_EXISTING | MOVEFILE_WRITE_THROUGH))
++				throw std::runtime_error("layout replacement failed");
++		} catch (const std::exception& error) {
++			logger::warn("Unable to save Wheeler layout: {}", error.what());
++		}
++	}
++
++	bool MenuBlocksWheeler()
++	{
++		auto* ui = RE::UI::GetSingleton();
++		if (!ui) return true;
++		const auto* controls = RE::ControlMap::GetSingleton();
++		if (controls && controls->textEntryCount > 0) return true;
++		static constexpr std::array<std::string_view, 23> conflictingMenus({
++			RE::BookMenu::MENU_NAME,
++			RE::BarterMenu::MENU_NAME,
++			RE::CraftingMenu::MENU_NAME,
++			RE::JournalMenu::MENU_NAME,
++			RE::LevelUpMenu::MENU_NAME,
++			RE::LockpickingMenu::MENU_NAME,
++			RE::LoadingMenu::MENU_NAME,
++			RE::MainMenu::MENU_NAME,
++			RE::MapMenu::MENU_NAME,
++			RE::RaceSexMenu::MENU_NAME,
++			RE::SleepWaitMenu::MENU_NAME,
++			RE::StatsMenu::MENU_NAME,
++			RE::TweenMenu::MENU_NAME,
++			RE::Console::MENU_NAME,
++			RE::DialogueMenu::MENU_NAME,
++			RE::GiftMenu::MENU_NAME,
++			RE::ModManagerMenu::MENU_NAME,
++			RE::ContainerMenu::MENU_NAME,
++			RE::FavoritesMenu::MENU_NAME,
++			RE::MessageBoxMenu::MENU_NAME,
++			"CharacterSheet",
++			"CustomMenu",
++			"LootMenu" // quick loot
++		});
++		if (ui->GameIsPaused() && !ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) &&
++		    !ui->IsMenuOpen(RE::MagicMenu::MENU_NAME)) return true;
++		return std::ranges::any_of(conflictingMenus, [ui](auto name) { return ui->IsMenuOpen(name); });
++	}
++}
++
++bool Wheeler::CanInteract()
++{
++	const auto snapshot = BridgeState();
++	return snapshot.allowed && snapshot.generation == loadedGeneration.load() && !MenuBlocksWheeler();
++}
++
++void Wheeler::SyncSession()
++{
++	const auto snapshot = BridgeState();
++	if (snapshot.generation != loadedGeneration.load() || loadedCharacter != snapshot.character) {
++		SaveLayout(loadedCharacter);
++		Clear();
++		loadedCharacter = snapshot.character;
++		wasOpen = false;
++		if (!loadedCharacter.empty()) {
++			try {
++				std::ifstream input(LayoutPath(loadedCharacter), std::ios::binary);
++				if (input) {
++					std::string text(maxLayoutBytes + 1, '\0');
++					input.read(text.data(), text.size());
++					text.resize(static_cast<std::size_t>(input.gcount()));
++					if (input.bad() || text.size() > maxLayoutBytes)
++						throw std::runtime_error("unreadable or oversized layout");
++					const auto layout = nlohmann::json::parse(text, [](int depth, auto, auto&) {
++						if (depth > 16) throw std::runtime_error("layout nesting exceeds limit");
++						return true;
++					});
++					SerializeFromJsonObj(layout);
++				} else {
++					SetupDefaultWheels();
++				}
++			} catch (const std::exception& error) {
++				logger::warn("Unable to load Wheeler layout: {}", error.what());
++				SetupDefaultWheels();
++			}
++		}
++		loadedGeneration.store(snapshot.generation);
++	}
++	if (IsWheelerOpen() && (!snapshot.allowed || MenuBlocksWheeler())) {
++		std::unique_lock lock(_wheelDataLock);
++		CloseWheeler();
++	}
++	const auto open = IsWheelerOpen();
++	if (wasOpen && !open) SaveLayout(loadedCharacter);
++	wasOpen = open;
++}
++
+ void Wheeler::Update(float a_deltaTime)
+ {
+-	std::shared_lock<std::shared_mutex> lock(_wheelDataLock);
++	std::unique_lock lock(_wheelDataLock);
+ 	using namespace Config::Styling::Wheel;
+ 	if (!RE::PlayerCharacter::GetSingleton() || !RE::PlayerCharacter::GetSingleton()->Is3DLoaded()) {
+ 		return;
+@@ -32,20 +177,18 @@ void Wheeler::Update(float a_deltaTime)
+ 
+ 	if (_state == WheelState::KClosed) {                  // should close
+ 		if (ImGui::IsPopupOpen(_wheelWindowID)) {         // if it's open, close it
+-			ImGui::SetNextWindowPos(ImVec2(-100, -100));  // set the pop-up pos to be outside the screen space.
+-			ImGui::BeginPopup(_wheelWindowID);
+-			ImGui::CloseCurrentPopup();
+-			ImGui::EndPopup();
++			ImGui::ClosePopupToLevel(ImGui::GetCurrentContext()->BeginPopupStack.Size, true);
+ 			if (_activeWheelIdx >= 0 && _activeWheelIdx < _wheels.size()) {
+ 				_wheels[_activeWheelIdx]->SetHoveredEntryIndex(-1);  // reset active entry on close
+ 			}
+ 			//ImGui::GetIO().MouseDrawCursor = false;
+-			if (_editMode) {
+-				showEditModeVanillaMenus(ui);
+-			}
+ 		}
+ 		return;
+ 	}
++	if (!CanInteract()) {
++		CloseWheeler();
++		return;
++	}
+ 	// state is opened, opening, or closing, draw the wheel with different alphas.
+ 
+ 	if (!ImGui::IsPopupOpen(_wheelWindowID)) {  // should open, but not opened yet
+@@ -68,6 +211,7 @@ void Wheeler::Update(float a_deltaTime)
+ 		hideEditModeVanillaMenus(ui);
+ 	} else {
+ 		if (_editMode) {
++			showEditModeVanillaMenus(ui);
+ 			exitEditMode();
+ 		}
+ 	}
+@@ -147,14 +291,12 @@ void Wheeler::Clear()
+ 	if (_state != WheelState::KClosed) {
+ 		CloseWheeler();  // force close menu, since we're loading items
+ 	}
+-	if (_editMode) {
+-		exitEditMode();
+-	}
+ 	// clean up old wheels
+ 	for (auto& wheel : _wheels) {
+ 		wheel->Clear();
+ 	}
+ 	_wheels.clear();
++	_activeWheelIdx = -1;
+ }
+ 
+ void Wheeler::ToggleWheeler()
+@@ -234,6 +376,7 @@ void Wheeler::TryCloseWheeler()
+ 
+ void Wheeler::OpenWheeler()
+ {
++	if (!CanInteract()) return;
+ 	if (!RE::PlayerCharacter::GetSingleton() || !RE::PlayerCharacter::GetSingleton()->Is3DLoaded()) {
+ 		return;
+ 	}
+@@ -241,35 +384,6 @@ void Wheeler::OpenWheeler()
+ 	if (!ui) {
+ 		return;
+ 	}
+-	static constexpr std::array<std::string_view, 19> conflictingMenus({
+-		RE::BookMenu::MENU_NAME,
+-		RE::BarterMenu::MENU_NAME,
+-		RE::CraftingMenu::MENU_NAME,
+-		RE::JournalMenu::MENU_NAME,
+-		RE::LevelUpMenu::MENU_NAME,
+-		RE::LockpickingMenu::MENU_NAME,
+-		RE::LoadingMenu::MENU_NAME,
+-		RE::MainMenu::MENU_NAME,
+-		RE::MapMenu::MENU_NAME,
+-		RE::RaceSexMenu::MENU_NAME,
+-		RE::SleepWaitMenu::MENU_NAME,
+-		RE::StatsMenu::MENU_NAME,
+-		RE::TweenMenu::MENU_NAME,
+-		RE::Console::MENU_NAME,
+-		RE::DialogueMenu::MENU_NAME,
+-		RE::GiftMenu::MENU_NAME,
+-		RE::ModManagerMenu::MENU_NAME,
+-		RE::ContainerMenu::MENU_NAME,
+-		"LootMenu" // quick loot
+-	});
+-	for (std::string_view menuName : conflictingMenus) {
+-		if (ui->IsMenuOpen(menuName) 
+-			&& !ui->IsMenuOpen(RE::InventoryMenu::MENU_NAME) 
+-			&& !ui->IsMenuOpen(RE::MagicMenu::MENU_NAME)) {
+-			return;
+-		}
+-	}
+-	
+ 	if (_state != WheelState::KOpened && _state != WheelState::KOpening) {
+ 		if (Config::Styling::Wheel::SlowTimeScale < 1) {
+ 			if (Utils::Time::GGTM() == 1) {
+@@ -283,6 +397,7 @@ void Wheeler::OpenWheeler()
+ 			_wheels[_activeWheelIdx]->SetHoveredEntryIndex(-1);  // reset active entry on OPEN
+ 			_wheels[_activeWheelIdx]->ResetAnimation();
+ 		}
++		_editMode = shouldBeInEditMode(ui);
+ 		_state = Config::Animation::FadeTime > 0 ? WheelState::KOpening : WheelState::KOpened;
+ 		_openTimer = 0;
+ 		RE::PlaySoundRE(Config::Sound::SD_WHEELERTOGGLE);
+@@ -291,9 +406,6 @@ void Wheeler::OpenWheeler()
+ 
+ void Wheeler::CloseWheeler()
+ {
+-	if (!RE::PlayerCharacter::GetSingleton() || !RE::PlayerCharacter::GetSingleton()->Is3DLoaded()) {
+-		return;
+-	}
+ 	if (_state != WheelState::KClosed) {
+ 		if (Config::Styling::Wheel::SlowTimeScale <= 1) {
+ 			if (Utils::Time::GGTM() != 1) {
+@@ -301,7 +413,7 @@ void Wheeler::CloseWheeler()
+ 			}
+ 		}
+ 		if (Config::Styling::Wheel::BlurOnOpen) {
+-			RE::UIBlurManager::GetSingleton()->DecrementBlurCount();
++			if (auto* blur = RE::UIBlurManager::GetSingleton()) blur->DecrementBlurCount();
+ 		}
+ 		if (_activeWheelIdx >= 0 && _activeWheelIdx < _wheels.size()) {
+ 			_wheels[_activeWheelIdx]->SetHoveredEntryIndex(-1);  // reset active entry on close
+@@ -311,6 +423,10 @@ void Wheeler::CloseWheeler()
+ 		_closeTimer = 0;
+ 	}
+ 	_state = WheelState::KClosed;
++	if (_editMode) {
++		if (auto* ui = RE::UI::GetSingleton()) showEditModeVanillaMenus(ui);
++		exitEditMode();
++	}
+ }
+ 
+ void Wheeler::UpdateCursorPosMouse(float a_deltaX, float a_deltaY)
+@@ -399,14 +515,14 @@ void Wheeler::PrevWheel()
+ 
+ void Wheeler::PrevItemInEntry()
+ {
+-	if (_state == WheelState::KOpened) {
++	if (_activeWheelIdx >= 0 && _state == WheelState::KOpened) {
+ 		_wheels[_activeWheelIdx]->PrevItemInHoveredEntry();
+ 	}
+ }
+ 
+ void Wheeler::NextItemInEntry()
+ {
+-	if (_state == WheelState::KOpened) {
++	if (_activeWheelIdx >= 0 && _state == WheelState::KOpened) {
+ 		_wheels[_activeWheelIdx]->NextItemInHoveredEntry();
+ 	}
+ }
+@@ -424,6 +540,7 @@ bool Wheeler::GetCursorAngleRadian(float& r_ret)
+ 
+ void Wheeler::ActivateHoveredEntrySecondary()
+ {
++	if (!CanInteract()) return;
+ 	if (_wheels.empty()) {
+ 		return;
+ 	}
+@@ -441,6 +558,7 @@ void Wheeler::ActivateHoveredEntrySecondary()
+ 
+ void Wheeler::ActivateHoveredEntryPrimary()
+ {
++	if (!CanInteract()) return;
+ 	if (_wheels.empty()) {
+ 		return;
+ 	}
+@@ -451,6 +569,7 @@ void Wheeler::ActivateHoveredEntryPrimary()
+ 
+ void Wheeler::ActivateHoveredEntrySpecial()
+ {
++	if (!CanInteract()) return;
+ 	if (_wheels.empty()) {
+ 		return;
+ 	}
+@@ -471,16 +590,16 @@ void Wheeler::AddEmptyEntryToCurrentWheel()
+ 
+ void Wheeler::AddWheel()
+ {
+-	std::unique_lock<std::shared_mutex> lock(_wheelDataLock);
+-	if (!_editMode || _state == WheelState::KClosed) {
+-		return;
+-	}
++	std::unique_lock lock(_wheelDataLock);
++	if (!_editMode || _state == WheelState::KClosed || _wheels.size() >= 64) return;
+ 	_wheels.push_back(std::make_unique<Wheel>());
++	if (_activeWheelIdx < 0) _activeWheelIdx = 0;
+ }
+ 
+ void Wheeler::PushWheel()
+ {
+ 	std::unique_lock<std::shared_mutex> lock(_wheelDataLock);
++	if (_wheels.size() >= 64) return;
+ 	_wheels.push_back(std::make_unique<Wheel>());
+ }
+ 
+@@ -584,23 +703,40 @@ bool Wheeler::IsWheelerOpen() { return _state != WheelState::KClosed; }
+ 
+ bool Wheeler::IsInEditMode() { return _editMode; }
+ 
+-void Wheeler::SerializeFromJsonObj(const nlohmann::json& j_wheeler, SKSE::SerializationInterface* a_intfc)
++void Wheeler::SerializeFromJsonObj(const nlohmann::json& j_wheeler)
+ {
+-	nlohmann::json j_wheels = j_wheeler["wheels"];
++	std::unique_lock lock(_wheelDataLock);
++	const auto& j_wheels = j_wheeler.at("wheels");
++	if (!j_wheels.is_array() || j_wheels.size() > 64) throw std::runtime_error("invalid wheels array");
+ 	for (const auto& j_wheel : j_wheels) {
+-		std::unique_ptr<Wheel> wheel = Wheel::SerializeFromJsonObj(j_wheel, a_intfc);
++		std::unique_ptr<Wheel> wheel = Wheel::SerializeFromJsonObj(j_wheel);
+ 		_wheels.push_back(std::move(wheel));
+ 	}
+-	SetActiveWheelIndex(j_wheeler["activewheel"]);
++	SetActiveWheelIndex(_wheels.empty() ? -1 : std::clamp(j_wheeler.at("activewheel").get<int>(), 0, static_cast<int>(_wheels.size()) - 1));
+ }
+ 
+ void Wheeler::SerializeIntoJsonObj(nlohmann::json& j_wheeler)
+ {
++	std::shared_lock lock(_wheelDataLock);
+ 	j_wheeler["wheels"] = nlohmann::json::array();
+ 	for (const std::unique_ptr<Wheel>& wheel : _wheels) {
+ 		nlohmann::json j_wheel;
+ 		wheel->SerializeIntoJsonObj(j_wheel);
+-		j_wheeler["wheels"].push_back(j_wheel);
++		for (auto& entry : j_wheel["entries"]) {
++			auto& items = entry["items"];
++			for (auto it = items.begin(); it != items.end();) {
++				const auto* form = RE::TESForm::LookupByID(it->at("formID").get<RE::FormID>());
++				const auto* file = form && !form->IsDynamicForm() ? form->GetFile(0) : nullptr;
++				if (!file) {
++					it = items.erase(it);
++					continue;
++				}
++				(*it)["plugin"] = file->GetFilename();
++				(*it)["formID"] = form->GetFormID() & (file->IsLight() ? 0xFFF : 0xFFFFFF);
++				++it;
++			}
++		}
++		j_wheeler["wheels"].push_back(std::move(j_wheel));
+ 	}
+ 	j_wheeler["activewheel"] = _activeWheelIdx;
+ }
+diff --git a/src/bin/Wheeler/Wheeler.h b/src/bin/Wheeler/Wheeler.h
+index 168f26d..fa8a31a 100644
+--- a/src/bin/Wheeler/Wheeler.h
++++ b/src/bin/Wheeler/Wheeler.h
+@@ -1,4 +1,5 @@
+ #pragma once
++#include <atomic>
+ #include <mutex>
+ #include <shared_mutex>
+ #include "nlohmann/json.hpp"
+@@ -9,11 +10,8 @@
+ class Wheeler
+ {
+ public:
+-	static void Init()
+-	{
+-		// insert an empty wheel
+-		_wheels.emplace_back(std::make_unique<Wheel>());
+-	}
++	static void SyncSession();
++	static bool CanInteract();
+ 
+ 	/// <summary>
+ 	/// Update wheeler, calling draw function etc...
+@@ -131,7 +129,7 @@ public:
+ 	static bool IsWheelerOpen();
+ 	static bool IsInEditMode();
+ 
+-	static void SerializeFromJsonObj(const nlohmann::json& a_json, SKSE::SerializationInterface* a_intfc);
++	static void SerializeFromJsonObj(const nlohmann::json& a_json);
+ 	static void SerializeIntoJsonObj(nlohmann::json& a_json);
+ 
+ 	/// <summary>
+@@ -148,9 +146,9 @@ private:
+ 		KOpening,
+ 		KClosing
+ 	};
+-	static inline WheelState _state = WheelState::KClosed;
++	static inline std::atomic<WheelState> _state = WheelState::KClosed;
+ 	
+-	static inline bool _editMode = false;
++	static inline std::atomic<bool> _editMode = false;
+ 
+ 	static inline const char* _wheelWindowID = "##Wheeler";
+ 
+@@ -160,7 +158,7 @@ private:
+ 	static ImVec2 getWheelCenter();
+ 	
+ 	static inline std::vector<std::unique_ptr<Wheel>> _wheels;
+-	static inline int _activeWheelIdx = 0;
++	static inline int _activeWheelIdx = -1;
+ 
+ 	
+ 
+diff --git a/src/bin/main.cpp b/src/bin/main.cpp
+index f2c3ea2..b2b1502 100644
+--- a/src/bin/main.cpp
++++ b/src/bin/main.cpp
+@@ -9,7 +9,6 @@
+ #include "Wheeler/WheelItems/WheelItemMutableManager.h"
+ #include "Wheeler/Wheeler.h"
+ #include "Utilities/UniqueIDHandler.h"
+-#include "Serialization/SerializationEntry.h"
+ 
+ #include "Config.h"
+ #include "Texts.h"
+@@ -34,7 +33,6 @@ void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
+ 	case SKSE::MessagingInterface::kSaveGame:
+ 		break;
+ 	case SKSE::MessagingInterface::kNewGame:
+-		Wheeler::SetupDefaultWheels();
+ 	case SKSE::MessagingInterface::kPostLoadGame:
+ 		UniqueIDHandler::EnsureXListUniquenessInPcInventory();
+ 		break;
+@@ -44,11 +42,7 @@ void MessageHandler(SKSE::MessagingInterface::Message* a_msg)
+ void onSKSEInit()
+ {
+ 	RenderManager::Install();
+-	Wheeler::Init();
+ 	Hooks::Install();
+-	auto serialization = SKSE::GetSerializationInterface();
+-	serialization->SetUniqueID(WHEELER_SERIALIZATION_ID);
+-	SerializationEntry::BindSerializationCallbacks(serialization);
+ }
+ 
+ namespace
+@@ -121,7 +115,7 @@ extern "C" DLLEXPORT constinit auto SKSEPlugin_Version = []() {
+ 	v.PluginName(Plugin::NAME);
+ 
+ 	v.UsesAddressLibrary(true);
+-	v.CompatibleVersions({ SKSE::RUNTIME_SSE_LATEST });
++	v.CompatibleVersions({ SKSE::RUNTIME_SSE_LATEST, REL::Version{ 1, 6, 1170, 0 } });
+ 	v.HasNoStructUse(true);
+ 
+ 	return v;
+diff --git a/vcpkg.json b/vcpkg.json
+index 10bff6e..9ed0a08 100644
+--- a/vcpkg.json
++++ b/vcpkg.json
+@@ -11,11 +11,18 @@
+     "nlohmann-json",
+     "freetype",
+     {
+-      "name":  "imgui",
+-      "features":  [
+-                       "dx11-binding",
+-                       "win32-binding"
+-                   ]
++      "name": "imgui",
++      "features": [
++        "dx11-binding",
++        "win32-binding"
++      ]
++    }
++  ],
++  "builtin-baseline": "ba33ef1a2fb3c6519e819cd767bb8fd1677f1323",
++  "overrides": [
++    {
++      "name": "imgui",
++      "version": "1.89.9"
+     }
+   ]
+ }

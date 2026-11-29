@@ -1,0 +1,15 @@
+diff --git a/server/gameplay/professions/config/mining-local-canary.json b/server/gameplay/professions/config/mining-local-canary.json
+--- a/server/gameplay/professions/config/mining-local-canary.json
++++ b/server/gameplay/professions/config/mining-local-canary.json
+@@ -17,7 +17,9 @@
+     "pickaxeFormIds": [
+       932886,
+       435975,
+-      1055188
++      1055188,
++      "Dragonborn.esm|0398E6",
++      "Dragonborn.esm|0206F2"
+     ]
+   },
+   "resources": {
+

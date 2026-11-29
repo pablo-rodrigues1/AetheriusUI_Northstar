@@ -1,0 +1,22 @@
+diff --git a/server/ts/systems/aetheriusInventoryService.ts b/server/ts/systems/aetheriusInventoryService.ts
+--- a/server/ts/systems/aetheriusInventoryService.ts
++++ b/server/ts/systems/aetheriusInventoryService.ts
+@@ -338,7 +338,7 @@ export class AetheriusInventoryService {
+     if (!row) fail("ITEM_NOT_OWNED", "Item não pertence ao personagem da sessão.");
+     const magic = row!.id.startsWith("ability:");
+     const manuscriptText = !magic ? this.manuscriptTextFor(row!) : "";
+-    return { schemaVersion: 1, revision: model.revision, item: this.publicRow(row!), description: row!.description || "", previewToken: magic || row!.bound === true ? null : `native-preview:${row!.key}`, text: manuscriptText, textOffset: 0, nextTextOffset: null as number | null };
++    return { schemaVersion: 1, revision: model.revision, item: this.publicRow(row!), description: row!.description || "", text: manuscriptText, textOffset: 0, nextTextOffset: null as number | null };
+   }
+ 
+   private async status(actorId: number, input: unknown) {
+@@ -562,7 +562,7 @@ export class AetheriusInventoryService {
+       const itemDesc = craftedDesc || fixedPotionDesc || manuscriptDesc;
+       const row: Row = {
+         id: nth === 1 ? `native:${key}` : `native:${key}:${nth}`, key, baseId, name: displayName, category, count: entry.count,
+-        equipped, favorite: favorites.has(favoriteId), favoriteId, effects: [], actions, equip, previewToken: `native-preview:${key}`,
++        equipped, favorite: favorites.has(favoriteId), favoriteId, effects: [], actions, equip,
+         weight: meta.weight, value: meta.value, damage: meta.damage,
+         armor: meta.type === "ARMO" ? entry.armor : undefined,
+         armorType: meta.armorType,
+

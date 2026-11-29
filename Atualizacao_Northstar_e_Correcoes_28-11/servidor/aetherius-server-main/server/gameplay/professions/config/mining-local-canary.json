@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "definitionRevision": "local-canary-2",
+  "definitionId": "local-test-mining",
+  "compatibilitySignature": "local-test-only-mining",
+  "sourceSystem": "gathering-system",
+  "mine": {
+    "capacity": 500,
+    "cooldownSeconds": 259200,
+    "maxConcurrentWorkers": 2,
+    "cycleDurationSeconds": 60,
+    "leaseGraceSeconds": 45,
+    "maxDistanceUnits": 220,
+    "siteGrouping": "placed-reference"
+  },
+  "tools": {
+    "pickaxeFormIds": [
+      932886,
+      435975,
+      1055188,
+      "Dragonborn.esm|0398E6",
+      "Dragonborn.esm|0206F2"
+    ]
+  },
+  "resources": {
+    "iron": {
+      "activatorEditorIdPrefixes": ["MineOreIron"],
+      "displayName": "Minério de Ferro",
+      "itemFormId": 466163,
+      "requiredRank": "novice",
+      "activityDefinitionId": "local-test-mining"
+    },
+    "corundum": {
+      "activatorEditorIdPrefixes": ["MineOreCorundum"],
+      "displayName": "Minério de Coríndon",
+      "itemFormId": 371931,
+      "requiredRank": "adept",
+      "activityDefinitionId": "local-test-mining-adept"
+    },
+    "silver": {
+      "activatorEditorIdPrefixes": ["MineOreSilver"],
+      "displayName": "Minério de Prata",
+      "itemFormId": 371935,
+      "requiredRank": "adept",
+      "activityDefinitionId": "local-test-mining-adept"
+    },
+    "gold": {
+      "activatorEditorIdPrefixes": ["MineOreGold"],
+      "displayName": "Minério de Ouro",
+      "itemFormId": 371934,
+      "requiredRank": "expert",
+      "activityDefinitionId": "local-test-mining-expert"
+    },
+    "orichalcum": {
+      "activatorEditorIdPrefixes": ["MineOreOrichalcum"],
+      "displayName": "Minério de Oricalco",
+      "itemFormId": 371933,
+      "requiredRank": "master",
+      "activityDefinitionId": "local-test-mining-master"
+    },
+    "quicksilver": {
+      "activatorEditorIdPrefixes": ["MineOreQuicksilver"],
+      "displayName": "Minério de Mercúrio",
+      "itemFormId": 371938,
+      "requiredRank": "master",
+      "activityDefinitionId": "local-test-mining-master"
+    },
+    "controlled-dwemer": {
+      "activatorEditorIdPrefixes": ["AetheriusDwemerDeposit"],
+      "displayName": "Metal Dwemer (depósito controlado)",
+      "itemFormId": 899234,
+      "requiredRank": "master",
+      "activityDefinitionId": "local-test-mining-master"
+    }
+  },
+  "noviceYield": {
+    "ironFormId": 466163,
+    "coalFormId": 210784,
+    "coalDisplayName": "Bastão de carvão",
+    "quantityPerCycle": 1
+  },
+  "gems": {
+    "commonChancePercent": {
+      "novice": 0,
+      "apprentice": 1,
+      "adept": 2,
+      "expert": 3,
+      "master": 0
+    },
+    "commonFormIds": [408386, 408387, 408388, 408389, 408390],
+    "commonDisplayNames": ["Rubi", "Esmeralda", "Safira", "Granada", "Ametista"]
+  }
+}

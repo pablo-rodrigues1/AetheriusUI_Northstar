@@ -1,0 +1,49 @@
+{
+  "id": "imperialLegion",
+  "name": "$EMPIRE",
+  "ranks": [
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CW01A", "stage": 200 }
+      ],
+      "maleTitle": "$AUXILIARY",
+      "femaleTitle": "$AUXILIARY"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWSiegeObj", "stage": 9000 }
+      ],
+      "maleTitle": "$QUAESTOR",
+      "femaleTitle": "$QUAESTOR"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission03", "stage": 200 },
+        { "quest": "CWFortSiegeFort", "stage": 9000 }
+      ],
+      "maleTitle": "$PRAEFECT",
+      "femaleTitle": "$PRAEFECT"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission07", "stage": 200 },
+        { "quest": "CWFortSiegeFort", "stage": 9000 }
+      ],
+      "maleTitle": "$TRIBUNE",
+      "femaleTitle": "$TRIBUNE"
+    },
+    {
+      "requireAll": true,
+      "requirements": [
+        { "quest": "CWMission04", "stage": 200 }
+      ],
+      "maleTitle": "$LEGATE",
+      "femaleTitle": "$LEGATE"
+    }
+  ],
+	"gameFactionCheck":"CWImperialFaction"
+}

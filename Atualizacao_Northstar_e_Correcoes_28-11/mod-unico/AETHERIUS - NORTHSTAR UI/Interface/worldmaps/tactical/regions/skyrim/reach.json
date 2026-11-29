@@ -1,0 +1,16 @@
+{
+	"factionId":"empire",
+	"loc":"ReachHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionReach",
+	"survival": {
+		"1":"freezing",
+		"2":"cold",
+		"3":"cold",
+		"4":"cold"
+	}
+}

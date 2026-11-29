@@ -1,0 +1,138 @@
+diff --git a/client/ui-core/modules/house/house-module.css b/client/ui-core/modules/house/house-module.css
+--- a/client/ui-core/modules/house/house-module.css
++++ b/client/ui-core/modules/house/house-module.css
+@@ -1,71 +1,66 @@
+-.module-content.sh-core-content {
+-  display: flex;
+-  padding: 0;
+-  overflow: hidden;
+-}
+-.aetherius-house-module {
+-  display: flex;
+-  flex: 1;
+-  flex-direction: column;
+-  min-height: 0;
+-  min-width: 0;
+-}
+-.sh-core-status {
+-  margin: 16px 24px;
+-}
++/* Casas — Northstar (28/11): moldura translúcida da Classe, paleta Norden, sem caixas em volta de textos. */
++.shell.is-house-workspace .world-shade { background: rgba(0,0,0,.12) !important; }
++.shell.is-house-workspace .workspace-frame { background: rgba(0,0,0,.73); border: 0; box-shadow: 0 22px 60px rgba(0,0,0,.32); }
++.shell.is-house-workspace .workspace-topline,.shell.is-house-workspace .module-content,.shell.is-house-workspace .workspace-footer { background: transparent; }
++.shell.is-house-workspace .shell-header,.shell.is-house-workspace .shell-footer,.shell.is-house-workspace .close-button,.shell.is-house-workspace kbd { border: 0; }
++.shell.is-house-workspace .close-button,.shell.is-house-workspace .workspace-heading h1 { color: #f4f4f4; }
++.shell.is-house-workspace .workspace-rule { display: none; }
++
++.module-content.sh-core-content { display: flex; padding: 0; overflow: hidden; }
++.aetherius-house-module { display: flex; flex: 1; height: 100%; flex-direction: column; min-height: 0; min-width: 0; }
++.sh-core-status { margin: 16px clamp(20px,2.2vw,40px); color: #d4d8db; }
++
+ #skyhouses.sh-embedded {
+-  position: relative;
+-  inset: auto;
+-  z-index: auto;
+-  flex: 1;
+-  width: 100%;
+-  min-height: 0;
+-  pointer-events: auto;
+-  background: transparent;
++  --sh-text: #f0f1f1; --sh-secondary: #d4d8db; --sh-muted: #b7bec2; --sh-line: #ffffff1c; --sh-active: #e6e6e6; --sh-action: #e6e6e6;
++  position: relative; inset: auto; z-index: auto; flex: 1; width: 100%; min-height: 0;
++  pointer-events: auto; background: transparent; text-shadow: none;
++  font: 15px/1.55 'Sovngarde', 'Segoe UI', sans-serif; letter-spacing: .02em;
+ }
+ #skyhouses.sh-embedded .sh-panel {
+-  inset: 0;
+-  width: 100%;
+-  height: 100%;
+-  max-width: none;
+-  max-height: none;
+-  margin: 0;
+-  padding: 12px 24px;
+-  background: transparent;
+-  box-shadow: none;
+-}
+-#skyhouses.sh-embedded .sh-panel > .sh-row:first-child {
+-  padding: 4px 0 6px;
+-}
+-#skyhouses.sh-embedded h1 {
+-  font-size: 28px;
+-  margin: 4px 0 6px;
+-}
+-#skyhouses.sh-embedded .sh-crest {
+-  width: 42px;
+-  height: 48px;
+-}
+-#skyhouses.sh-embedded .sh-panel > .sh-stats {
+-  margin-top: 6px;
+-}
+-#skyhouses.sh-embedded .sh-panel > .sh-stats .sh-stat {
+-  padding-top: 5px;
+-  padding-bottom: 7px;
+-}
+-#skyhouses.sh-embedded .sh-panel > .sh-stats .sh-stat-value {
+-  font-size: 20px;
+-  margin-top: 2px;
+-}
+-#skyhouses.sh-embedded nav {
+-  margin: 8px 0;
+-  padding-bottom: 5px;
+-  gap: 2px;
+-}
+-#skyhouses.sh-embedded nav button {
+-  min-height: 34px;
+-  padding: 6px 8px;
+-  font-size: 12px;
+-}
+-#skyhouses.sh-embedded footer {
+-  padding-top: 7px;
++  inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0;
++  padding: 4px clamp(20px,2.2vw,40px) 12px; background: transparent; box-shadow: none; border: 0;
+ }
++#skyhouses.sh-embedded h1, #skyhouses.sh-embedded h2,
++#skyhouses.sh-embedded .sh-member-name, #skyhouses.sh-embedded .sh-stat-value { font-family: 'Sovngarde', Georgia, serif; }
++
++/* Cabeçalho: brasão grande, nome em destaque, fechar discreto. */
++#skyhouses.sh-embedded .sh-panel > .sh-row:first-child { padding: 6px 0 14px; border-bottom: 1px solid var(--sh-line); flex-wrap: nowrap; gap: 18px; }
++#skyhouses.sh-embedded .sh-crest { width: 78px; height: 86px; margin: 0; color: var(--sh-text); }
++#skyhouses.sh-embedded .sh-crest::before { inset: 16px 12px; border-color: #ffffff38; }
++#skyhouses.sh-embedded .sh-crest .sh-icon { width: 36px; height: 36px; stroke-width: 1.2; }
++#skyhouses.sh-embedded h1 { font-size: clamp(26px,2.4vw,40px); letter-spacing: .06em; margin: 4px 0 4px; text-transform: uppercase; }
++#skyhouses.sh-embedded .sh-tag { font-size: 11px; letter-spacing: .26em; color: var(--sh-muted); }
++#skyhouses.sh-embedded .sh-panel > .sh-row:first-child > button { border: 0; background: none; color: var(--sh-muted); min-height: 0; padding: 6px 4px; font-size: 12px; letter-spacing: .14em; }
++#skyhouses.sh-embedded .sh-panel > .sh-row:first-child > button:hover { color: var(--sh-text); background: none; }
++
++/* Estatísticas: números grandes separados por filetes, sem fundo. */
++#skyhouses.sh-embedded .sh-panel > .sh-stats { margin-top: 0; border-bottom: 1px solid var(--sh-line); }
++#skyhouses.sh-embedded .sh-stat { padding: 14px 22px 16px; }
++#skyhouses.sh-embedded .sh-stat small { font-size: 11px; letter-spacing: .2em; text-transform: uppercase; }
++#skyhouses.sh-embedded .sh-stat-value { font-size: 24px; margin-top: 6px; }
++
++/* Abas: só texto e sublinhado. */
++#skyhouses.sh-embedded nav { margin: 6px 0 10px; padding-bottom: 0; gap: 4px; border-bottom: 1px solid var(--sh-line); }
++#skyhouses.sh-embedded nav button { min-height: 40px; padding: 8px 12px; font-size: 12px; letter-spacing: .16em; text-transform: uppercase; color: var(--sh-muted); background: none; }
++#skyhouses.sh-embedded nav button:hover { background: none; color: var(--sh-text); }
++#skyhouses.sh-embedded nav button.selected { background: none; color: var(--sh-active); box-shadow: inset 0 -1px var(--sh-active); }
++
++/* Conteúdo: linhas com filete, sem cartões. */
++#skyhouses.sh-embedded .sh-row { padding: 12px 0; }
++#skyhouses.sh-embedded h2 { font-size: 18px; letter-spacing: .1em; text-transform: uppercase; margin: 14px 0 8px; }
++#skyhouses.sh-embedded p { color: var(--sh-secondary); }
++#skyhouses.sh-embedded .sh-member-name { font-size: 18px; }
++#skyhouses.sh-embedded .sh-avatar { border: 0; background: none; color: var(--sh-secondary); }
++#skyhouses.sh-embedded .sh-badge { border: 0; background: none; padding: 0; color: var(--sh-muted); font-size: 11px; letter-spacing: .16em; text-transform: uppercase; }
++#skyhouses.sh-embedded .sh-note { border: 0; border-left: 1px solid #ffffff42; background: none; padding: 6px 0 6px 14px; }
++#skyhouses.sh-embedded .sh-commander { border: 0; border-top: 1px solid var(--sh-line); border-bottom: 1px solid var(--sh-line); background: none; padding: 16px 0; border-radius: 0; }
++#skyhouses.sh-embedded .sh-castle-doors .sh-row { border: 0; border-bottom: 1px solid var(--sh-line); background: none; padding: 12px 0; }
++
++/* Controles: discretos, só filete inferior nos campos. */
++#skyhouses.sh-embedded button, #skyhouses.sh-embedded input, #skyhouses.sh-embedded select { font-family: inherit; font-size: 13px; letter-spacing: .06em; }
++#skyhouses.sh-embedded button { background: none; border: 1px solid #ffffff2b; }
++#skyhouses.sh-embedded button.sh-primary { border-color: #e6e6e670; background: #e6e6e609; }
++#skyhouses.sh-embedded input, #skyhouses.sh-embedded select { border: 0; border-bottom: 1px solid #ffffff40; border-radius: 0; background: transparent; }
++#skyhouses.sh-embedded option { background: #101010; }
++#skyhouses.sh-embedded .sh-content { scrollbar-color: #62686b transparent; }
++#skyhouses.sh-embedded footer { padding-top: 8px; font-size: 11px; color: var(--sh-muted); }
+

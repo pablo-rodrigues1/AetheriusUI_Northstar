@@ -1,0 +1,11 @@
+{
+	"worldName":"WYRMSTOOTH",
+	"worldID":"0xD62",
+	"mapRegion":"seaofghosts",
+	"plugin":"Wyrmstooth.esp",
+	"description":"Wyrmstooth is a secluded island in the Sea of Ghosts, northwest of Skyrim, known for its treacherous cliffs and harsh climate. It lies along one of the East Empire Company's main trade routes.",
+	"symbol":13,
+	"priority": 70,
+	"clouds":"sky/wyrmstoothworldmapcloudbank.nif",
+	"warmupWorld":1
+}

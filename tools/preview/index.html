@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>Preview UI Aetherius</title>
+<!-- Monta um módulo da UI Core com dados de exemplo, dentro da moldura do shell, sem o jogo.
+     ?module=<id do módulo CEF>  ·  &base=oficial para ver o tema oficial (sem o overlay). -->
+<style>
+  body { margin: 0; background: #2b3026; }
+  .shell { opacity: 1 !important; pointer-events: auto !important; }
+</style>
+</head>
+<body>
+<div id="aetherius-shell" class="shell is-open is-workspace">
+  <div class="world-shade"></div>
+  <section id="workspace-view" class="workspace-view">
+    <div class="workspace-frame">
+      <div class="workspace-main">
+        <header class="workspace-topline">
+          <div class="workspace-heading"><h1 id="workspace-title">MENU</h1><span class="workspace-route" id="workspace-route">/</span></div>
+          <div class="workspace-actions"><span class="key-hints"><kbd>TAB</kbd> Fechar <kbd>ESC</kbd> Voltar</span></div>
+        </header>
+        <main id="module-content" class="module-content"><div id="preview-mount" class="module-mount"></div></main>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+(async () => {
+  const q = new URLSearchParams(location.search);
+  const id = q.get('module') || 'inventory';
+  const base = q.get('base') === 'oficial' ? '/oficial/ui/' : '/ui/';
+  const fixtures = await import('./fixtures.js');
+  const baseElement = document.createElement('base'); baseElement.href = base; document.head.appendChild(baseElement);
+  const fx = fixtures[id];
+  if (!fx) { document.body.textContent = 'Sem dados de exemplo para o módulo ' + id; return; }
+  const load = (file, css) => new Promise((ok, fail) => {
+    const n = document.createElement(css ? 'link' : 'script');
+    if (css) { n.rel = 'stylesheet'; n.href = file.startsWith('/') ? file.replace('/client/', base === '/ui/' ? '/client/' : '/oficial-client/') : base + file; } else { n.src = file.startsWith('/') ? file.replace('/client/', base === '/ui/' ? '/client/' : '/oficial-client/') : base + file; }
+    n.onload = ok; n.onerror = () => fail(new Error('falhou ' + file)); document.head.appendChild(n);
+  });
+  // Mesma ordem do index.html da UI Core: base, módulos, e o tema por último.
+  for (const f of ['frontend/styles.css', 'frontend/components.css', ...fx.styles]) await load(f, true);
+  if (base === '/ui/') await load('frontend/theme.css', true);
+  document.getElementById('workspace-title').textContent = fx.title;
+  document.getElementById('workspace-route').textContent = fx.route;
+  fx.setup(window);
+  for (const f of fx.scripts) await load(f, false);
+  await fx.mount(window, document.getElementById('preview-mount'));
+  document.body.dataset.ready = '1';
+})().catch(e => { document.body.dataset.ready = 'erro'; document.body.insertAdjacentHTML('beforeend', '<pre style="color:#f88">' + e.stack + '</pre>'); });
+</script>
+</body>
+</html>
+
+

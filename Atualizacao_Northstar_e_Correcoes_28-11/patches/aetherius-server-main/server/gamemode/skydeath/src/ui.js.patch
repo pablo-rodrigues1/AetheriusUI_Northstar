@@ -1,0 +1,44 @@
+diff --git a/server/gamemode/skydeath/src/ui.js b/server/gamemode/skydeath/src/ui.js
+--- a/server/gamemode/skydeath/src/ui.js
++++ b/server/gamemode/skydeath/src/ui.js
+@@ -5,16 +5,16 @@ function renderHud(model) {
+     let style=document.getElementById('skydeath-style');
+     if(!style){style=document.createElement('style');style.id='skydeath-style';document.head.appendChild(style);}
+     style.textContent=`
+-    #skydeath-hud{--gold:#91c5a4;--mint:#91c5a4;--muted:#b9bcb3;position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:290px;z-index:2147483000;pointer-events:none;color:#e8e5dc;font-family:Georgia,'Times New Roman',serif;text-shadow:0 2px 5px #000}
++    #skydeath-hud{--gold:#e6e6e6;--mint:#e6e6e6;--muted:#b9bcb3;position:fixed;right:3vw;top:50%;transform:translateY(-50%);width:290px;z-index:2147483000;pointer-events:none;color:#e8e5dc;font-family:Georgia,'Times New Roman',serif;text-shadow:0 2px 5px #000}
+     #skydeath-hud *{box-sizing:border-box}
+-    #skydeath-hud .sd-message,#skydeath-hud .sd-action{background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8b968d55;border-top:2px solid #91c5a488;border-radius:8px;box-shadow:0 22px 70px #0009,inset 0 0 70px #91c5a405}
++    #skydeath-hud .sd-message,#skydeath-hud .sd-action{background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8f8f8f55;border-top:2px solid #e6e6e688;border-radius:8px;box-shadow:0 22px 70px #0009,inset 0 0 70px #e6e6e605}
+     #skydeath-hud .sd-action{display:flex;align-items:center;gap:13px;margin:14px 0;padding:14px 16px}
+-    #skydeath-hud .sd-key{min-width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #91c5a488;border-radius:4px;background:linear-gradient(100deg,#91c5a420,#91c5a408);color:#dce5da;font:12px Georgia,serif}
++    #skydeath-hud .sd-key{min-width:36px;height:36px;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:1px solid #e6e6e688;border-radius:4px;background:linear-gradient(100deg,#e6e6e620,#e6e6e608);color:#dce5da;font:12px Georgia,serif}
+     #skydeath-hud .sd-label{font-size:17px;font-weight:normal;letter-spacing:.3px}
+     #skydeath-hud small{display:block;color:#b9bcb3;font:12px/1.7 Arial,sans-serif;margin-top:5px}
+     #skydeath-hud .sd-message{padding:16px 18px}
+     #skydeath-hud .sd-clock{font:24px Georgia,serif;color:#dce5da;font-variant-numeric:tabular-nums;margin:0 0 8px}
+-    #skydeath-hud .sd-note{border-left:2px solid #91c5a488;padding:10px 14px;background:#91c5a408;color:#c5c8bf;font:12px/1.7 Arial,sans-serif;margin-top:12px}
++    #skydeath-hud .sd-note{border-left:2px solid #e6e6e688;padding:10px 14px;background:#e6e6e608;color:#c5c8bf;font:12px/1.7 Arial,sans-serif;margin-top:12px}
+     @media(max-width:900px){#skydeath-hud{width:245px}#skydeath-hud .sd-label{font-size:15px}}
+     `;
+     root=document.createElement('aside');root.id='skydeath-hud';document.body.appendChild(root);
+@@ -36,15 +36,15 @@ function renderWeakness(model){
+  let root=document.getElementById('skydeath-weakness');
+  if(!root){
+   const style=document.createElement('style');style.textContent=`
+-  #skydeath-weakness{position:fixed;right:3vw;bottom:14vh;z-index:2147482999;pointer-events:none;display:flex;gap:12px;align-items:center;max-width:280px;padding:13px 16px;border:1px solid #8b968d55;border-top:2px solid #91c5a488;border-radius:8px;color:#e8e5dc;background:linear-gradient(120deg,#000000cc,#000000cc);box-shadow:0 22px 70px #0009,inset 0 0 70px #91c5a405;font:12px/1.7 Arial,sans-serif;text-shadow:0 2px 5px #000}
++  #skydeath-weakness{position:fixed;right:3vw;bottom:14vh;z-index:2147482999;pointer-events:none;display:flex;gap:12px;align-items:center;max-width:280px;padding:13px 16px;border:1px solid #8f8f8f55;border-top:2px solid #e6e6e688;border-radius:8px;color:#e8e5dc;background:linear-gradient(120deg,#000000cc,#000000cc);box-shadow:0 22px 70px #0009,inset 0 0 70px #e6e6e605;font:12px/1.7 Arial,sans-serif;text-shadow:0 2px 5px #000}
+   #skydeath-weakness,#skydeath-weakness *{box-sizing:border-box}
+   #skydeath-weakness[hidden]{display:none}
+-  #skydeath-weakness svg{width:39px;height:45px;padding:5px;flex-shrink:0;color:#91c5a4;border:1px solid #91c5a455;border-radius:6px 6px 14px 14px;background:linear-gradient(145deg,#91c5a418,#080b0922)}
++  #skydeath-weakness svg{width:39px;height:45px;padding:5px;flex-shrink:0;color:#e6e6e6;border:1px solid #e6e6e655;border-radius:6px 6px 14px 14px;background:linear-gradient(145deg,#e6e6e618,#080b0922)}
+   #skydeath-weakness strong{font:15px Georgia,serif;font-weight:normal;letter-spacing:.3px}
+   #skydeath-weakness .sd-w-time{color:#dce5da;font-variant-numeric:tabular-nums}
+   #skydeath-weakness .sd-w-stats{font-size:10px;color:#b9bcb3}
+   #skydeath-weakness.sd-w-new svg{animation:sd-w-pulse .7s ease-out 3}
+-  @keyframes sd-w-pulse{50%{filter:drop-shadow(0 0 7px #91c5a4);transform:scale(1.08)}}
++  @keyframes sd-w-pulse{50%{filter:drop-shadow(0 0 7px #e6e6e6);transform:scale(1.08)}}
+   `;
+   document.head.appendChild(style);root=document.createElement('aside');root.id='skydeath-weakness';document.body.appendChild(root);
+   const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','0 0 40 48');svg.setAttribute('aria-label','Ferimentos profundos');
+

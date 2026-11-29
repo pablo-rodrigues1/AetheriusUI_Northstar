@@ -1,0 +1,13 @@
+diff --git a/server/gamemode/sky-houses/src/client.js b/server/gamemode/sky-houses/src/client.js
+--- a/server/gamemode/sky-houses/src/client.js
++++ b/server/gamemode/sky-houses/src/client.js
+@@ -32,7 +32,7 @@ function owner(ctx,render,nativeMenu){
+ function input(ctx,nativeMenu,controls,paintPoints){
+   const sp=ctx.sp,g=(typeof sp.storage.skyHousesGeneration==='number'?sp.storage.skyHousesGeneration:0)+1;sp.storage.skyHousesGeneration=g;sp.storage.skyHousesClientVersion='20261110-tab-r1';
+   const send=(a,d={})=>ctx.sendEvent(a,JSON.stringify(d));let esc=false,activateDown=false,lastHint=0,hintText='',activePoint=null,closing=false;
+-  const hint=text=>{let el=document.getElementById('skyhouses-bank-hint');if(!el){el=document.createElement('div');el.id='skyhouses-bank-hint';el.style.cssText='position:fixed;left:50%;top:57%;transform:translateX(-50%);pointer-events:none;z-index:2147482949;font:17px Georgia,serif;color:#e8e5dc;text-shadow:0 2px 5px #000;background:linear-gradient(90deg,transparent,#000000cc,transparent);padding:12px 28px;border-bottom:1px solid #91c5a444';document.body.appendChild(el);}el.textContent=text;el.hidden=!text;};
++  const hint=text=>{let el=document.getElementById('skyhouses-bank-hint');if(!el){el=document.createElement('div');el.id='skyhouses-bank-hint';el.style.cssText='position:fixed;left:50%;top:57%;transform:translateX(-50%);pointer-events:none;z-index:2147482949;font:17px Georgia,serif;color:#e8e5dc;text-shadow:0 2px 5px #000;background:linear-gradient(90deg,transparent,#000000cc,transparent);padding:12px 28px;border-bottom:1px solid #e6e6e644';document.body.appendChild(el);}el.textContent=text;el.hidden=!text;};
+   sp.on('modEvent',e=>{if(ctx._expired!==true&&sp.storage.skyHousesGeneration===g&&e.eventName==='AetheriusUI.FocusState')sp.storage.skyHousesCoreFocused=e.strArg==='true';});
+   sp.on('browserMessage',e=>{if(ctx._expired===true||sp.storage.skyHousesGeneration!==g||e.arguments?.[0]!=='sky-houses')return;const [,a,raw]=e.arguments;if(typeof a==='string'&&typeof raw==='string'&&raw.length<=4096)try{send(a,JSON.parse(raw));}catch{}});
+   sp.on('update',()=>{
+

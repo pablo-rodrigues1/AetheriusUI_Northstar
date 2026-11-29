@@ -1,0 +1,13 @@
+diff --git a/client/ui-core/frontend/container/container.css b/client/ui-core/frontend/container/container.css
+--- a/client/ui-core/frontend/container/container.css
++++ b/client/ui-core/frontend/container/container.css
+@@ -1,7 +1,7 @@
+ /* Aetherius (09/11): tela de baú (container/container.js) no mesmo padrão do inventário da UI CORE
+    (modules/inventory/inventory-module.css): fonte, branco/cinza com verde de destaque, painéis escuros
+    em gradiente, linha selecionada com contorno claro e a prévia 3D do item no centro. */
+-#aetherius-container{--ct-white:#f3f3f1;--ct-dim:#aaaead;--ct-green:#69CF99;--ct-red:#ec9180;--ct-line:#b9bcb92a;position:fixed;inset:0;z-index:40;color:var(--ct-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
++#aetherius-container{--ct-white:#f3f3f1;--ct-dim:#aaaead;--ct-green:#e6e6e6;--ct-red:#ec9180;--ct-line:#b9bcb92a;position:fixed;inset:0;z-index:40;color:var(--ct-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
+ #aetherius-container.is-open{opacity:1;pointer-events:auto}
+ #aetherius-container *{box-sizing:border-box}
+ #aetherius-container button{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0;cursor:pointer}
+

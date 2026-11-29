@@ -1,0 +1,108 @@
+diff --git a/client/admin-panel/app.js b/client/admin-panel/app.js
+--- a/client/admin-panel/app.js
++++ b/client/admin-panel/app.js
+@@ -528,8 +528,8 @@ function scopeForRequest(type,data={}) {
+     if(!state.jarlAdmin||!staffScope('advanced'))return;
+     const box=dialog('Governos das cidades','jarl');box.classList.add('jg-panel');box.parentElement.style.gridTemplateRows='minmax(0,1fr)';
+     if(!document.getElementById('jg-style')){const style=node('style');style.id='jg-style';style.textContent=`
+-      #aetherius-admin .jg-panel{width:min(1120px,100%);height:100%;min-height:0;max-height:100%;padding:26px;display:flex;flex-direction:column;overflow:hidden;background:#111916;color:#e9eee8;border:1px solid #344a3d;border-radius:10px}
+-      .jg-panel>h2{display:none}.jg-header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}.jg-eyebrow{font-size:10px;letter-spacing:2.4px;text-transform:uppercase;color:#94af9b;margin-bottom:7px}.jg-header h2{font:30px Georgia,serif!important;color:#e9eee8!important}.jg-subtitle{color:#a5b4aa;font-size:13px;margin-top:8px!important}.jg-body{flex:1;overflow:auto;min-height:0;padding:0 6px 8px 0}.jg-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.jg-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid #344a3d;padding-bottom:10px}.jg-tabs button[aria-selected="true"]{color:#9ee2b4;border-color:#548a62;background:#294b3033}.jg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.jg-card{display:flex;flex-direction:column;background:linear-gradient(140deg,#1b2921,#151f1a);border:1px solid #334339;border-radius:8px;padding:18px;gap:12px;min-width:0}.jg-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.jg-number{color:#819b88;font-size:11px;letter-spacing:2px}.jg-badge{font-size:11px;padding:3px 9px;border:1px solid #495442;border-radius:20px;color:#d4ccab;white-space:nowrap}.jg-badge.occupied{color:#9ee2b4;border-color:#355e44;background:#294b3033}.jg-card h3{font:26px Georgia,serif!important;color:#f0f0df!important}.jg-king{font-size:13px;min-height:20px;color:#c4d2c9}.jg-links{display:grid;gap:8px;font-size:12px;border-top:1px solid #ffffff12;padding-top:12px}.jg-link{display:flex;justify-content:space-between;gap:12px}.jg-link span:last-child{color:#99ac9e;text-align:right}.jg-card button{margin-top:auto!important;width:100%}.jg-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff16;padding-top:12px;margin-top:16px;font-size:12px;color:#a9b8ae}.jg-status{flex:1}.jg-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:20px}.jg-section{padding:20px;border:1px solid #35483b;border-radius:8px;background:#18221c}.jg-section h3{font:22px Georgia,serif!important;margin-bottom:14px!important}.jg-section p{font-size:13px;color:#b8c8bd;line-height:1.6}.jg-section label{font-size:13px!important}.jg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.jg-history{border-top:1px solid #364538;padding-top:12px;margin-top:12px}.jg-history small{font-size:11px!important}.jg-history p{overflow-wrap:anywhere}.jg-danger{border-color:#775044!important;color:#efb7a5!important}.jg-current{font:22px Georgia,serif;margin:16px 0}.jg-empty{padding:25px;text-align:center;color:#b5c4b9}.jg-confirm{border-left:3px solid #9fbb8c;padding:14px;background:#263a2c;margin-top:18px}.jg-confirm p{margin-bottom:8px!important}
++      #aetherius-admin .jg-panel{width:min(1120px,100%);height:100%;min-height:0;max-height:100%;padding:26px;display:flex;flex-direction:column;overflow:hidden;background:rgba(24,24,24,.94);color:#dedede;border:1px solid rgba(255,255,255,.16);border-radius:0;font-family:Sovngarde,serif}
++      .jg-panel>h2{display:none}.jg-header{display:flex;justify-content:space-between;gap:20px;align-items:flex-start;margin-bottom:22px}.jg-eyebrow{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#a5a5a5;margin-bottom:7px}.jg-header h2{font:30px Sovngarde,serif!important;color:#dedede!important}.jg-subtitle{color:#a5a5a5;font-size:13px;margin-top:8px!important}.jg-body{flex:1;overflow:auto;min-height:0;padding:0 6px 8px 0}.jg-toolbar{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-bottom:20px}.jg-tabs{display:flex;gap:8px;margin-bottom:20px;border-bottom:1px solid #ffffff29;padding-bottom:10px}.jg-tabs button[aria-selected="true"]{color:#fff;border-color:#ffffff80;background:#ffffff12}.jg-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:30px;row-gap:26px}.jg-card{display:flex;flex-direction:column;background:none;border:0;border-top:1px solid #ffffff29;border-radius:0;padding:14px 0 0;gap:12px;min-width:0}.jg-card-head{display:flex;justify-content:space-between;align-items:center;gap:8px}.jg-number{color:#8f8f8f;font-size:11px;letter-spacing:2px}.jg-badge{font-size:11px;padding:0;color:#a5a5a5;white-space:nowrap}.jg-badge.occupied{color:#dedede}.jg-card h3{font:26px Sovngarde,serif!important;color:#dedede!important}.jg-king{font-size:13px;min-height:20px;color:#c4c4c4}.jg-links{display:grid;gap:8px;font-size:12px;border-top:1px solid #ffffff12;padding-top:12px}.jg-link{display:flex;justify-content:space-between;gap:12px}.jg-link span:last-child{color:#a5a5a5;text-align:right}.jg-card button{margin-top:auto!important;width:100%}.jg-footer{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid #ffffff16;padding-top:12px;margin-top:16px;font-size:12px;color:#a5a5a5}.jg-status{flex:1}.jg-columns{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:30px}.jg-section{padding:0;border:0;border-radius:0;background:none}.jg-section h3{font:22px Sovngarde,serif!important;margin:18px 0 14px!important}.jg-section p{font-size:13px;color:#b8b8b8;line-height:1.6}.jg-section label{font-size:13px!important}.jg-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.jg-history{border-top:1px solid #ffffff29;padding-top:12px;margin-top:12px}.jg-history small{font-size:11px!important}.jg-history p{overflow-wrap:anywhere}.jg-danger{border-color:#775044!important;color:#efb7a5!important}.jg-current{font:22px Sovngarde,serif;margin:16px 0}.jg-empty{padding:25px;text-align:center;color:#a5a5a5}.jg-confirm{border-top:1px solid #ffffff29;padding:14px 0 0;background:none;margin-top:18px}.jg-confirm p{margin-bottom:8px!important}
+       @media(max-width:900px){.jg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.jg-columns{grid-template-columns:1fr}.jg-panel{padding:18px!important}}@media(max-width:560px){.jg-grid{grid-template-columns:1fr}.jg-header{gap:8px}.jg-header h2{font-size:24px!important}.jg-footer{flex-wrap:wrap}}
+     `;document.head.append(style);}
+     const header=node('header',null,'jg-header'),heading=node('div');heading.append(node('div','Administração · Aetherius','jg-eyebrow'),node('h2','Governos das cidades'),node('p','Nove cidades. Um governo permanente para cada capital.','jg-subtitle'));
+@@ -538,8 +538,8 @@ function scopeForRequest(type,data={}) {
+     const refresh=jarlIconButton('Atualizar consulta',()=>call({command:'snapshot'}));footer.append(status,refresh);
+     const tabs=node('nav',null,'jg-tabs');tabs.setAttribute('role','tablist');tabs.setAttribute('aria-label','Governos');
+     body.id='jg-government-content';body.setAttribute('role','tabpanel');
+-    const tabButtons=['Reis','Lords'].map(name=>{const b=button(name,()=>{activeTab=name;selected=null;paint();});b.setAttribute('role','tab');b.id='jg-tab-'+name.toLowerCase();b.setAttribute('aria-controls',body.id);tabs.append(b);return b;});
+-    tabs.addEventListener('keydown',event=>{if(busy||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const next=event.key==='Home'?0:event.key==='End'?1:activeTab==='Reis'?1:0;tabButtons[next].click();tabButtons[next].focus();});
++    const tabButtons=['Reis','Lords','Domínios'].map(name=>{const b=button(name,()=>{activeTab=name;selected=null;paint();});b.setAttribute('role','tab');b.id='jg-tab-'+name.toLowerCase();b.setAttribute('aria-controls',body.id);tabs.append(b);return b;});
++    tabs.addEventListener('keydown',event=>{if(busy||!['ArrowLeft','ArrowRight','Home','End'].includes(event.key))return;event.preventDefault();const current=tabButtons.findIndex(b=>b.textContent===activeTab);const next=event.key==='Home'?0:event.key==='End'?tabButtons.length-1:(current+(event.key==='ArrowLeft'?-1:1)+tabButtons.length)%tabButtons.length;tabButtons[next].click();tabButtons[next].focus();});
+     box.append(header,tabs,body,footer);
+     let busy=false,data,selected=null,activeTab='Reis';
+     const call=async(payload)=>{
+@@ -555,6 +555,7 @@ function scopeForRequest(type,data={}) {
+     function paint(){
+       body.replaceChildren();for(const b of tabButtons){const current=b.textContent===activeTab;b.setAttribute('aria-selected',String(current));b.tabIndex=current?0:-1;}body.setAttribute('aria-labelledby','jg-tab-'+activeTab.toLowerCase());footer.style.display=activeTab==='Lords'?'none':'';
+       if(activeTab==='Lords')return;
++      if(activeTab==='Domínios'){political();return;}
+       const city=data.cities.find(c=>c.id===selected);
+       if(city){detail(city);return;}
+       const toolbar=node('div',null,'jg-toolbar');toolbar.append(button('Banco de Cyrodiil',()=>{dismissDialog();showCyrodiilAdmin();}));body.append(toolbar);
+@@ -567,6 +568,55 @@ function scopeForRequest(type,data={}) {
+         card.append(button('Administrar '+c.city,()=>{selected=c.id;paint();body.scrollTop=0;},'aap-primary'));grid.append(card);
+       }
+     }
++    function political(){
++      const map=data.political;
++      if(!map){body.append(node('p','Mapa político indisponível.'));return;}
++      const writable=state.access?.readOnly===false;
++      const capital=id=>data.territories.find(t=>t.id===id)?.capital||id;
++      const form=node('section',null,'jg-section');
++      body.append(form);
++      form.append(node('h3','Domínios e guerras'));
++      const ownerLabel=node('label','Reino dominante');
++      const owner=node('select');ownerLabel.append(owner);form.append(ownerLabel);
++      for(const hold of map.holds){const option=node('option',capital(hold.id));option.value=hold.id;owner.append(option);}
++      const choices=[];
++      for(const hold of map.holds){
++        const row=node('div'),label=node('label'),choice=node('input');
++        choice.type='checkbox';choice.value=hold.id;choice.disabled=!writable;
++        label.append(choice,' '+capital(hold.id)+' · '+capital(hold.owner));row.append(label);form.append(row);choices.push(choice);
++      }
++      const reasonLabel=node('label','Motivo da alteração'),reason=node('textarea');
++      reason.maxLength=300;reason.disabled=!writable;reasonLabel.append(reason);form.append(reasonLabel);
++      const confirmation=node('div');
++      const prepare=(command,label,fields)=>{
++        if(reason.value.trim().length<8){status.textContent='Informe um motivo com pelo menos 8 caracteres.';reason.focus();return;}
++        const payload={command,...fields,reason:reason.value.trim(),revision:data.revision};
++        confirmation.className='jg-confirm';
++        confirmation.replaceChildren(node('p',label+'?'),button('Confirmar',()=>call(payload),'aap-primary'),button('Cancelar',()=>{confirmation.replaceChildren();confirmation.className='';}));
++        confirmation.scrollIntoView({block:'nearest'});
++      };
++      const selectedHolds=()=>choices.filter(choice=>choice.checked).map(choice=>choice.value);
++      const annex=button('Anexar Holds',()=>{
++        const holds=selectedHolds();
++        if(!holds.length){status.textContent='Selecione as holds.';return;}
++        prepare('dominion-annex','Anexar '+holds.map(capital).join(', ')+' ao reino de '+capital(owner.value),{holds,owner:owner.value});
++      });
++      const release=button('Desanexar Holds',()=>{
++        const holds=selectedHolds();
++        if(!holds.length){status.textContent='Selecione as holds.';return;}
++        prepare('dominion-release','Restaurar os domínios originais de '+holds.map(capital).join(', '),{holds});
++      });
++      annex.disabled=release.disabled=!writable;
++      const actions=node('div',null,'jg-actions');actions.append(annex,release);form.append(actions);
++      form.append(node('h3','Guerras ativas'));
++      if(!map.wars.length)form.append(node('p','Nenhuma guerra ativa.'));
++      for(const war of map.wars){
++        const description=capital(war.attacker)+' contra '+war.targets.map(capital).join(', ');
++        const row=node('div',null,'jg-link'),end=button('Encerrar guerra',()=>prepare('war-end','Encerrar a guerra de '+description,{warId:war.id}));
++        end.disabled=!writable;row.append(node('span',description),end);form.append(row);
++      }
++      form.append(confirmation);enhanceSelects();
++    }
+     function detail(city){
+       body.append(button('Voltar às cidades',()=>{selected=null;paint();body.scrollTop=0;}));
+       const columns=node('div',null,'jg-columns');columns.style.marginTop='16px';const government=node('section',null,'jg-section'),connections=node('section',null,'jg-section');columns.append(government,connections);body.append(columns);
+@@ -1447,7 +1497,7 @@ function scopeForRequest(type,data={}) {
+       if (spec?.source || field==='item') { const picker=resourceInput(spec?.source || 'items', initial[field], field==='item' && !state.resources.includes('items') ? state.items : null, action.id.startsWith('weather.region.') && field==='regionKey' && initial[field]===undefined ? state.environmentRegion : null); input=picker.input; wrapper=picker.wrapper; }
+       else if (spec?.choices) { input=node('select'); for (const [key,text] of spec.choices) { const option=node('option',text); option.value=key; input.append(option); } }
+       else if (field === 'item') { input = node('select'); for (const item of state.items) { const option = node('option', item.label); option.value = item.id; input.append(option); } }
+-      else { input = node('input'); input.type = 'text'; if(spec?.type !== 'text'){ /* Aetherius: number vira texto numérico; o Meridian libera a digitação só em campo de texto */ input.inputMode='numeric'; input.pattern=spec?.min < 0 ? '-?[0-9]{1,7}' : '[0-9]{1,7}'; input.maxLength=spec?.min < 0 ? 8 : 7; input.dataset.min=String(spec?.min ?? (field==='quantity'?1:0)); input.dataset.max=String(spec?.max ?? (field==='quantity'?100:1000000)); input.title=`Número inteiro de ${input.dataset.min} a ${input.dataset.max}`; } else {input.maxLength=spec?.maxLength || 80; if(spec?.pattern) input.pattern=spec.pattern;} input.value=spec?.value ?? (field==='quantity'?'1':''); }
++      else { input = node('input'); input.type = 'text'; if(spec?.type !== 'text'){ /* Aetherius: number vira texto numérico; preserva o teclado numérico no CEF */ input.inputMode='numeric'; input.pattern=spec?.min < 0 ? '-?[0-9]{1,7}' : '[0-9]{1,7}'; input.maxLength=spec?.min < 0 ? 8 : 7; input.dataset.min=String(spec?.min ?? (field==='quantity'?1:0)); input.dataset.max=String(spec?.max ?? (field==='quantity'?100:1000000)); input.title=`Número inteiro de ${input.dataset.min} a ${input.dataset.max}`; } else {input.maxLength=spec?.maxLength || 80; if(spec?.pattern) input.pattern=spec.pattern;} input.value=spec?.value ?? (field==='quantity'?'1':''); }
+       if (!wrapper && initial[field] !== undefined) input.value=String(initial[field]);
+       input.required = true; inputs[field] = input; label.append(wrapper || input); form.append(label);
+     }
+@@ -1961,7 +2011,7 @@ function scopeForRequest(type,data={}) {
+     if(event.code===adminPanelKeyCode() && !event.defaultPrevented){event.preventDefault();if(!event.repeat)handleF7(true);return;}
+     if (!state.open || event.defaultPrevented || event.repeat) return;
+     if (event.key === 'Escape') { event.preventDefault(); windowMenu ? closeWindowSettings() : state.dialog ? dismissDialog() : close(); }
+-    // Aetherius: com o Meridian focado a tecla física não chega ao BrowserService.
++    // Aetherius: com o navegador focado a tecla física não chega ao BrowserService.
+ 
+     if (event.key === 'Tab' && state.dialog) {
+       const focusable = [...state.dialog.querySelectorAll('button:not(:disabled),input,select,textarea')].filter(el => !el.hidden && !el.disabled); const first = focusable[0]; const last = focusable.at(-1);
+

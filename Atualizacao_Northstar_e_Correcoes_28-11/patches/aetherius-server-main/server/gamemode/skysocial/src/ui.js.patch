@@ -1,0 +1,112 @@
+diff --git a/server/gamemode/skysocial/src/ui.js b/server/gamemode/skysocial/src/ui.js
+--- a/server/gamemode/skysocial/src/ui.js
++++ b/server/gamemode/skysocial/src/ui.js
+@@ -6,48 +6,48 @@ function render(model){
+   let theme=document.getElementById('skysocial-houses-theme');
+   if(!theme){theme=document.createElement('style');theme.id='skysocial-houses-theme';document.head.appendChild(theme);}
+   if(theme.dataset.version!=='aetherius-group-20261104-r2'){theme.textContent=`
+-#skysocial{--ink:#e8e5dc;--gold:#91c5a4;--mint:#91c5a4;--muted:#b9bcb3;position:fixed;inset:0;pointer-events:none;z-index:2147482900;color:var(--ink);font:14px Georgia,'Times New Roman',serif;text-shadow:0 2px 5px #000}
++#skysocial{--ink:#e8e5dc;--gold:#e6e6e6;--mint:#e6e6e6;--muted:#b9bcb3;position:fixed;inset:0;pointer-events:none;z-index:2147482900;color:var(--ink);font:14px Georgia,'Times New Roman',serif;text-shadow:0 2px 5px #000}
+ #skysocial *{box-sizing:border-box}#skysocial [hidden]{display:none!important}
+-#skysocial button,#skysocial input{font:inherit;color:inherit;background:#000000cc;border:1px solid #8b968d55;border-radius:3px;padding:8px 11px}
++#skysocial button,#skysocial input{font:inherit;color:inherit;background:#000000cc;border:1px solid #8f8f8f55;border-radius:3px;padding:8px 11px}
+ #skysocial button{cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:36px;transition:background .15s,border-color .15s}
+-#skysocial button:hover,#skysocial button.sel{border-color:var(--mint);background:#91c5a420;box-shadow:0 0 18px #91c5a408}
++#skysocial button:hover,#skysocial button.sel{border-color:var(--mint);background:#e6e6e620;box-shadow:0 0 18px #e6e6e608}
+ #skysocial button:disabled{opacity:.4;cursor:default}#skysocial input{border-radius:4px;max-width:100%;width:110px}#skysocial input:focus{outline:1px solid var(--mint);outline-offset:2px}
+ #skysocial small{font:12px/1.6 Arial,sans-serif;color:var(--muted)}#skysocial h2{font-size:21px;font-weight:normal;color:var(--mint);margin:8px 0 14px}#skysocial h3{font-size:16px;font-weight:normal;color:var(--mint);margin:10px 0 14px}
+-#skysocial .ss-panel{background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8b968d55;border-top:2px solid #91c5a488;border-radius:8px;box-shadow:0 22px 70px #0009,inset 0 0 70px #91c5a405;padding:22px}
++#skysocial .ss-panel{background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8f8f8f55;border-top:2px solid #e6e6e688;border-radius:8px;box-shadow:0 22px 70px #0009,inset 0 0 70px #e6e6e605;padding:22px}
+ #skysocial svg{width:21px;height:24px;flex-shrink:0;color:var(--mint)}#skysocial .ss-symbol{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;color:inherit}
+-#skysocial .ss-crest{width:64px;height:72px;display:grid;place-items:center;flex-shrink:0;color:var(--gold);border:1px solid #91c5a455;background:linear-gradient(145deg,#91c5a418,#080b0922);border-radius:8px 8px 22px 22px}
++#skysocial .ss-crest{width:64px;height:72px;display:grid;place-items:center;flex-shrink:0;color:var(--gold);border:1px solid #e6e6e655;background:linear-gradient(145deg,#e6e6e618,#080b0922);border-radius:8px 8px 22px 22px}
+ #skysocial .ss-crest .ss-symbol{width:36px;height:36px}#skysocial .ss-heading{flex:1;min-width:0}#skysocial .ss-heading h2{font-size:32px;color:var(--ink);letter-spacing:.3px;margin:8px 0;font-weight:normal;overflow-wrap:anywhere}
+ #skysocial .ss-eyebrow{font:10px Arial,sans-serif;letter-spacing:2.2px;color:var(--gold);margin-bottom:8px}
+ #skysocial .ss-party{position:absolute;left:2vw;bottom:5vh;display:grid;grid-template-columns:repeat(var(--cols),minmax(140px,190px));gap:4px 8px;max-width:38vw;pointer-events:auto}
+ #skysocial .ss-party-head{grid-column:1/-1;display:flex;align-items:center;gap:8px;color:var(--gold);font-size:12px}#skysocial .ss-party-head button{min-height:24px;font:12px Georgia;padding:3px 7px}
+-#skysocial .ss-member{padding:5px 8px;background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8b968d33;border-radius:4px;min-width:0}#skysocial .ss-name{display:flex;align-items:center;gap:6px;font-size:12px;margin:0}#skysocial .ss-name span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#skysocial .ss-crown{color:var(--gold)}#skysocial .ss-raid .ss-member{padding:4px 7px}#skysocial .ss-raid .ss-name{font-size:11px}
++#skysocial .ss-member{padding:5px 8px;background:linear-gradient(120deg,#000000cc,#000000cc);border:1px solid #8f8f8f33;border-radius:4px;min-width:0}#skysocial .ss-name{display:flex;align-items:center;gap:6px;font-size:12px;margin:0}#skysocial .ss-name span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#skysocial .ss-crown{color:var(--gold)}#skysocial .ss-raid .ss-member{padding:4px 7px}#skysocial .ss-raid .ss-name{font-size:11px}
+ #skysocial .ss-menu{position:absolute;left:50%;top:40%;transform:translate(-50%,-100%);width:265px;max-width:90vw;pointer-events:auto}
+ #skysocial .ss-menu button{display:flex;justify-content:flex-start;text-align:left;width:100%;margin-top:8px}#skysocial .ss-menu .ss-close{float:right;width:auto;min-height:28px;margin:0 0 8px 8px;padding:4px 8px}
+ #skysocial .ss-menu h2{font-size:19px;margin-top:4px}#skysocial .ss-create input{width:100%;margin:10px 0}
+ #skysocial .ss-popup{position:absolute;right:4vw;top:32vh;width:300px;max-width:92vw;pointer-events:auto}#skysocial .ss-popup button{display:flex;justify-content:flex-start;width:100%;text-align:left;margin-top:8px}#skysocial .ss-popup h2{font-size:21px}
+-#skysocial .ss-role{gap:12px;padding:12px!important}#skysocial .ss-role svg{width:30px;height:34px;padding:3px;border:1px solid #8b968d33;border-radius:5px 5px 12px 12px;background:#91c5a408}
++#skysocial .ss-role{gap:12px;padding:12px!important}#skysocial .ss-role svg{width:30px;height:34px;padding:3px;border:1px solid #8f8f8f33;border-radius:5px 5px 12px 12px;background:#e6e6e608}
+ #skysocial .ss-group{position:absolute;inset:5vh 5vw;pointer-events:auto;display:flex;flex-direction:column;padding:28px 32px}
+-#skysocial .ss-group-top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #8b968d22;padding-bottom:18px;flex-shrink:0}
+-#skysocial .ss-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 4px;flex-shrink:0}#skysocial .ss-stat{border:1px solid #8b968d33;border-radius:5px;background:linear-gradient(115deg,#91c5a40c,transparent);padding:13px 16px;min-width:0}
++#skysocial .ss-group-top{display:flex;align-items:center;justify-content:space-between;gap:20px;border-bottom:1px solid #8f8f8f22;padding-bottom:18px;flex-shrink:0}
++#skysocial .ss-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0 4px;flex-shrink:0}#skysocial .ss-stat{border:1px solid #8f8f8f33;border-radius:5px;background:linear-gradient(115deg,#e6e6e60c,transparent);padding:13px 16px;min-width:0}
+ #skysocial .ss-stat small{display:flex;align-items:center;gap:8px;letter-spacing:.4px}#skysocial .ss-stat-value{font-size:24px;color:#dce5da;margin-top:8px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+-#skysocial .ss-group-status{display:flex;justify-content:space-between;align-items:center;gap:12px;border-block:1px solid #8b968d33;padding:12px 0;margin:14px 0 0;flex-shrink:0}#skysocial .ss-group-status h3{margin:0;font-size:15px}
+-#skysocial .ss-roster{overflow:auto;flex:1;min-height:80px;margin:10px 0;padding-right:10px;scrollbar-width:thin;scrollbar-color:#8b968d55 transparent}
+-#skysocial .ss-roster-row{display:flex;align-items:center;gap:12px;padding:14px 5px;border-bottom:1px solid #8b968d22}
+-#skysocial .ss-avatar{width:34px;height:38px;display:grid;place-items:center;flex-shrink:0;border:1px solid #8b968d33;border-radius:5px 5px 12px 12px;color:var(--mint);background:#91c5a408}#skysocial .ss-avatar svg{width:22px;height:28px}
++#skysocial .ss-group-status{display:flex;justify-content:space-between;align-items:center;gap:12px;border-block:1px solid #8f8f8f33;padding:12px 0;margin:14px 0 0;flex-shrink:0}#skysocial .ss-group-status h3{margin:0;font-size:15px}
++#skysocial .ss-roster{overflow:auto;flex:1;min-height:80px;margin:10px 0;padding-right:10px;scrollbar-width:thin;scrollbar-color:#8f8f8f55 transparent}
++#skysocial .ss-roster-row{display:flex;align-items:center;gap:12px;padding:14px 5px;border-bottom:1px solid #8f8f8f22}
++#skysocial .ss-avatar{width:34px;height:38px;display:grid;place-items:center;flex-shrink:0;border:1px solid #8f8f8f33;border-radius:5px 5px 12px 12px;color:var(--mint);background:#e6e6e608}#skysocial .ss-avatar svg{width:22px;height:28px}
+ #skysocial .ss-roster-details{flex:1;min-width:0;overflow-wrap:anywhere}#skysocial .ss-roster-name{font-size:17px;margin-bottom:5px}#skysocial .ss-roster-details small{font-size:11px}
+-#skysocial .ss-online{margin-left:auto;color:var(--gold);font:11px Arial,sans-serif;border:1px solid #91c5a433;border-radius:20px;padding:5px 10px;background:#91c5a408}
++#skysocial .ss-online{margin-left:auto;color:var(--gold);font:11px Arial,sans-serif;border:1px solid #e6e6e633;border-radius:20px;padding:5px 10px;background:#e6e6e608}
+ #skysocial .ss-roster-actions{display:flex;align-items:center;gap:8px;flex-shrink:0}#skysocial .ss-roster-actions button{font-size:12px;padding:7px 9px}
+-#skysocial .ss-group-controls{border-top:1px solid #8b968d33;padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex-shrink:0}#skysocial .ss-group input{width:180px;max-width:40vw}
+-#skysocial .ss-group-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #8b968d33;padding-top:14px;flex-shrink:0}#skysocial .ss-group-footer small{font-size:10px;letter-spacing:.3px}
++#skysocial .ss-group-controls{border-top:1px solid #8f8f8f33;padding:14px 0;display:flex;flex-wrap:wrap;gap:10px;align-items:center;flex-shrink:0}#skysocial .ss-group input{width:180px;max-width:40vw}
++#skysocial .ss-group-footer{display:flex;justify-content:space-between;gap:10px;align-items:center;border-top:1px solid #8f8f8f33;padding-top:14px;flex-shrink:0}#skysocial .ss-group-footer small{font-size:10px;letter-spacing:.3px}
+ #skysocial .ss-trade{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(940px,90vw);height:min(700px,86vh);pointer-events:auto;display:flex;flex-direction:column;padding:24px 28px}
+-#skysocial .ss-trade-top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #8b968d33;padding-bottom:16px;margin-bottom:16px;flex-shrink:0}#skysocial .ss-trade-top .ss-crest{width:48px;height:54px;border-radius:6px 6px 18px 18px}#skysocial .ss-trade-top .ss-crest svg{width:28px;height:28px}#skysocial .ss-trade-top h2{font-size:30px}
+-#skysocial .ss-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;flex:1}#skysocial .ss-column{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 14px;border:1px solid #8b968d33;border-radius:5px;background:linear-gradient(115deg,#91c5a40c,transparent)}
+-#skysocial .ss-column h3{margin:4px 0 10px}#skysocial .ss-items{overflow:auto;flex:1;min-height:42px;scrollbar-width:thin;scrollbar-color:#8b968d55 transparent}
++#skysocial .ss-trade-top{display:flex;justify-content:space-between;align-items:center;gap:18px;border-bottom:1px solid #8f8f8f33;padding-bottom:16px;margin-bottom:16px;flex-shrink:0}#skysocial .ss-trade-top .ss-crest{width:48px;height:54px;border-radius:6px 6px 18px 18px}#skysocial .ss-trade-top .ss-crest svg{width:28px;height:28px}#skysocial .ss-trade-top h2{font-size:30px}
++#skysocial .ss-columns{display:grid;grid-template-columns:1fr 1fr;gap:16px;min-height:0;flex:1}#skysocial .ss-column{display:flex;flex-direction:column;min-width:0;min-height:0;padding:12px 14px;border:1px solid #8f8f8f33;border-radius:5px;background:linear-gradient(115deg,#e6e6e60c,transparent)}
++#skysocial .ss-column h3{margin:4px 0 10px}#skysocial .ss-items{overflow:auto;flex:1;min-height:42px;scrollbar-width:thin;scrollbar-color:#8f8f8f55 transparent}
+ #skysocial .ss-item{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;margin:5px 0;text-align:left;padding:9px 10px!important}#skysocial .ss-item span{overflow-wrap:anywhere}#skysocial .ss-item small{font-size:11px;white-space:nowrap}
+-#skysocial .ss-offer{flex:1;min-height:0;display:flex;flex-direction:column;padding:5px 0 10px;border-bottom:1px solid #8b968d22}#skysocial .ss-offer:last-child{border-bottom:0;padding-top:12px}
+-#skysocial .ss-gold{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13px}#skysocial .ss-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;border-top:1px solid #8b968d33;padding-top:14px;flex-shrink:0}#skysocial .ss-trade>small{font-size:10px;margin-top:8px;letter-spacing:.3px}
+-#skysocial .ss-notice{position:absolute;left:50%;top:15vh;transform:translateX(-50%);padding:11px 18px;border-left:2px solid #91c5a488;border-radius:4px;background:linear-gradient(120deg,#000000cc,#000000cc);color:var(--ink);max-width:70vw;text-align:center}
+-#skysocial .ss-debuff{position:absolute;right:3vw;bottom:23vh;max-width:280px;padding:10px 14px;border-left:2px solid #91c5a488;border-radius:4px;background:linear-gradient(120deg,#000000cc,#000000cc);display:flex;gap:10px;align-items:center;font:12px/1.7 Arial,sans-serif;color:#c5c8bf}#skysocial .ss-debuff svg{color:var(--gold)}#skysocial .ss-debuff small{margin-left:5px}
++#skysocial .ss-offer{flex:1;min-height:0;display:flex;flex-direction:column;padding:5px 0 10px;border-bottom:1px solid #8f8f8f22}#skysocial .ss-offer:last-child{border-bottom:0;padding-top:12px}
++#skysocial .ss-gold{display:flex;gap:8px;align-items:center;margin:10px 0;font-size:13px}#skysocial .ss-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;border-top:1px solid #8f8f8f33;padding-top:14px;flex-shrink:0}#skysocial .ss-trade>small{font-size:10px;margin-top:8px;letter-spacing:.3px}
++#skysocial .ss-notice{position:absolute;left:50%;top:15vh;transform:translateX(-50%);padding:11px 18px;border-left:2px solid #e6e6e688;border-radius:4px;background:linear-gradient(120deg,#000000cc,#000000cc);color:var(--ink);max-width:70vw;text-align:center}
++#skysocial .ss-debuff{position:absolute;right:3vw;bottom:23vh;max-width:280px;padding:10px 14px;border-left:2px solid #e6e6e688;border-radius:4px;background:linear-gradient(120deg,#000000cc,#000000cc);display:flex;gap:10px;align-items:center;font:12px/1.7 Arial,sans-serif;color:#c5c8bf}#skysocial .ss-debuff svg{color:var(--gold)}#skysocial .ss-debuff small{margin-left:5px}
+ #skysocial .ss-crosshair{position:absolute;left:50%;top:50%;width:5px;height:5px;border-radius:50%;background:#b7dbc3;box-shadow:0 0 5px #000;transform:translate(-50%,-50%)}
+ @media(max-height:800px){#skysocial .ss-raid .ss-member{padding:3px 6px}#skysocial .ss-trade{height:88vh;padding:18px 22px}#skysocial .ss-trade-top{padding-bottom:12px;margin-bottom:12px}#skysocial .ss-trade-top .ss-crest{width:42px;height:46px}#skysocial .ss-trade-top h2{font-size:26px}#skysocial .ss-column{padding:10px 12px}}
+ @media(max-height:700px) and (min-width:761px){#skysocial .ss-group{inset:3vh 4vw;padding:18px 24px}#skysocial .ss-heading h2{font-size:27px}#skysocial .ss-group-top{padding-bottom:12px}#skysocial .ss-stats{margin:10px 0 0}#skysocial .ss-stat{padding:9px 12px}#skysocial .ss-stat-value{font-size:20px}#skysocial .ss-group-status{margin-top:10px;padding:9px 0}#skysocial .ss-roster-row{padding:10px 5px}}
+@@ -56,10 +56,10 @@ function render(model){
+ 
+ #skysocial.ss-full-open .ss-party{display:none}
+ /* AetheriusUI_Core ce96e1d: neutral content, translucent workspace, green states. */
+-#skysocial{--ink:#f0f1f1;--muted:#b7bec2;--mint:#69cf99;--gold:#d4d8db;font-family:'Segoe UI',Arial,sans-serif;letter-spacing:.15px}
++#skysocial{--ink:#f0f1f1;--muted:#b7bec2;--mint:#e6e6e6;--gold:#d4d8db;font-family:'Segoe UI',Arial,sans-serif;letter-spacing:.15px}
+ #skysocial button,#skysocial input{border:1px solid #ffffff30;border-radius:2px;background:#ffffff03;font-size:13px}
+ #skysocial button:hover{background:#ffffff0b;border-color:#ffffff60;box-shadow:none}
+-#skysocial button:focus-visible{outline:2px solid #69cf99;outline-offset:2px}
++#skysocial button:focus-visible{outline:2px solid #e6e6e6;outline-offset:2px}
+ #skysocial h2,#skysocial h3{font-family:Georgia,serif;color:var(--ink)}
+ #skysocial .ss-panel{background:rgba(0,0,0,.73);border:0;border-radius:3px;box-shadow:0 22px 60px #0005}
+ #skysocial svg{color:var(--muted)}
+@@ -83,9 +83,9 @@ function render(model){
+ #skysocial .ss-roster-labels{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;padding:0 12px 12px;border-bottom:1px solid #ffffff1c;color:#d4d8db;font-size:11px;letter-spacing:1px}
+ #skysocial .ss-roster{margin:0;padding:0;flex:1;min-height:100px;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#ffffff40 transparent}
+ #skysocial .ss-roster-row{display:grid;grid-template-columns:minmax(0,1fr) 100px;gap:12px;width:100%;padding:15px 12px;min-height:70px;border:0;border-bottom:1px solid #ffffff1c;border-left:3px solid transparent;border-radius:0;text-align:left;justify-content:stretch;background:none}
+-#skysocial .ss-roster-row[aria-pressed=true]{border-left-color:#69cf99;background:#69cf991a}
++#skysocial .ss-roster-row[aria-pressed=true]{border-left-color:#e6e6e6;background:#e6e6e61a}
+ #skysocial .ss-roster-row:hover{background:#ffffff08;border-color:transparent transparent #ffffff1c #ffffff50}
+-#skysocial .ss-roster-row[aria-pressed=true]:hover{border-left-color:#69cf99;background:#69cf9920}
++#skysocial .ss-roster-row[aria-pressed=true]:hover{border-left-color:#e6e6e6;background:#e6e6e620}
+ #skysocial .ss-roster-name{font:17px Georgia,serif;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ #skysocial .ss-leader-tag{font:11px 'Segoe UI',sans-serif;color:#d4d8db;margin-left:8px}
+ #skysocial .ss-role-cell{display:flex;align-items:center;gap:8px;color:#b7bec2;font-size:11px}
+@@ -105,8 +105,8 @@ function render(model){
+ #skysocial .ss-selected .ss-avatar svg{width:34px;height:40px}
+ #skysocial .ss-selected-name{font:18px Georgia,serif;margin-bottom:5px;overflow-wrap:anywhere}
+ #skysocial .ss-roster-actions{display:flex;flex-direction:column;align-items:stretch;gap:8px}
+-#skysocial .ss-group .ss-primary{border-color:#69cf99;background:#4fc78730;color:#f0f1f1}
+-#skysocial .ss-group .ss-primary:hover{background:#4fc78748}
++#skysocial .ss-group .ss-primary{border-color:#e6e6e6;background:#e6e6e630;color:#f0f1f1}
++#skysocial .ss-group .ss-primary:hover{background:#e6e6e648}
+ #skysocial .ss-selection-note{font-size:12px;line-height:1.7;color:#d4d8db;margin:10px 0 0}
+ #skysocial .ss-invite-block{border-top:1px solid #ffffff1c;margin-top:22px;padding-top:18px;display:flex;flex-direction:column;gap:8px}
+ #skysocial .ss-invite-block h3{font-size:18px;margin:0 0 4px}
+

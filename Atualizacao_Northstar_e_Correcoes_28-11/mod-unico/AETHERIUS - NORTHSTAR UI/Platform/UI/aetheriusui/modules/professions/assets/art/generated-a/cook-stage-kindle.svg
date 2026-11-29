@@ -1,0 +1,135 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="576" viewBox="0 0 432 576" fill="none">
+
+  <defs>
+    <radialGradient id="vignetteMaskGrad" cx="50%" cy="48%" r="54%">
+      <stop offset="58%" stop-color="#ffffff"/>
+      <stop offset="86%" stop-color="#999999"/>
+      <stop offset="100%" stop-color="#000000"/>
+    </radialGradient>
+    <mask id="edgeFade">
+      <rect x="0" y="0" width="432" height="576" fill="url(#vignetteMaskGrad)"/>
+    </mask>
+    <linearGradient id="fireGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#bf6c26"/>
+      <stop offset="45%" stop-color="#e8ad56"/>
+      <stop offset="85%" stop-color="#f7d894"/>
+      <stop offset="100%" stop-color="#fff4d2"/>
+    </linearGradient>
+    <radialGradient id="fireHalo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f2ba63" stop-opacity="0.46"/>
+      <stop offset="55%" stop-color="#c48136" stop-opacity="0.16"/>
+      <stop offset="100%" stop-color="#c48136" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="warmAura" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#f5dfaa" stop-opacity="0.34"/>
+      <stop offset="60%" stop-color="#c9a46a" stop-opacity="0.10"/>
+      <stop offset="100%" stop-color="#c9a46a" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="steamGrad" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#e8cfa0" stop-opacity="0.42"/>
+      <stop offset="55%" stop-color="#cbb084" stop-opacity="0.20"/>
+      <stop offset="100%" stop-color="#cbb084" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="darkFill" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#17130e" stop-opacity="0.93"/>
+      <stop offset="100%" stop-color="#0c0907" stop-opacity="0.97"/>
+    </linearGradient>
+    <filter id="warmGlow" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur stdDeviation="4.5" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+    <filter id="fineGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.8" result="blur"/>
+      <feMerge>
+        <feMergeNode in="blur"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g mask="url(#edgeFade)">
+
+    <!-- Subtle rustic hearth stone arch & floor -->
+    <g stroke="#8e7855" stroke-width="1.15" opacity="0.32" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M 38 456 L 38 176 Q 58 84 216 48 Q 374 84 394 176 L 394 456"/>
+      <path d="M 56 446 L 56 184 Q 76 106 216 70 Q 356 106 376 184 L 376 446"/>
+      <line x1="72" y1="164" x2="360" y2="164" opacity="0.55"/>
+      <line x1="66" y1="224" x2="366" y2="224" opacity="0.55"/>
+      <line x1="64" y1="286" x2="368" y2="286" opacity="0.5"/>
+      <line x1="64" y1="348" x2="368" y2="348" opacity="0.45"/>
+      <line x1="154" y1="164" x2="154" y2="224" opacity="0.45"/>
+      <line x1="278" y1="164" x2="278" y2="224" opacity="0.45"/>
+      <line x1="216" y1="224" x2="216" y2="286" opacity="0.45"/>
+    </g>
+
+    <!-- Warm firelight glow radiating across stone hearth -->
+    <circle cx="216" cy="340" r="134" fill="url(#fireHalo)"/>
+
+    <g stroke-linecap="round" stroke-linejoin="round">
+      <!-- Ring of rough hearth cobbles framing the firepit -->
+      <path d="M 80 434 C 68 416, 86 394, 114 402 C 122 414, 112 438, 80 434 Z" fill="url(#darkFill)" stroke="#b99a67" stroke-width="1.6"/>
+      <path d="M 116 446 C 118 424, 152 414, 184 426 C 192 442, 168 462, 116 446 Z" fill="url(#darkFill)" stroke="#cfa96e" stroke-width="1.75"/>
+      <path d="M 186 456 C 190 434, 242 434, 250 456 C 242 476, 194 476, 186 456 Z" fill="url(#darkFill)" stroke="#d9b980" stroke-width="1.8"/>
+      <path d="M 252 446 C 254 426, 294 416, 318 430 C 322 448, 286 462, 252 446 Z" fill="url(#darkFill)" stroke="#cfa96e" stroke-width="1.75"/>
+      <path d="M 322 430 C 318 408, 344 394, 360 412 C 362 430, 340 442, 322 430 Z" fill="url(#darkFill)" stroke="#b99a67" stroke-width="1.6"/>
+      <!-- Glowing ember bed -->
+      <ellipse cx="216" cy="404" rx="106" ry="26" fill="#1b120a" stroke="#c98e46" stroke-width="1.2" opacity="0.82"/>
+
+      <!-- Rear leg of wrought-iron trivet (trempe) -->
+      <path d="M 216 266 L 216 382" stroke="#9e855f" stroke-width="5.5"/>
+      <path d="M 216 266 L 216 382" stroke="#18120c" stroke-width="2.2"/>
+
+      <!-- Stacked burning split firewood logs beneath the trivet -->
+      <!-- Back log left-to-right -->
+      <path d="M 122 396 L 278 348 L 288 368 L 132 418 Z" fill="url(#darkFill)" stroke="#d4b37a" stroke-width="1.85"/>
+      <!-- Right crossed log -->
+      <path d="M 164 352 L 314 398 L 304 420 L 154 374 Z" fill="url(#darkFill)" stroke="#dfc593" stroke-width="1.9"/>
+      <!-- Front left angled log -->
+      <path d="M 116 376 L 246 418 L 236 436 L 106 394 Z" fill="url(#darkFill)" stroke="#e4ca98" stroke-width="1.95"/>
+      <!-- Log cut ends -->
+      <ellipse cx="111" cy="385" rx="7" ry="11" fill="#1d160e" stroke="#ebd5a7" stroke-width="1.6"/>
+      <ellipse cx="309" cy="409" rx="7.5" ry="11.5" fill="#1d160e" stroke="#ebd5a7" stroke-width="1.6"/>
+      <!-- Bark & glowing crack lines on logs -->
+      <path d="M 148 394 L 218 416 M 202 374 L 276 396" stroke="#c78a40" stroke-width="1.2" opacity="0.72"/>
+
+      <!-- Crackling golden-amber flames licking upward through the trivet -->
+      <g filter="url(#warmGlow)">
+        <path d="M 216 218 C 234 256, 254 274, 256 312 C 266 296, 276 286, 274 268 C 296 302, 294 364, 260 392 C 238 408, 194 408, 172 392 C 138 364, 136 304, 160 272 C 160 288, 168 298, 176 310 C 178 272, 198 248, 216 218 Z"
+              fill="url(#fireGrad)" opacity="0.88" stroke="#ffe7a8" stroke-width="1.4"/>
+        <path d="M 216 266 C 228 294, 244 316, 238 356 C 234 380, 198 380, 194 356 C 188 318, 204 294, 216 266 Z"
+              fill="#fff1c9" opacity="0.88"/>
+      </g>
+
+      <!-- Wrought-iron hearth trivet (trempe: circular ring + crossbars + 3 forged legs) -->
+      <!-- Front left & right curved wrought-iron legs -->
+      <path d="M 122 292 C 110 338, 100 392, 94 436 L 106 436 C 112 394, 122 342, 134 296 Z"
+            fill="url(#darkFill)" stroke="#e4ca98" stroke-width="1.95"/>
+      <path d="M 310 292 C 322 338, 332 392, 338 436 L 326 436 C 320 394, 310 342, 298 296 Z"
+            fill="url(#darkFill)" stroke="#e4ca98" stroke-width="1.95"/>
+      <!-- Iron trivet top ring (3/4 ellipse) -->
+      <ellipse cx="216" cy="286" rx="102" ry="26" fill="none" stroke="#18120c" stroke-width="12"/>
+      <ellipse cx="216" cy="286" rx="102" ry="26" fill="none" stroke="#ebd5a7" stroke-width="3.2"/>
+      <ellipse cx="216" cy="286" rx="96" ry="22" fill="none" stroke="#c5a46f" stroke-width="1.4"/>
+      <!-- Internal iron support grill bars across trivet ring -->
+      <path d="M 134 276 L 298 296 M 134 296 L 298 276 M 216 262 L 216 310" stroke="#dfc38e" stroke-width="2.0" opacity="0.88"/>
+      <!-- Decorative scrolled iron curls at leg joints -->
+      <circle cx="122" cy="296" r="5" fill="#18120c" stroke="#f0d8a8" stroke-width="1.7"/>
+      <circle cx="310" cy="296" r="5" fill="#18120c" stroke="#f0d8a8" stroke-width="1.7"/>
+
+      <!-- Floating golden sparks & glowing embers rising into dark hearth -->
+      <g filter="url(#fineGlow)" fill="#ffe4a0">
+        <circle cx="184" cy="204" r="2.3"/>
+        <circle cx="238" cy="186" r="2.1"/>
+        <circle cx="212" cy="154" r="1.9"/>
+        <circle cx="256" cy="218" r="1.7"/>
+        <circle cx="168" cy="236" r="1.6"/>
+        <circle cx="228" cy="128" r="1.4" opacity="0.78"/>
+        <circle cx="194" cy="172" r="1.3" opacity="0.8"/>
+      </g>
+    </g>
+
+  </g>
+</svg>

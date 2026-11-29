@@ -1,0 +1,167 @@
+$SELECT_WORLD	Selecione uma região
+$DISCOVERED	Locais descobertos
+$QUESTS_ONGOING	Missões em andamento
+$QUESTS_COMPLETED	Missões concluídas
+$SHOW_REGIONS	Mostrar regiões
+$HIDE_REGIONS	Ocultar regiões
+$TACTICAL_VIEW	Visão tática
+$TRAVEL_VIEW	Viagem rápida
+$ALLEGIANCE	Lealdade:
+$BOUNTY	RECOMPENSA
+$CLIMATE	CLIMA
+$ALLIANCES	Domínios
+$CRIME	CRIME
+$SURVIVAL	SOBREVIVÊNCIA
+$CURRENT_SEASON	Estação atual:
+$MAP_EXT_HINT	Mapa do Mundo
+
+$WINTER	Inverno
+$SPRING	Primavera
+$SUMMER	Verão
+$AUTUMN	Outono
+
+$TAMRIEL	TAMRIEL
+$TAMRIEL_DESC	O grande continente de Tamriel, também chamado de Arena, onde as províncias dos Homens, dos Mer e dos povos-fera ascenderam e caíram ao longo das eras. Da ascensão e queda de impérios poderosos a guerras devastadoras e invasões daédricas, sua história é de conflito constante e resistência duradoura.
+
+$SKYRIM	SKYRIM
+$SKYRIM_DESC	
+
+$HIGHROCK	HIGH ROCK
+$HIGHROCK_DESC	High Rock reúne as muitas terras e clãs da Grande Bretônia e, por tradição, o Reach Ocidental. É uma província acidentada de reinos antigos, famosa por seus cavaleiros, magos poderosos e uma longa história de intrigas entre cidades-estado rivais.
+
+$MORROWIND	MORROWIND
+$MORROWIND_DESC	
+
+$CYRODIIL	CYRODIIL
+$CYRODIIL_DESC	Cyrodiil é o coração do Império de Tamriel, onde a Cidade Imperial e a Torre Ouro-Branco permanecem como símbolos de seu poder e história. Embora a província siga em paz, a autoridade do Império foi enfraquecida pela guerra, pela agitação política e pelas tensões crescentes em Tamriel.
+
+$HAMMERFELL	HAMMERFELL
+$HAMMERFELL_DESC	Hammerfell é uma vasta província de desertos escaldantes, montanhas escarpadas e movimentadas cidades portuárias, que se separou recentemente do Império. Seu povo se divide entre os cosmopolitas Antepassados, no sul, e os tradicionalistas Coroas, nas regiões do norte.
+
+$ARGONIA	ARGONIA
+$ARGONIA_DESC	Argonia, também chamada de Pântano Negro, é uma vasta região de pântanos e selvas densas. Seu terreno traiçoeiro há muito desencoraja invasores, e as misteriosas árvores Hist continuam no centro da sociedade argoniana.
+
+$ELSWEYR	ELSWEYR
+$ELSWEYR_DESC	Elsweyr se divide nos reinos de Anequina, ao norte, e Pellitine, ao sul. A província é famosa pela produção de açúcar lunar, pelas rotas comerciais prósperas e pelas muitas formas dos Khajiit, raramente vistas fora de sua terra natal.
+
+$VALENWOOD	VALENWOOD
+$VALENWOOD_DESC	Valenwood é uma vasta floresta dominada por enormes carvalhos graht. Os Bosmer vivem segundo o antigo Pacto Verde, preservando um vínculo único com a natureza.
+
+$ALINOR	ALINOR
+$ALINOR_DESC	Alinor, também chamada de Ilhas Summerset, é um arquipélago a sudoeste de Tamriel. Suas cidades antigas, tradições mágicas e influência política fizeram dela uma das regiões mais poderosas de Tamriel. A província está hoje sob o domínio do Thalmor.
+
+$SEAOFGHOSTS	MAR DOS FANTASMAS
+$SEAOFGHOSTS_DESC	O Mar dos Fantasmas tem esse nome por causa das antigas lendas de Skyrim. Envolto em névoa gelada e traiçoeiro para a navegação, suas águas geladas já engoliram incontáveis navios, servindo ao mesmo tempo de passagem para mercadores, exploradores e invasores.
+
+$OUTERREALMS	REINOS EXTERIORES
+$OUTERREALMS_DESC	Incontáveis mundos existem além de Nirn, reinos desconhecidos regidos por leis que muitas vezes escapam à compreensão mortal. Entre eles estão Aetherius, reino dos espíritos e destino de muitas almas após a morte, e Oblivion, lar dos Daedra, dividido em dezesseis planos principais.
+
+$WHITERUN	DOMÍNIO DE WHITERUN
+$REACH	REACH
+$HAAFINGAR	HAAFINGAR
+$HJAALMARCH	HJAALMARCH
+$FALKREATH	DOMÍNIO DE FALKREATH
+$PALE	PALE
+$WINTERHOLD	WINTERHOLD
+$EASTMARCH	EASTMARCH
+$RIFT	RIFT
+
+$JEHANNA	REINO DE JEHANNA
+$FARRUN	REINO DE FARRUN
+$NORTHPOINT	REINO DE NORTHPOINT
+$EVERMORE	REINO DE EVERMORE
+$WAYREST	REINO DE WAYREST
+$SHORNHELM	REINO DE SHORNHELM
+$CAMLORN	REINO DE CAMLORN
+$DAGGERFALL	REINO DE DAGGERFALL
+
+$DRES	TERRITÓRIOS DRES
+$INDORIL	TERRITÓRIOS INDORIL
+$REDORAN	TERRITÓRIOS REDORAN
+$SADRAS	TERRITÓRIOS SADRAS
+$TELVANNI	TERRITÓRIOS TELVANNI
+$VVARDENFELL	VVARDENFELL
+
+$ORSINIUM	ORSINIUM
+$ELINHIR	TOMBA DO-ELINHIR
+$NUDRI	TOMBA DO-NUDRI
+$SKAVEIN	TOMBA DO-SKAVEIN
+$BANTHA	TOMBA DO-BANTHA
+$SENTINEL	REINO DE SENTINEL
+$HEIGIDH	TOMBA DO-HEIGIDH
+$GILANE	REPÚBLICA DE GILANE
+$TANETH	REPÚBLICA DE TANETH
+$RIHAD	REPÚBLICA DE RIHAD
+$KAI	TOMBA DO-KAI
+$ALIKR	DESERTO DE ALIK'R
+
+$BRUMA	CONDADO DE BRUMA
+$CHORROL	CONDADO DE CHORROL
+$KVATCH	CONDADO DE KVATCH
+$ANVIL	CONDADO DE ANVIL
+$SKINGRAD	CONDADO DE SKINGRAD
+$BRAVIL	CONDADO DE BRAVIL
+$CHEYDINHAL	CONDADO DE CHEYDINHAL
+$LEYAWIIN	CONDADO DE LEYAWIIN
+$HEARTLANDS	SEDE IMPERIAL
+
+$RIVERHOLD	PRINCIPADO DE RIVERHOLD
+$ORCREST	PRINCIPADO DE ORCREST
+$DUNE	PREFEITURA DE DUNE
+$RIM	A ORLA
+$TORVAL	PREFEITURA DE TORVAL
+$CORINTHE	PRINCIPADO DE CORINTHE
+$ALABASTER	PRINCIPADO DE ALABASTER
+$SENCHAL	PRINCIPADO DE SENCHAL
+$MISTRAL	PRINCIPADO DE MISTRAL
+
+$ARENTHIA	PREFEITURA DE ARENTHIA
+$SILVENAR	PREFEITURA DE SILVENAR
+$FALINESTI	PREFEITURA DE FALINESTI
+$ELDENROOT	PREFEITURA DE ELDEN ROOT
+$WOODHEARTH	PREFEITURA DE WOODHEARTH
+$CYMORAE	PREFEITURA DE CYMORAE
+$ERINIUM	PREFEITURA DE ERINIUM
+$HAVEN	PREFEITURA DE HAVEN
+
+$VAFE	PREFEITURA DE VAFE
+
+$CALAMBAR	PREFEITURA DE CALAMBAR
+
+$ILUVAMIR	PREFEITURA DE ILUVAMIR
+
+$ATHAMBAR	PREFEITURA DE ATHAMBAR
+
+$SILONAER	PREFEITURA DE SILONAER
+
+$CHAEFIMIR	PREFEITURA DE CHAEFIMIR
+
+$HIGHFAERE	PREFEITURA DE HIGHFAERE
+
+$VARYLLIS	PREFEITURA DE VARYLLIS
+
+$GAETHMAR	PREFEITURA DE GAETHMAR
+
+
+
+$THORN	DISTRITO DE THORN
+
+$NAKOPA	NAKOPA MAXAL
+
+$GALNARI	GALNARI MAXAL
+
+$GULTAN	GULTAN MAXAL
+
+$BEJEHA	BEJEHA MAXAL
+
+$KALARO	KALARO MAXAL
+
+$SINAKAL	SINAKAL MAXAL
+
+$XILEELI	XILEELI MAXAL
+
+$SOARA	DISTRITO DE SOARA
+
+$GIDEON	CONDADO DE GIDEON
+
+$TRIBES	TRIBOS ARGONIANAS

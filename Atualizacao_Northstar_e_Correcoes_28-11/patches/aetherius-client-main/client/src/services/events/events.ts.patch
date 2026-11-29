@@ -1,0 +1,12 @@
+diff --git a/client/src/services/events/events.ts b/client/src/services/events/events.ts
+--- a/client/src/services/events/events.ts
++++ b/client/src/services/events/events.ts
+@@ -80,6 +80,7 @@ type EventTypes = {
+     'teleportMessage2': [ConnectionMessage<TeleportMessage2>],
+     'customPacketMessage': [ConnectionMessage<CustomPacketMessage>],
+     'aetheriusUiFocusChanged': [boolean],
++    'aetheriusHostVisibilityChanged': [boolean],
+ 
+     'browserWindowLoaded': [BrowserWindowLoadedEvent],
+     'authAttempt': [AuthAttemptEvent],
+

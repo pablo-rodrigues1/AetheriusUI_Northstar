@@ -1,0 +1,13 @@
+diff --git a/server/gameplay/class-system/package.json b/server/gameplay/class-system/package.json
+--- a/server/gameplay/class-system/package.json
++++ b/server/gameplay/class-system/package.json
+@@ -10,7 +10,7 @@
+     "pretest": "npm run sync-data",
+     "test": "jest --runInBand",
+     "start": "node dist/server/index.js",
+-    "package:meridian": "npm run build && node scripts/package-meridian.cjs",
++    "package:cef": "npm run build && node scripts/package-meridian.cjs",
+     "draw-icons": "node scripts/draw-class-icons.cjs"
+   },
+   "keywords": [
+

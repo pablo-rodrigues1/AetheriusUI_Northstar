@@ -1,0 +1,7 @@
+[
+  "aetherius-client-main/client/ui-core/native/src/preview_policy.h",
+  "aetherius-client-main/client/ui-core/native/tests/native-preview-policy.test.cpp",
+  "aetherius-client-main/client/ui-core/native/tests/native-movement.test.cpp",
+  "aetherius-client-main/client/src/services/services/meridianDiagnosticsService.ts",
+  "aetherius-client-main/client/ui-core/meridian/changes.patch"
+]

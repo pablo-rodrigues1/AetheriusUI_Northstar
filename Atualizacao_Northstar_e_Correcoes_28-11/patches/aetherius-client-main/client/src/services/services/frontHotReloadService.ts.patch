@@ -1,0 +1,17 @@
+diff --git a/client/src/services/services/frontHotReloadService.ts b/client/src/services/services/frontHotReloadService.ts
+--- a/client/src/services/services/frontHotReloadService.ts
++++ b/client/src/services/services/frontHotReloadService.ts
+@@ -14,12 +14,6 @@ export class FrontHotReloadService extends ClientListener {
+         if (!enable) {
+             return;
+         }
+-        const backend = (this.sp.browser as any).getBackend?.();
+-        if (backend?.name === "meridian") {
+-            logTrace(this, "Remote hot reload is disabled for the pinned Meridian origin");
+-            return;
+-        }
+-
+         // TODO: refactor out very similar code in skympClient.ts
+         const authGameData = this.sp.storage[authGameDataStorageKey] as AuthGameData | undefined;
+ 
+

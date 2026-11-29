@@ -1,0 +1,10 @@
+{
+	"worldName":"DRUADACH VALLEY",
+	"worldID":"0x12C4",
+	"mapRegion":"highrock",
+	"plugin":"Druadach.esm",
+	"description":"The Druadach Valley is a rugged frontier nestled within the mountain range separating Skyrim from High Rock. It remains a site of constant territorial conflict, where the harsh environment poses as great a threat as the warring factions that claim it.",
+	"symbol":25,
+	"priority": 50,
+	"warmupWorld":1
+}

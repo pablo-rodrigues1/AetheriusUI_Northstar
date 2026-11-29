@@ -1,0 +1,22 @@
+diff --git a/server/gamemode/skyinventory/tests/lifecycle.test.cjs b/server/gamemode/skyinventory/tests/lifecycle.test.cjs
+--- a/server/gamemode/skyinventory/tests/lifecycle.test.cjs
++++ b/server/gamemode/skyinventory/tests/lifecycle.test.cjs
+@@ -19,7 +19,7 @@ function fixture({ removeOnUnequip = false, autoDraw = true } = {}) {
+   }
+   const player = actor(0x14), remote = actor(100);
+   const controls = { move: true, fight: true, sneak: true };
+-  const sp = { storage: { aetheriusInventoryOpen: true },
++  const sp = { storage: { aetheriusInventoryOpen: true, get aetheriusUiFocused() { return menu; } },
+     on(name, fn) { const list = handlers.get(name) || []; list.push(fn); handlers.set(name, list); },
+     once(name, fn) { if (name === 'tick') fn(); },
+     hooks: { sendAnimationEvent: { add: hook => hooks.push(hook) } },
+@@ -29,7 +29,7 @@ function fixture({ removeOnUnequip = false, autoDraw = true } = {}) {
+       isSneakingControlsEnabled: () => controls.sneak,
+       disablePlayerControls() { controls.move = controls.fight = controls.sneak = false; },
+       enablePlayerControls(move, fight, _camera, _looking, sneak) { Object.assign(controls, { move, fight, sneak }); } },
+-    Ui: { isMenuOpen: name => name === 'MeridianUI_FocusMenu' && menu },
++    Ui: { isMenuOpen: () => false },
+     NetImmerse: { hasNode: (a, name, first) => name === 'SkyInventoryHandFit' && a.nodes.has(first),
+       setNodeScale: (a, name, scale, first) => { assert.equal(name, 'SkyInventoryHandFit'); a.nodes.set(first, scale); } },
+     Debug: { sendAnimationEvent(a, name) {
+

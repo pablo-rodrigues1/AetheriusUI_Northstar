@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>artífice</title>
+<path d="M48 64 A22 22 0 1 0 48.1 64 Z M48 80 A6 6 0 1 0 48.1 80 Z" stroke="#e3e5e5" stroke-width="1.7"/>
+<path d="M48 52 V44 M48 120 V112 M26 86 H18 M78 86 H70 M33 71 L27 65 M63 101 L69 107 M33 101 L27 107 M63 71 L69 65" stroke="#e3e5e5" stroke-width="3"/>
+<path d="M100 52 A16 16 0 1 0 100.1 52 Z" stroke="#e3e5e5" stroke-width="1.25"/>
+<path d="M100 24 L111 38 L100 52 L89 38 Z M89 38 H111 M100 24 V52" stroke="#6aa8d8" stroke-width="1.5"/>
+<path d="M84 30 L78 24 M116 30 L122 24 M118 46 L124 48" stroke="#b9bfc2" stroke-width="1.1"/>
+</svg>

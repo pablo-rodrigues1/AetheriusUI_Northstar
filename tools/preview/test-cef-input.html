@@ -1,0 +1,159 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Northstar · regressão de entrada CEF</title>
+<link rel="stylesheet" href="/ui/modules/professions/professions-module.css">
+<div id="aetherius-shell"><div id="workshop"></div></div>
+<pre id="result"></pre>
+<script src="/client/aetherius-host.js"></script>
+<script>
+  window.AetheriusUI = { registerModule(module) { window.professions = module; } };
+  window.AetheriusAdminDemo = { send(request, receive) {
+    receive({ version: 1, requestId: request.requestId, status: 'succeeded', data: {
+      operator: { name: 'Staff de teste', role: 'superadmin' },
+      actions: [{ id: 'profession.assign', category: 'administration', label: 'Definir profissão',
+        targetKind: 'self', enabled: true, fields: ['profession'],
+        inputs: { profession: { label: 'Profissão', choices: [['tailor', 'Alfaiate']] } } }],
+      items: [], players: { rows: [], total: 0, page: 1 }
+    } });
+  } };
+</script>
+<script src="/client/admin-panel/app.js"></script>
+<script src="/ui/modules/professions/professions-module.js"></script>
+<script type="module">
+  const root = document.querySelector('#workshop');
+  const result = document.querySelector('#result');
+  const passed = [];
+  function check(value, label) {
+    if (!value) throw new Error(label);
+    passed.push(label);
+    result.textContent = passed.join('\n');
+  }
+  const settle = () => new Promise(resolve => setTimeout(resolve, 100));
+  const mold = { kind: 'mold-trace', target: [[.22,.3], [.50,.3], [.78,.3]], radius: .1, minimumDurationMs: 1 };
+  const start = { x: .22, y: .3 }, end = { x: .78, y: .3 };
+  const stretch = { kind: 'leather-stretch', targets: [{ x1: start.x, y1: start.y, x2: end.x, y2: end.y,
+    radius: .1, duration: 800, tolerance: 250 }], attemptId: 'test' };
+  let capture;
+  // Synthetic PointerEvents have no native active pointer. Track capture calls
+  // on the stable mount and dispatch captured moves/releases there.
+  root.setPointerCapture = id => { capture = id; };
+  root.hasPointerCapture = id => capture === id;
+  root.releasePointerCapture = id => { if (capture === id) capture = undefined; };
+  let now = Date.now();
+  function point(type, svg, pos, target = root, id = 1) {
+    const coords = new DOMPoint(pos.x * 100, pos.y * 100).matrixTransform(svg.getScreenCTM());
+    const event = new PointerEvent(type, { bubbles: true, cancelable: true, pointerId: id, button: 0,
+      buttons: type === 'pointerup' ? 0 : 1, clientX: coords.x, clientY: coords.y });
+    Object.defineProperty(event, 'timeStamp', { value: 0 });
+    target.dispatchEvent(event);
+  }
+  async function mount(profession, stage, stageIndex, challenge, onInput) {
+    const recipe = { id: 'test.recipe', name: 'Receita de teste', recipeCategory: 'equipment', hasIngredients: true };
+    window.__aetheriusWorkshopPendingRecipe = recipe.id;
+    const workflow = { workflowId: 'test', recipeId: recipe.id, stage, stageIndex, challenge };
+    const dispose = window.professions.mount(root, {
+      route: '/professions/' + profession + '-workshop',
+      async request(module, action, payload) {
+        if (action.endsWith('Snapshot')) return { ok: true, profession: { rank: 'novice' }, equipmentRecipes: [recipe], workflow };
+        return onInput(payload, workflow);
+      }
+    });
+    await settle();
+    return dispose;
+  }
+  function key(target, type, repeat = false) {
+    return target.dispatchEvent(new KeyboardEvent(type, { key: ' ', code: 'Space', repeat, bubbles: true, cancelable: true }));
+  }
+  function char(target) {
+    return target.dispatchEvent(new InputEvent('beforeinput', { inputType: 'insertText', data: ' ', bubbles: true, cancelable: true }));
+  }
+  async function run() {
+    await settle();
+    const admin = document.querySelector('#aetherius-admin');
+    [...admin.querySelectorAll('[role="tab"]')].find(tab => tab.textContent === 'Administração').click();
+    admin.querySelector('[aria-label="Definir profissão"]').click();
+    const textarea = admin.querySelector('[data-action="profession.assign"] textarea');
+    textarea.focus();
+    check(!key(textarea, 'keypress') && !char(textarea), 'PASS Motivo da ação do modal Definir profissão bloqueia CHAR e beforeinput órfãos');
+    key(textarea, 'keydown');
+    check(key(textarea, 'keypress') && char(textarea) && !key(textarea, 'keypress') && !char(textarea), 'PASS um espaço por keydown, inclusive sem keyup');
+    const modal = document.createElement('section');
+    modal.innerHTML = '<input type="search"><div contenteditable="true"><span>Texto</span></div>';
+    document.body.append(modal);
+    const search = modal.querySelector('input'), editable = modal.querySelector('[contenteditable]');
+    check(!key(textarea, 'keydown', true) && !key(textarea, 'keypress'), 'PASS repetição nativa bloqueada');
+    key(textarea, 'keydown'); key(textarea, 'keyup');
+    check(!key(textarea, 'keypress'), 'PASS keyup invalida o espaço pendente');
+    key(textarea, 'keydown'); search.focus();
+    check(!key(search, 'keypress'), 'PASS mudança de foco invalida o espaço pendente');
+    key(search, 'keydown'); window.dispatchEvent(new Event('blur'));
+    check(!char(search), 'PASS blur invalida o espaço pendente');
+    key(search, 'keydown'); window.dispatchEvent(new Event('skymp5-client:browserUnfocused'));
+    check(!key(search, 'keypress'), 'PASS perda de foco do Skyrim Platform invalida o espaço pendente');
+    editable.focus(); key(editable, 'keydown');
+    check(char(editable) && !char(editable), 'PASS contenteditable suporta um beforeinput por tecla');
+    modal.remove();
+
+    const dateNow = Date.now;
+    Date.now = () => now;
+    try {
+      let requests = 0;
+      const cleanup = await mount('tanner', 'PREPARE_TABLE', 0, stretch, (payload, workflow) => {
+        requests++;
+        if (payload.action !== 'stretch' || payload.strokes[0].up !== 800) throw new Error('Payload de esticar incorreto');
+        return { ok: true, workflow: { ...workflow, stage: 'BUILD_MOLD', stageIndex: 1, challenge: mold } };
+      });
+      const board = () => root.querySelector('[data-leather-canvas]');
+      let svg = board();
+      point('pointerdown', svg, start, svg);
+      check(capture === 1, 'PASS Curtidor captura no contêiner persistente');
+      now += 100;
+      point('pointermove', svg, end);
+      point('pointerup', svg, end);
+      check(root.textContent.includes('Recomece, sem custo') && !capture && !requests, 'PASS traço curto falha, libera captura e permite reinício');
+      svg = board();
+      point('pointerdown', svg, start, svg);
+      now += 800;
+      point('pointermove', svg, end);
+      point('pointerup', svg, end, root, 2);
+      check(capture === 1 && !requests, 'PASS outro ponteiro não termina a passada');
+      point('pointerup', svg, end);
+      await settle();
+      check(requests === 1 && !capture && root.querySelector('[data-mold-canvas]'), 'PASS nova passada valida e avança para o molde');
+      check(!key(document.body, 'keydown'), 'PASS Espaço na oficina sem controle focado não rola a página');
+      cleanup();
+
+      for (const [profession, stage] of [['tailor', 'MARK_PATTERN'], ['artificer', 'ENGRAVE_DESIGN']]) {
+        const dispose = await mount(profession, stage, 1, mold, (_, workflow) => ({
+          ok: false, message: 'Falha de teste', workflow: { ...workflow, challenge: { ...mold, attempt: 2 } }
+        }));
+        const canvas = () => root.querySelector('[data-mold-canvas]');
+        svg = canvas();
+        point('pointerdown', svg, start, svg);
+        now += 100;
+        point('pointermove', svg, { x: .37, y: .3 });
+        point('pointerup', svg, { x: .37, y: .3 });
+        await settle();
+        root.querySelector('[data-tanner-input="mold"]').click();
+        await settle();
+        check(root.textContent.includes('Falha de teste') && !capture, 'PASS ' + profession + ' libera captura após falha do servidor');
+        svg = canvas();
+        point('pointerdown', svg, start, svg);
+        now += 100;
+        point('pointermove', svg, { x: .37, y: .3 });
+        window.dispatchEvent(new Event('blur'));
+        check(!capture && root.querySelector('[data-mold-points]').textContent === '2 pontos', 'PASS ' + profession + ' traça após falha e cancela captura no blur');
+        dispose();
+      }
+    } finally {
+      Date.now = dateNow;
+    }
+  }
+  run().then(() => {
+    document.body.dataset.status = 'passed';
+    result.textContent += '\n' + passed.length + ' verificações passaram';
+  }, error => {
+    document.body.dataset.status = 'failed';
+    result.textContent += '\nFAIL ' + error.stack;
+  });
+</script>

@@ -1,0 +1,32 @@
+diff --git a/server/gameplay/professions/integration/host/catalog.cjs b/server/gameplay/professions/integration/host/catalog.cjs
+--- a/server/gameplay/professions/integration/host/catalog.cjs
++++ b/server/gameplay/professions/integration/host/catalog.cjs
+@@ -89,7 +89,9 @@ function createCatalog({ mp, root, config, world = {}, namesFile = resolvePath(r
+   const hunting = read('hunter-local-canary.json');
+   const vanilla = id => `Skyrim.esm|${id.toString(16).padStart(6, '0').toUpperCase()}`;
+ 
+-  const pickaxes = mining.tools.pickaxeFormIds.map(id => attempt(vanilla(id), () => resolve(vanilla(id), null, ['WEAP'])?.id)).filter(Boolean);
++  // Northstar: além dos IDs do Skyrim.esm, aceita "Plugin.esm|ID" (picareta nórdica do Dragonborn).
++  const toolKey = id => typeof id === 'string' ? id : vanilla(id);
++  const pickaxes = mining.tools.pickaxeFormIds.map(id => attempt(toolKey(id), () => resolve(toolKey(id), null, ['WEAP'])?.id)).filter(Boolean);
+   const coal = attempt('mining.coal', () => resolve(vanilla(mining.noviceYield.coalFormId), null, ['MISC']).key);
+   const gems = mining.gems.commonFormIds.map(id => attempt(vanilla(id), () => resolve(vanilla(id), null, ['MISC']).key)).filter(Boolean);
+   const mines = Object.entries(mining.resources).flatMap(([tier, item]) => {
+@@ -130,11 +132,15 @@ function createCatalog({ mp, root, config, world = {}, namesFile = resolvePath(r
+     bonusPool = (world.herbalistBonusPool || []).map(key => attempt(`bonus.${key}`, () => resolve(key, null, ['INGR']).key)).filter(Boolean);
+   }
+ 
++  // Northstar (29/11): o catálogo cobre todas as plantas botânicas da load order (~100). Uma definição
++  // por grau, como nas receitas, mantém o releaseConfig compacto; a assinatura cobre o canário inteiro,
++  // então qualquer mudança de planta, ingrediente ou política invalida as definições.
++  const herbalistDefinitions = Object.fromEntries(ranks.map(rank => [rank, definition('herbalist', rank, 'gathering', digest({ rank, bonusPool, herbalistTiers, policy: herbalism }))]));
+   for (const item of herbalism.entries) attempt(item.plantFormKey, () => {
+     const plant = resolve(item.plantFormKey, item.plantEditorId, ['FLOR', 'TREE']);
+     const ingredient = resolve(item.ingredientFormKey, item.ingredientEditorId, ['INGR']).key;
+     const row = { profession: 'herbalist', ingredient, toolIds: satchel ? [satchel] : [], policy: herbalism, bonusPool, herbalistTiers };
+-    row.definitions = Object.fromEntries(ranks.map(rank => [rank, definition('herbalist', rank, 'gathering', digest({ item, rank, bonusPool, herbalistTiers, policy: herbalism }))]));
++    row.definitions = herbalistDefinitions;
+     plants.set(plant.id, row);
+   });
+ 
+

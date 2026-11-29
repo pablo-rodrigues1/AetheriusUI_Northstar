@@ -1,0 +1,67 @@
+diff --git a/client/ui-core/frontend/launcher-theme.css b/client/ui-core/frontend/launcher-theme.css
+--- a/client/ui-core/frontend/launcher-theme.css
++++ b/client/ui-core/frontend/launcher-theme.css
+@@ -70,7 +70,7 @@ body {
+ }
+ 
+ .wordmark-copy strong {
+-  color: #69cf99;
++  color: #e6e6e6;
+   font: bold 13px Georgia, serif;
+   letter-spacing: 2px;
+ }
+@@ -116,7 +116,7 @@ body {
+ .radial-node-center {
+   border: 0;
+   background: radial-gradient(circle at 46% 38%, rgba(0, 0, 0, .88) 12%, rgba(0, 0, 0, .79) 60%, rgba(0, 0, 0, .67) 100%);
+-  color: #69cf99;
++  color: #e6e6e6;
+   box-shadow: 0 9px 26px rgba(0, 0, 0, .20);
+   text-shadow: 0 2px 7px #000;
+ }
+@@ -131,7 +131,7 @@ body {
+ .radial-node.is-selected {
+   border: 0;
+   background: radial-gradient(circle at 46% 38%, rgba(0, 0, 0, .94) 12%, rgba(0, 0, 0, .84) 60%, rgba(0, 0, 0, .71) 100%);
+-  color: #69cf99;
++  color: #e6e6e6;
+   box-shadow: 0 12px 30px rgba(0, 0, 0, .34);
+ }
+ 
+@@ -156,7 +156,7 @@ body {
+ }
+ 
+ .radial-node .node-label {
+-  color: #69cf99;
++  color: #e6e6e6;
+   font-size: clamp(6px, .78vh, 7.5px);
+   font-weight: 400;
+   letter-spacing: .015em;
+@@ -167,7 +167,7 @@ body {
+ }
+ 
+ .radial-node-center .node-label {
+-  color: #69cf99;
++  color: #e6e6e6;
+   font: 400 clamp(7px, .84vh, 8px) AetheriusFutura, sans-serif;
+   letter-spacing: .015em;
+ }
+@@ -370,7 +370,7 @@ kbd {
+   border-color: var(--launcher-green-line);
+   border-radius: 20px;
+   background: var(--launcher-green-deep);
+-  color: #69cf99;
++  color: #e6e6e6;
+   font-weight: 800;
+ }
+ 
+@@ -383,7 +383,7 @@ kbd {
+   border-color: #326e4e;
+   border-radius: 7px;
+   background: var(--launcher-green-deep);
+-  color: #69cf99;
++  color: #e6e6e6;
+   font-weight: 800;
+ }
+ 
+

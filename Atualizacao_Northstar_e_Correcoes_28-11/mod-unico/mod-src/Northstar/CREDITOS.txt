@@ -1,0 +1,35 @@
+AETHERIUS - NORTHSTAR UI - creditos
+
+Mod unico da interface Northstar do servidor Aetherius. Publicado com autorizacao
+dos autores dos mods abaixo. Manifesto (caminho, tamanho e SHA-256 de cada arquivo):
+northstar-manifest.json, na raiz do mod.
+
+Mods incluidos (ordem de sobrescrita; o ultimo vence):
+- SkyHUD - SkyHUD Team - https://www.nexusmods.com/skyrimspecialedition/mods/463
+- Scaleform Translation Plus Plus NG - Ryan---VersuchDrei - https://www.nexusmods.com/skyrimspecialedition/mods/77359
+- Map Menu Extension - JPSteel2 - https://www.nexusmods.com/skyrimspecialedition/mods/188483
+  (GPL-3.0, fonte: https://github.com/jpsteel/skyrim-mapmenu-extension)
+- Tween Menu Overhaul - JPSteel2 - https://www.nexusmods.com/skyrimspecialedition/mods/143275
+  (GPL-3.0, fonte: https://github.com/jpsteel/skyrim-tweenmenu)
+- Show Player In Menus - myztikrice - https://www.nexusmods.com/skyrimspecialedition/mods/81291
+- Character Menu SE - JPSteel2 - https://www.nexusmods.com/skyrimspecialedition/mods/173074
+  (GPL-3.0, fonte: https://github.com/jpsteel/skyrim-character-menu)
+- Infinity UI - alexsylex - https://www.nexusmods.com/skyrimspecialedition/mods/74483
+- Compass Navigation Overhaul - alexsylex - https://www.nexusmods.com/skyrimspecialedition/mods/74484
+- LoreBox - Item and Spell Tooltips - shazdeh2 - https://www.nexusmods.com/skyrimspecialedition/mods/156534
+- Wheeler - dTry - https://www.nexusmods.com/skyrimspecialedition/mods/97345
+  dMenu - dTry - https://www.nexusmods.com/skyrimspecialedition/mods/97221
+  dMenu NG - c0kAdam - https://www.nexusmods.com/skyrimspecialedition/mods/166751
+  Wheeler CTD-Fix - zombiesyard - https://www.nexusmods.com/skyrimspecialedition/mods/132074
+  Dragonborn Reskin - Wheeler - borokoshow - https://www.nexusmods.com/skyrimspecialedition/mods/100043
+  (wheeler.dll derivada de https://github.com/ZombiesYard/wheeler, BSD 3-Clause,
+   texto em Northstar/licencas/wheeler-BSD-3-Clause.txt)
+- Norden UI - Nithog - https://www.nexusmods.com/skyrimspecialedition/mods/166086
+  (inclui SWFs derivados do SkyUI - SkyUI Team - https://www.nexusmods.com/skyrimspecialedition/mods/12604)
+- AETHERIUS - MENU E LOGO - Aetherius
+- Sovngarde - Mist's Font Replacer - Mist - https://www.nexusmods.com/skyrimspecialedition/mods/386
+  (TTF do CEF sob SIL OFL 1.1: Platform/UI/fonts/Sovngarde-OFL.txt)
+- Interface/lvlWidget.swf adaptado do STB Widgets - STB team - https://www.nexusmods.com/skyrimspecialedition/mods/136148
+
+Arquivos proprios da Northstar (bridge AetheriusUIBridge.dll, renderer SkyrimPlatformCEF.exe.hidden,
+skymp5-client.js, frontend CEF, traducoes pt-BR): repositorio publico AetheriusUI_Northstar

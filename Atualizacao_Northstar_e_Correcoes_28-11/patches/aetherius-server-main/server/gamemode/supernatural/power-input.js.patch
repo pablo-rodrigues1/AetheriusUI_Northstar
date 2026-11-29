@@ -1,0 +1,14 @@
+diff --git a/server/gamemode/supernatural/power-input.js b/server/gamemode/supernatural/power-input.js
+--- a/server/gamemode/supernatural/power-input.js
++++ b/server/gamemode/supernatural/power-input.js
+@@ -80,7 +80,8 @@ function input(ctx, definitions) {
+     try {
+       if (sp.browser?.isFocused?.() || sp.Utility?.isInMenuMode?.() ||
+           ['Main Menu', 'Loading Menu', 'Console', 'Dialogue Menu', 'FavoritesMenu',
+-            'InventoryMenu', 'MagicMenu', 'MeridianUI_FocusMenu'].some(menu => sp.Ui?.isMenuOpen?.(menu))) return;
++            'InventoryMenu', 'MagicMenu'].some(menu => sp.Ui?.isMenuOpen?.(menu)) ||
++          sp.storage?.aetheriusUiFocused === true) return;
+       const spell = sp.Game.getPlayer()?.getEquippedSpell(2)?.getFormID();
+       if (powers.some(power => power.id === spell && power.voice)) activate(spell, 'voice');
+     } catch {}
+

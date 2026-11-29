@@ -1,0 +1,17 @@
+diff --git a/client/ui-core/frontend/hud.html b/client/ui-core/frontend/hud.html
+--- a/client/ui-core/frontend/hud.html
++++ b/client/ui-core/frontend/hud.html
+@@ -11,10 +11,10 @@
+   <style>
+     html,body{pointer-events:none;background:transparent}.hud{position:fixed;left:3.2vw;bottom:4vh;display:none;gap:8px;align-items:center}.hud.is-visible{display:flex}.hud-stat{width:180px}.hud-label,.hud-name{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;color:var(--text);font-size:8px;letter-spacing:.15em;text-shadow:0 1px 4px #000}.hud-name{justify-content:flex-start;margin:0}.hud-icon{width:12px;height:12px;fill:none;stroke:var(--accent);stroke-width:1.45;stroke-linecap:round;stroke-linejoin:round}.hud-value{color:var(--muted)}.hud-track{height:5px;background:rgba(2,6,3,.74);border:1px solid rgba(192,218,201,.25)}.hud-fill{height:100%;width:0;background:var(--accent);transition:width .18s linear}.hud-fill[data-tone="health"]{background:#bd665b}.hud-fill[data-tone="magicka"]{background:#649cc5}.hud-fill[data-tone="stamina"]{background:#bdab61}.hud-needs{display:flex;gap:6px;margin-left:6px}.hud-need{display:none;width:22px;height:22px;place-items:center;border:1px solid rgba(192,218,201,.35);background:rgba(3,7,4,.7)}.hud-need.is-visible{display:grid}.hud-need svg{width:13px;height:13px;fill:none;stroke:var(--muted);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+   </style>
+-</head>
++<script src="../aetherius-host.js"></script></head>
+ <body>
+   <section id="aetherius-hud" class="hud" aria-hidden="true">
+-    <div class="hud-needs"><span class="hud-need" data-need="hunger" title="Fome"><svg aria-hidden="true"><use href="./icons/icons.svg#hunger"></use></svg></span><span class="hud-need" data-need="thirst" title="Sede"><svg aria-hidden="true"><use href="./icons/icons.svg#thirst"></use></svg></span><span class="hud-need" data-need="fatigue" title="Fadiga"><svg aria-hidden="true"><use href="./icons/icons.svg#fatigue"></use></svg></span></div>
++    <div class="hud-needs"><span class="hud-need" data-need="hunger" title="Fome"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3v7m3-7v7m-1.5-7v18M17 3c-2 2.3-3 5-3 8h3v10m0-18v8"/></svg></span><span class="hud-need" data-need="thirst" title="Sede"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 2.5c3.9 5.1 6.1 8.5 6.1 11.4a6.1 6.1 0 1 1-12.2 0C5.9 11 8.1 7.6 12 2.5Z"/><path d="M9 15.5c.4 1.2 1.2 1.8 2.4 2"/></svg></span><span class="hud-need" data-need="fatigue" title="Fadiga"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 17.5h16M6 17.5l1.8-6.1h8.4l1.8 6.1M9 11.4V8.6a3 3 0 0 1 6 0v2.8M12 4V2"/></svg></span></div>
+   </section>
+   <script src="./hud.js"></script>
+   <script src="./modules/supernatural/veil-seal.js"></script>
+

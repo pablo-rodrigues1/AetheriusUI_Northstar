@@ -1,0 +1,41 @@
+/* Classes / estudo UI/UX de 03/11/2026. Escopo local: não altera CORE, HUD ou chat. */
+#aetherius-residences {
+  --ar-bg:rgba(0,0,0,.73); --ar-panel:rgba(255,255,255,.015); --ar-line:rgba(255,255,255,.11);
+  --ar-text:#f0f1f1; --ar-secondary:#d4d8db; --ar-muted:#b7bec2; --ar-accent:#e6e6e6; --ar-action:#e6e6e6; --ar-control-line:rgba(255,255,255,.22);
+  position:fixed; inset:50% auto auto 50%; transform:translate(-50%,-50%);
+  width:640px; box-sizing:border-box; max-width:calc(100vw - 32px); max-height:calc(100vh - 32px);
+  display:flex; flex-direction:column; z-index:100001; pointer-events:auto;
+  color:var(--ar-text); background:var(--ar-bg); border:0; border-radius:4px;
+  box-shadow:0 22px 60px rgba(0,0,0,.32); letter-spacing:normal; font:18px/1.55 'Segoe UI',Arial,sans-serif; text-align:left; color-scheme:dark;
+}
+#aetherius-residences[hidden], #aetherius-residences [hidden] { display:none!important; }
+#aetherius-residences * { box-sizing:border-box; }
+#aetherius-residences .ar-header { padding:23px 26px 19px; border-bottom:1px solid var(--ar-line); flex-shrink:0; }
+#aetherius-residences .ar-eyebrow { margin:0 0 8px; font-size:16px; letter-spacing:.08em; color:var(--ar-muted); }
+#aetherius-residences h2 { margin:0; font:500 34px/1.25 Georgia,'Times New Roman',serif; color:var(--ar-text); overflow-wrap:anywhere; }
+#aetherius-residences .ar-body { min-height:0; overflow-y:auto; padding:20px 26px 24px; }
+#aetherius-residences p { margin:0 0 14px; }
+#aetherius-residences .ar-subtitle { font-weight:500; }
+#aetherius-residences .ar-muted { color:var(--ar-muted); font-size:16px; }
+#aetherius-residences .ar-section-label { margin:22px 0 10px; color:var(--ar-muted); font-size:16px; letter-spacing:.06em; }
+#aetherius-residences button { display:block; width:100%; margin:10px 0 0; padding:12px 14px; cursor:pointer; color:var(--ar-secondary); background:var(--ar-panel); border:1px solid var(--ar-control-line); border-radius:3px; font:inherit; line-height:1.4; transition:background-color .12s,border-color .12s,color .12s; }
+#aetherius-residences button:hover:not(:disabled) { background:rgba(255,255,255,.04); border-color:rgba(255,255,255,.4); color:var(--ar-text); }
+#aetherius-residences button:disabled { cursor:not-allowed; opacity:.4; }
+#aetherius-residences :focus-visible { outline:2px solid var(--ar-accent); outline-offset:3px; }
+#aetherius-residences .ar-price { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:17px 16px; background:var(--ar-panel); text-align:left; }
+#aetherius-residences .ar-price:not(:disabled) { color:var(--ar-accent); border-color:rgba(230, 230, 230,.45); }
+#aetherius-residences .ar-price:hover:not(:disabled) { border-color:var(--ar-accent); background:rgba(255,255,255,.04); }
+#aetherius-residences .ar-price strong { color:inherit; font-weight:600; font-variant-numeric:tabular-nums; }
+#aetherius-residences .ar-primary { background:#101010; border-color:var(--ar-accent); color:var(--ar-action); }
+#aetherius-residences .ar-primary:hover:not(:disabled) { background:#1a1a1a; border-color:var(--ar-accent); color:var(--ar-accent); }
+#aetherius-residences .ar-total { font:500 30px/1.35 Georgia,serif; color:var(--ar-text); font-variant-numeric:tabular-nums; }
+#aetherius-residences .ar-footer { display:flex; align-items:center; justify-content:space-between; gap:16px; padding:14px 26px; border-top:1px solid var(--ar-line); flex-shrink:0; }
+#aetherius-residences .ar-hint { color:var(--ar-muted); font-size:16px; }
+#aetherius-residences .ar-close { width:auto; min-width:108px; margin:0; padding:9px 18px; }
+#aetherius-residences .ar-notice { margin:18px 0 0; padding:12px 14px; background:rgba(255,255,255,.025); border-left:2px solid var(--ar-control-line); font-size:16px; }
+#aetherius-residences ::-webkit-scrollbar { width:7px; }
+#aetherius-residences ::-webkit-scrollbar-thumb { background:#62686b; border:2px solid #101010; border-radius:4px; }
+@media(max-width:420px) {
+  #aetherius-residences .ar-header, #aetherius-residences .ar-body, #aetherius-residences .ar-footer { padding-left:18px; padding-right:18px; }
+}
+@media(prefers-reduced-motion:reduce){#aetherius-residences button{transition:none}}

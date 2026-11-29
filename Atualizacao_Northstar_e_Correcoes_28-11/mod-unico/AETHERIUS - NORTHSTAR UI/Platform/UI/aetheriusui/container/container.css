@@ -1,0 +1,73 @@
+/* Aetherius (09/11): tela de baú (container/container.js) no mesmo padrão do inventário da UI CORE
+   (modules/inventory/inventory-module.css): fonte, branco/cinza com verde de destaque, painéis escuros
+   em gradiente, linha selecionada com contorno claro e a prévia 3D do item no centro. */
+#aetherius-container{--ct-white:#f3f3f1;--ct-dim:#aaaead;--ct-green:#e6e6e6;--ct-red:#ec9180;--ct-line:#b9bcb92a;position:fixed;inset:0;z-index:40;color:var(--ct-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
+#aetherius-container.is-open{opacity:1;pointer-events:auto}
+#aetherius-container *{box-sizing:border-box}
+#aetherius-container button{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0;cursor:pointer}
+#aetherius-container button:disabled{opacity:.35;cursor:default}
+#aetherius-container :focus-visible{outline:1px solid #fafafa;outline-offset:3px}
+#aetherius-container kbd{font:inherit;color:#fff;border:0;padding:0 3px;background:none}
+#aetherius-container .ct-panel{position:absolute;inset:0;display:grid;grid-template-columns:34% 32% 34%;min-height:0}
+
+/* Listas: mesmo painel do inventário (inv-browser). */
+#aetherius-container .ct-col{display:flex;flex-direction:column;min-width:0;min-height:0;padding:clamp(16px,2.4vh,34px) clamp(18px,1.6vw,40px) clamp(48px,6vh,72px);background:linear-gradient(100deg,rgba(0,0,0,.76),rgba(20,22,21,.69))}
+#aetherius-container .ct-theirs{border-right:1px solid var(--ct-line)}
+#aetherius-container .ct-mine{border-left:1px solid var(--ct-line);background:linear-gradient(260deg,rgba(0,0,0,.76),rgba(20,22,21,.69))}
+#aetherius-container .ct-col-head{display:flex;align-items:flex-end;justify-content:space-between;gap:14px;margin-bottom:14px;min-width:0}
+#aetherius-container .ct-col-head>div{min-width:0}
+#aetherius-container .ct-kind{display:block;color:var(--ct-green);font-size:clamp(11px,1.3vh,14px);letter-spacing:.12em}
+#aetherius-container .ct-col-head h2{font:400 clamp(24px,2.9vh,38px)/1.25 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:-.03em;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aetherius-container .ct-weight{color:var(--ct-dim);font-size:clamp(12px,1.5vh,17px);white-space:nowrap}
+#aetherius-container .ct-weight.bad{color:var(--ct-red)}
+#aetherius-container .ct-action{border:0;border-bottom:1px solid #ffffff36;background:none;padding:4px 0;font-size:clamp(12px,1.4vh,16px);white-space:nowrap}
+#aetherius-container .ct-action:hover:not(:disabled){border-color:#fff;color:#fff}
+#aetherius-container .ct-owned{margin:0 0 12px;padding:8px 12px;border:1px solid #ec918055;background:#ec91801a;color:var(--ct-red);font-size:clamp(12px,1.4vh,15px)}
+#aetherius-container .ct-list-head,#aetherius-container .ct-row{display:grid;grid-template-columns:minmax(0,1fr) 84px 40px 48px 64px 50px;gap:8px;align-items:center;text-align:right}
+#aetherius-container .ct-row-btn{font-size:clamp(11px,1.25vh,14px);justify-self:end}
+#aetherius-container .ct-row-btn:disabled{visibility:hidden}
+#aetherius-container .ct-list-head{padding:0 14px 8px 4px;min-height:28px;color:#ddd;font-size:12px}
+#aetherius-container .ct-list-head span:first-child{text-align:left}
+#aetherius-container .ct-list{list-style:none;margin:0 0 0 -8px;padding:0 10px 8px 8px;overflow-y:auto;overflow-x:hidden;min-height:0;flex:1;scrollbar-width:thin;scrollbar-color:#b5b7b4 #77797740}
+#aetherius-container .ct-list::-webkit-scrollbar{width:10px}
+#aetherius-container .ct-list::-webkit-scrollbar-track{background:#77797740}
+#aetherius-container .ct-list::-webkit-scrollbar-thumb{background:#b5b7b4}
+#aetherius-container .ct-row{width:100%;border:1px solid transparent;background:transparent;color:#eee;padding:5px 8px 5px 4px;min-height:clamp(36px,4vh,52px);font-size:clamp(15px,1.8vh,23px);line-height:1.35}
+#aetherius-container .ct-row:hover{background:#ffffff07}
+#aetherius-container .ct-row.is-selected{border-color:#e8e9e4;background:#ffffff09;box-shadow:inset 0 0 0 1px #ffffff18}
+#aetherius-container .ct-name{text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#aetherius-container .ct-name em{font-style:normal;color:var(--ct-green);font-size:.75em}
+#aetherius-container .ct-cat{color:#e0e2dd;font-size:.72em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#aetherius-container .ct-count,#aetherius-container .ct-w{color:var(--ct-dim);font-size:.85em}
+#aetherius-container .ct-row.is-blocked .ct-name{color:var(--ct-dim)}
+#aetherius-container .ct-empty{color:var(--ct-dim);font-size:14px;padding:14px 4px;text-shadow:0 1px 4px #000}
+#aetherius-container.is-busy .ct-list{opacity:.75}
+
+/* Centro: prévia + cartão do item (inv-details / inv-item-card). */
+#aetherius-container .ct-detail{display:flex;flex-direction:column;min-width:0;min-height:0;padding:5vh 4% 7vh;overflow:hidden}
+#aetherius-container .ct-preview-stage{flex:1;min-height:0;position:relative;display:flex;flex-direction:column;align-items:center;margin-bottom:14px}
+#aetherius-container .ct-preview{width:100%;height:100%;flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;touch-action:none}
+#aetherius-container .ct-preview [data-preview-status]{padding:10px 14px;font-size:12px;color:#dfdfda;background:#10141048;text-align:center;text-shadow:0 1px 3px #000}
+#aetherius-container .ct-preview.has-model [data-preview-status]{position:absolute;bottom:0;background:transparent;font-size:11px}
+#aetherius-container .ct-preview-controls{display:flex;gap:20px;justify-content:center;position:absolute;bottom:0}
+#aetherius-container .ct-preview-controls button{font-size:20px;border:0;background:transparent;color:#ddd;padding:2px 6px}
+#aetherius-container .ct-card{width:min(100%,640px);align-self:center;max-height:44vh;overflow:auto;padding:clamp(18px,2.8vh,38px) clamp(18px,1.8vw,40px);background:linear-gradient(180deg,rgba(18,21,19,.72),rgba(0,0,0,.89));text-align:center;scrollbar-width:thin;scrollbar-color:#b5b7b4 transparent}
+#aetherius-container .ct-card h3{font:400 clamp(20px,2.7vh,34px)/1.3 AetheriusFutura,'Segoe UI',sans-serif;text-transform:uppercase;letter-spacing:-.02em;margin:4px 0 6px;overflow-wrap:anywhere}
+#aetherius-container .ct-card-type{color:var(--ct-green);font-size:clamp(12px,1.5vh,16px);margin:0 0 16px}
+#aetherius-container .ct-stats{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:10px clamp(14px,1.8vw,34px);margin:0 0 14px}
+#aetherius-container .ct-stats>div{display:flex;align-items:center;gap:10px}
+#aetherius-container .ct-stats dt{font-size:clamp(12px,1.5vh,18px);color:var(--ct-dim);white-space:nowrap}
+#aetherius-container .ct-stats dd{font-size:clamp(22px,2.8vh,36px);line-height:1.2;margin:0}
+#aetherius-container .ct-description{font-size:clamp(13px,1.7vh,20px);line-height:1.6;color:#caccc6;overflow-wrap:anywhere;margin:8px 0}
+#aetherius-container .ct-description:empty{display:none}
+#aetherius-container .ct-card-state{font-size:10px;letter-spacing:.07em;color:#aeb5ab;margin:14px 0 0}
+#aetherius-container .ct-card-actions{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 22px;margin-top:16px}
+#aetherius-container .ct-select-empty{margin:auto;max-width:300px;text-align:center;color:#d7dbd4;font-size:14px;text-shadow:0 1px 4px #000}
+
+#aetherius-container .ct-toast{position:fixed;left:50%;bottom:calc(2.4vh + 26px);transform:translateX(-50%);max-width:60vw;margin:0;padding:6px 14px;font-size:13px;color:#ddd;background:#000a;opacity:0;transition:opacity .2s;pointer-events:none;text-align:center}
+#aetherius-container .ct-toast.visible{opacity:1}
+#aetherius-container .ct-toast.bad{color:var(--ct-red)}
+#aetherius-container .ct-hints{position:fixed;bottom:2.4vh;left:0;right:0;text-align:center;color:#e0ded5;font-size:13px;margin:0;text-shadow:0 1px 3px #000}
+
+@media(max-width:1200px){#aetherius-container .ct-list-head,#aetherius-container .ct-row{grid-template-columns:minmax(0,1fr) 60px 30px 38px 58px 44px;gap:5px}#aetherius-container .ct-row-btn{font-size:10px}}
+@media(max-width:900px){#aetherius-container .ct-panel{grid-template-columns:1fr 1fr;grid-template-rows:42% 58%}#aetherius-container .ct-detail{grid-column:1/3;grid-row:1;padding:2vh 4%}#aetherius-container .ct-col{grid-row:2}#aetherius-container .ct-card{max-height:20vh}}

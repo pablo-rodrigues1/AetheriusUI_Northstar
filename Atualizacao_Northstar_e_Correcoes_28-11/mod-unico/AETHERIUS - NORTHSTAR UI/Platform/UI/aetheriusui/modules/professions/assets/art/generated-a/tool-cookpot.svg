@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="charcoalBody" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#5c5144"/>
+      <stop offset="45%" stop-color="#332c24"/>
+      <stop offset="100%" stop-color="#191510"/>
+    </linearGradient>
+    <linearGradient id="flameGold" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#c97e38"/>
+      <stop offset="45%" stop-color="#e8b86b"/>
+      <stop offset="100%" stop-color="#fff0c2"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Arched wrought-iron bail handle -->
+    <path d="M 32 48 C 32 16, 96 16, 96 48" stroke="#231a10" stroke-width="7.5"/>
+    <path d="M 32 48 C 32 16, 96 16, 96 48" stroke="url(#goldWarm)" stroke-width="3.8"/>
+    <!-- Small stub cauldron feet -->
+    <path d="M 40 98 L 36 110 L 45 110 L 49 101" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2.0"/>
+    <path d="M 88 98 L 92 110 L 83 110 L 79 101" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2.0"/>
+    <!-- Cast-iron pot belly -->
+    <path d="M 28 50 C 20 68, 24 94, 44 102 C 56 107, 72 107, 84 102 C 104 94, 108 68, 100 50 Z"
+          fill="url(#goldFill)" stroke="#231a10" stroke-width="2.4"/>
+    <!-- Side handle lugs -->
+    <circle cx="29" cy="50" r="5" fill="url(#goldWarm)" stroke="#231a10" stroke-width="1.9"/>
+    <circle cx="99" cy="50" r="5" fill="url(#goldWarm)" stroke="#231a10" stroke-width="1.9"/>
+    <!-- Flanged rim & dark pot mouth -->
+    <ellipse cx="64" cy="49" rx="37" ry="10.5" fill="url(#goldWarm)" stroke="#231a10" stroke-width="2.2"/>
+    <ellipse cx="64" cy="49" rx="28" ry="6.5" fill="#1c150e" stroke="#5b4324" stroke-width="1.3"/>
+    <!-- Raised cast-iron belly rib & sheen -->
+    <path d="M 26 76 C 44 85, 84 85, 102 76" stroke="#5b4324" stroke-width="1.7"/>
+    <path d="M 36 62 C 33 74, 36 86, 44 94" stroke="#f7e8c4" stroke-width="2.0" opacity="0.72"/>
+  </g>
+
+</svg>

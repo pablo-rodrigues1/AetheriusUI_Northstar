@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)">
+    <!-- Back raised tool rail -->
+    <path d="M 24 41 L 52 29 L 105 43 L 105 51 L 52 37 L 24 49 Z" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Bench tabletop with classic jeweler U-cutout -->
+    <path d="M 19 48 L 52 35 L 109 50 L 82 70 L 69 66 C 65 61, 56 59, 51 62 L 38 58 Z"
+          fill="url(#goldWarm)" stroke="#231a10" stroke-width="2.3" stroke-linejoin="round"/>
+    <!-- Front apron & drawers -->
+    <path d="M 19 48 L 38 58 L 38 69 L 19 58 Z" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2" stroke-linejoin="round"/>
+    <path d="M 38 58 L 51 62 L 51 74 L 38 69 Z" fill="url(#goldDark)" stroke="#231a10" stroke-width="1.9"/>
+    <path d="M 69 66 L 82 70 L 82 81 L 69 77 Z" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2"/>
+    <path d="M 82 70 L 109 50 L 109 62 L 82 81 Z" fill="url(#goldFill)" stroke="#231a10" stroke-width="2.1" stroke-linejoin="round"/>
+    <!-- Catch pan / tray under cutout -->
+    <path d="M 41 72 L 72 80 L 76 74 L 46 67 Z" fill="url(#goldFill)" stroke="#231a10" stroke-width="1.8" stroke-linejoin="round"/>
+    <!-- Legs (isometric 4 legs) -->
+    <polygon points="22,59 29,63 29,100 22,96" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2"/>
+    <polygon points="75,78 83,81 83,112 75,109" fill="url(#goldWarm)" stroke="#231a10" stroke-width="2"/>
+    <polygon points="101,67 107,63 107,96 101,100" fill="url(#goldMuted)" stroke="#231a10" stroke-width="2"/>
+    <!-- Cross stretchers -->
+    <polygon points="29,85 75,101 75,107 29,91" fill="url(#goldFill)" stroke="#231a10" stroke-width="1.9"/>
+    <polygon points="83,101 101,88 101,94 83,107" fill="url(#goldMuted)" stroke="#231a10" stroke-width="1.9"/>
+    <!-- Tiny bench pin sticking into U-cutout -->
+    <polygon points="56,57 65,59 61,66 53,64" fill="#f2deb2" stroke="#231a10" stroke-width="1.5"/>
+  </g>
+
+</svg>

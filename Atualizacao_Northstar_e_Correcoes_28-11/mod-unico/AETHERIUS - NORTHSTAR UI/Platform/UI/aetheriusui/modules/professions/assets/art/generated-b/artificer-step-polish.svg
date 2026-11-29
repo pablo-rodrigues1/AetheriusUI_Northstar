@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="0 0 96 96" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="gemLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.6" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g stroke="#dfc79b" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#softGlow)">
+    <!-- Faceted diamond gem -->
+    <polygon points="34,34 62,34 73,47 48,74 23,47" fill="rgba(223,199,155,0.14)"/>
+    <line x1="23" y1="47" x2="73" y2="47" stroke-width="2.1"/>
+    <polyline points="34,34 40,47 48,74" stroke-width="2"/>
+    <polyline points="62,34 56,47 48,74" stroke-width="2"/>
+    <polyline points="40,47 48,34 56,47" stroke-width="1.8"/>
+    <!-- Two crisp 4-point sparkles -->
+    <path d="M 69 20 Q 69 27 76 27 Q 69 27 69 34 Q 69 27 62 27 Q 69 27 69 20 Z" fill="#ebd5a7" stroke="none"/>
+    <path d="M 24 23 Q 24 27.5 28.5 27.5 Q 24 27.5 24 32 Q 24 27.5 19.5 27.5 Q 24 27.5 24 23 Z" fill="#ebd5a7" stroke="none" opacity="0.88"/>
+  </g>
+
+</svg>

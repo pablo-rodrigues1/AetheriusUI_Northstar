@@ -1,0 +1,16 @@
+{
+	"factionId":"empire",
+	"loc":"WhiterunHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionWhiterun",
+	"survival": {
+		"1":"freezing",
+		"2":"cold",
+		"3":"cold",
+		"4":"cold"
+	}
+}

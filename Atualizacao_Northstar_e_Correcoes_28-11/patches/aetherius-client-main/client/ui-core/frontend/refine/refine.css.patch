@@ -1,0 +1,22 @@
+diff --git a/client/ui-core/frontend/refine/refine.css b/client/ui-core/frontend/refine/refine.css
+--- a/client/ui-core/frontend/refine/refine.css
++++ b/client/ui-core/frontend/refine/refine.css
+@@ -3,7 +3,7 @@
+    container/container.css): fonte Futura, branco/cinza com verde de destaque, vermelho-salmão nos
+    avisos, painel escuro em gradiente e contornos claros. A etiqueta do nível (SEM REFINO / TIER I-III)
+    e o contorno dos botões no hover são verdes. */
+-#aetherius-refine{--rf-white:#f3f3f1;--rf-dim:#aaaead;--rf-green:#69CF99;--rf-red:#ec9180;--rf-line:#b9bcb92a;--rf-control:#ffffff36;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--rf-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
++#aetherius-refine{--rf-white:#f3f3f1;--rf-dim:#aaaead;--rf-green:#e6e6e6;--rf-red:#ec9180;--rf-line:#b9bcb92a;--rf-control:#ffffff36;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--rf-white);font:clamp(13px,1.5vh,20px)/1.4 AetheriusFutura,'Segoe UI',sans-serif;letter-spacing:0;opacity:0;pointer-events:none;transition:opacity .18s;background:rgba(0,0,0,.07);backdrop-filter:blur(4px)}
+ #aetherius-refine.is-open{opacity:1;pointer-events:auto}
+ #aetherius-refine *{box-sizing:border-box}
+ #aetherius-refine button{font:inherit;color:inherit;letter-spacing:inherit;border-radius:0;cursor:pointer}
+@@ -52,7 +52,7 @@
+ #aetherius-refine .refine-board{width:min(400px,60vh,80vw);height:min(400px,60vh,80vw);touch-action:none;cursor:grab}
+ #aetherius-refine .refine-board rect{fill:rgba(0,0,0,.45);stroke:var(--rf-line)}
+ #aetherius-refine .refine-board .mold{fill:none;stroke:var(--rf-dim);stroke-width:2;stroke-dasharray:5 4}
+-#aetherius-refine .refine-board .piece{fill:rgba(105,207,153,.22);stroke:var(--rf-green);stroke-width:2}
++#aetherius-refine .refine-board .piece{fill:rgba(230, 230, 230,.22);stroke:var(--rf-green);stroke-width:2}
+ #aetherius-refine .refine-keys{display:flex;gap:10px}
+ #aetherius-refine .refine-keys kbd{min-width:52px;height:52px;display:grid;place-items:center;border:1px solid var(--rf-control);font:400 24px AetheriusFutura,'Segoe UI',sans-serif;color:var(--rf-white);background:rgba(0,0,0,.45);transition:border-color .12s,color .12s}
+ #aetherius-refine .refine-keys kbd.ok{border-color:var(--rf-green);color:var(--rf-green)}
+

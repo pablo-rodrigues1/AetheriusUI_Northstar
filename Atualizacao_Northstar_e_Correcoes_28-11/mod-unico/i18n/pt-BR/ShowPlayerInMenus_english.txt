@@ -1,0 +1,96 @@
+$SPIM_ShowPlayerInMenus	Personagem nos Menus
+$SPIM_Main_Page	Geral
+$SPIM_Hide_Page	Ocultar modelos 3D
+$SPIM_Gamepad_Page	Opções de controle
+$SPIM_Main_Header	Mostrar o personagem em:
+$SPIM_EnableInventory	Inventário
+$SPIM_EnableInventory_Help	Mostra o personagem no inventário.
+$SPIM_EnableContainer	Recipiente
+$SPIM_EnableContainer_Help	Mostra o personagem no menu de recipiente.
+$SPIM_EnableBarter	Comércio
+$SPIM_EnableBarter_Help	Mostra o personagem no menu de comércio.
+$SPIM_EnableMagic	Magia
+$SPIM_EnableMagic_Help	Mostra o personagem no menu de magia.
+$SPIM_EnableTween	Menu do TAB
+$SPIM_EnableTween_Help	Mostra o personagem no menu do TAB.
+$SPIM_ModeSettings_Header	Modo
+$SPIM_RotateCamera	Girar câmera
+$SPIM_RotateCamera_Help	Gira a câmera para ficar de frente para o personagem.
+$SPIM_RotatePlayer	Girar personagem
+$SPIM_RotatePlayer_Help	Gira o personagem para ficar de frente para a câmera.
+$SPIM_ConditionalSettings_Header	Condições
+$SPIM_EnableFirstPerson	Ativar em primeira pessoa
+$SPIM_EnableFirstPerson_Help	Ativa o recurso em primeira pessoa.
+$SPIM_EnableMoving	Ativar em movimento
+$SPIM_EnableMoving_Help	Ativa o recurso enquanto você se move.
+$SPIM_EnableSitting	Ativar sentado
+$SPIM_EnableSitting_Help	Ativa o recurso enquanto você está sentado ou sentando/levantando.
+$SPIM_EnableCombat	Ativar em combate
+$SPIM_EnableCombat_Help	Ativa o recurso durante o combate.
+$SPIM_EnableAutoMoving	Ativar em movimento automático
+$SPIM_EnableAutoMoving_Help	Ativa o recurso durante o movimento automático.
+$SPIM_PositionSettings_Header	Câmera
+$SPIM_XOffset	Deslocamento X (horizontal)
+$SPIM_XPositionSettings_Help	Move o personagem para a esquerda/direita. Negativo = esquerda. Positivo = direita.
+$SPIM_YOffset	Deslocamento Y (zoom)
+$SPIM_YPositionSettings_Help	Aproxima do personagem. Negativo = afastar. Positivo = aproximar.
+$SPIM_ZOffset	Deslocamento Z (vertical)
+$SPIM_ZPositionSettings_Help	Move a câmera para cima/baixo. Negativo = baixo. Positivo = cima.
+$SPIM_PlayerPositionSettings_Header	Personagem
+$SPIM_Pitch	Inclinação inicial
+$SPIM_PitchSettings_Help	Inclinação do personagem ao abrir um menu. Negativo = para cima. Positivo = para baixo.
+$SPIM_Rotation	Rotação inicial
+$SPIM_RotationSettings_Help	Rotação do personagem ao abrir um menu. Negativo = para a esquerda. Positivo = para a direita.
+$SPIM_RotationAmount	Força da rotação
+$SPIM_RotationAmountSettings_Help	Quanto girar o personagem nos menus ativados.\nMouse: gire com o botão direito.\nControle: gire com os botões de ombro esquerdo/direito.
+$SPIM_RotationSensitivity	Sensibilidade da rotação
+$SPIM_RotationSensitivitySettings_Help	Sensibilidade do giro do personagem ao movimento do mouse. Menor = exige menos movimento. Maior = exige mais movimento.\nMouse: gire com o botão direito.\nControle: gire com os botões de ombro esquerdo/direito.
+$SPIM_Gamepad_Header	Giro pelo controle
+$SPIM_Gamepad_Enable	Ativar giro pelo controle
+$SPIM_Gamepad_Enable_Help	Permite girar o personagem com o controle nos menus ativados.
+$SPIM_Gamepad_TurnMethod	Método de giro
+$SPIM_Gamepad_TurnMethod_Help	Método usado para girar o personagem com o controle.
+$SPIM_GamepadButtons_Stick	Analógico direito
+$SPIM_GamepadButtons_Trigger	Gatilhos esquerdo/direito
+$SPIM_Inventory_Header	Inventário
+$SPIM_Inventory_HideAlchemyItem3D	Ocultar 3D de alquimia
+$SPIM_Inventory_HideAlchemyItem3D_Help	Oculta o modelo 3D de itens de alquimia no inventário.
+$SPIM_Inventory_HideAmmo3D	Ocultar 3D de munição
+$SPIM_Inventory_HideAmmo3D_Help	Oculta o modelo 3D de munição no inventário.
+$SPIM_Inventory_HideArmor3D	Ocultar 3D de armadura
+$SPIM_Inventory_HideArmor3D_Help	Oculta o modelo 3D de armaduras no inventário.
+$SPIM_Inventory_HideBooksScrolls3D	Ocultar 3D de livros e pergaminhos
+$SPIM_Inventory_HideBooksScrolls3D_Help	Oculta o modelo 3D de livros e pergaminhos no inventário.
+$SPIM_Inventory_HideMisc3D	Ocultar 3D de diversos
+$SPIM_Inventory_HideMisc3D_Help	Oculta o modelo 3D de itens diversos no inventário.
+$SPIM_Inventory_HideWeapon3D	Ocultar 3D de armas
+$SPIM_Inventory_HideWeapon3D_Help	Oculta o modelo 3D de armas no inventário.
+$SPIM_Container_Header	Recipiente
+$SPIM_Container_HideAlchemyItem3D	Ocultar 3D de alquimia
+$SPIM_Container_HideAlchemyItem3D_Help	Oculta o modelo 3D de itens de alquimia no recipiente.
+$SPIM_Container_HideAmmo3D	Ocultar 3D de munição
+$SPIM_Container_HideAmmo3D_Help	Oculta o modelo 3D de munição no recipiente.
+$SPIM_Container_HideArmor3D	Ocultar 3D de armadura
+$SPIM_Container_HideArmor3D_Help	Oculta o modelo 3D de armaduras no recipiente.
+$SPIM_Container_HideBooksScrolls3D	Ocultar 3D de livros e pergaminhos
+$SPIM_Container_HideBooksScrolls3D_Help	Oculta o modelo 3D de livros e pergaminhos no recipiente.
+$SPIM_Container_HideMisc3D	Ocultar 3D de diversos
+$SPIM_Container_HideMisc3D_Help	Oculta o modelo 3D de itens diversos no recipiente.
+$SPIM_Container_HideWeapon3D	Ocultar 3D de armas
+$SPIM_Container_HideWeapon3D_Help	Oculta o modelo 3D de armas no recipiente.
+$SPIM_Barter_Header	Comércio
+$SPIM_Barter_HideAlchemyItem3D	Ocultar 3D de alquimia
+$SPIM_Barter_HideAlchemyItem3D_Help	Oculta o modelo 3D de itens de alquimia no comércio.
+$SPIM_Barter_HideAmmo3D	Ocultar 3D de munição
+$SPIM_Barter_HideAmmo3D_Help	Oculta o modelo 3D de munição no comércio.
+$SPIM_Barter_HideArmor3D	Ocultar 3D de armadura
+$SPIM_Barter_HideArmor3D_Help	Oculta o modelo 3D de armaduras no comércio.
+$SPIM_Barter_HideBooksScrolls3D	Ocultar 3D de livros e pergaminhos
+$SPIM_Barter_HideBooksScrolls3D_Help	Oculta o modelo 3D de livros e pergaminhos no comércio.
+$SPIM_Barter_HideMisc3D	Ocultar 3D de diversos
+$SPIM_Barter_HideMisc3D_Help	Oculta o modelo 3D de itens diversos no comércio.
+$SPIM_Barter_HideWeapon3D	Ocultar 3D de armas
+$SPIM_Barter_HideWeapon3D_Help	Oculta o modelo 3D de armas no comércio.
+$SPIM_Magic_Header	Magia
+$SPIM_Magic_HideSpell3D	Ocultar 3D de magias
+$SPIM_Magic_HideSpell3D_Help	Oculta o modelo 3D de magias no menu de magia.

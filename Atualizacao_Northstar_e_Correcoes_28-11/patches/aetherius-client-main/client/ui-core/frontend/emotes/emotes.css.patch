@@ -1,0 +1,12 @@
+diff --git a/client/ui-core/frontend/emotes/emotes.css b/client/ui-core/frontend/emotes/emotes.css
+--- a/client/ui-core/frontend/emotes/emotes.css
++++ b/client/ui-core/frontend/emotes/emotes.css
+@@ -1,6 +1,6 @@
+ /* Roda de gestos (tecla K). Estilo de NaoTemJuju/Aetherius_Roda_Animacoes ui/emotes.css
+    (GPL-3.0-or-later), com as regras presas a #aetherius-emotes para não mexer no shell. */
+-#aetherius-emotes{--emote-ink:#ece9e1;--emote-green:#8ec5a3;--emote-gold:#c4b374;--emote-blue:#83b6cd;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--emote-ink);font-family:'Segoe UI',sans-serif;opacity:0;pointer-events:none;transition:opacity .18s}
++#aetherius-emotes{--emote-ink:#ece9e1;--emote-green:#e6e6e6;--emote-gold:#c4b374;--emote-blue:#83b6cd;position:fixed;inset:0;z-index:40;display:grid;place-items:center;color:var(--emote-ink);font-family:'Segoe UI',sans-serif;opacity:0;pointer-events:none;transition:opacity .18s}
+ #aetherius-emotes.is-open{opacity:1;pointer-events:auto}
+ #aetherius-emotes *{box-sizing:border-box}
+ #aetherius-emotes button{font:inherit;cursor:pointer}
+

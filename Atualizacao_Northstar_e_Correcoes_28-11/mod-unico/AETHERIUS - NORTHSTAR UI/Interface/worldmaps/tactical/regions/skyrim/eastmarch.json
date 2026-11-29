@@ -1,0 +1,16 @@
+{
+	"factionId":"stormcloaks",
+	"loc":"EastmarchHoldLocation",
+	"keyword":"CWOwner",
+	"switch":{
+		"1":"empire",
+		"2":"stormcloaks"
+	},
+	"crime":"CrimeFactionEastmarch",
+	"survival": {
+		"1":"freezing",
+		"2":"freezing",
+		"3":"freezing",
+		"4":"freezing"
+	}
+}

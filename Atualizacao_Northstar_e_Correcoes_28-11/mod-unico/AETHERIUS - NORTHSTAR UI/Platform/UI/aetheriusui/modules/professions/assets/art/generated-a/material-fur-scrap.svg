@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128" fill="none">
+
+  <defs>
+    <linearGradient id="goldFill" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#ebd5a7"/>
+      <stop offset="45%" stop-color="#cfa96e"/>
+      <stop offset="100%" stop-color="#9e7a47"/>
+    </linearGradient>
+    <linearGradient id="goldWarm" x1="10%" y1="0%" x2="90%" y2="100%">
+      <stop offset="0%" stop-color="#f0dcaf"/>
+      <stop offset="50%" stop-color="#d4ae70"/>
+      <stop offset="100%" stop-color="#96703d"/>
+    </linearGradient>
+    <linearGradient id="goldMuted" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#dcc79e"/>
+      <stop offset="55%" stop-color="#b6986d"/>
+      <stop offset="100%" stop-color="#7f6747"/>
+    </linearGradient>
+    <linearGradient id="goldLight" x1="20%" y1="10%" x2="80%" y2="90%">
+      <stop offset="0%" stop-color="#fff1cf"/>
+      <stop offset="45%" stop-color="#e3c48c"/>
+      <stop offset="100%" stop-color="#a8834d"/>
+    </linearGradient>
+    <linearGradient id="goldDark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#6a5438"/>
+      <stop offset="100%" stop-color="#35291a"/>
+    </linearGradient>
+    <linearGradient id="charcoalBody" x1="15%" y1="10%" x2="85%" y2="90%">
+      <stop offset="0%" stop-color="#5c5144"/>
+      <stop offset="45%" stop-color="#332c24"/>
+      <stop offset="100%" stop-color="#191510"/>
+    </linearGradient>
+    <linearGradient id="flameGold" x1="50%" y1="100%" x2="50%" y2="0%">
+      <stop offset="0%" stop-color="#c97e38"/>
+      <stop offset="45%" stop-color="#e8b86b"/>
+      <stop offset="100%" stop-color="#fff0c2"/>
+    </linearGradient>
+    <filter id="softGlow" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="1.5" result="b"/>
+      <feMerge>
+        <feMergeNode in="b"/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <g filter="url(#softGlow)" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Main irregular fur pelt scrap silhouette with shaggy jagged fur edges -->
+    <path d="M 30 34 C 38 24, 52 22, 62 27 C 72 20, 86 22, 95 31 L 103 44 L 96 49 L 105 60 L 97 68 L 103 82 C 94 90, 84 93, 76 102 L 66 96 L 56 105 L 48 97 L 34 102 C 26 92, 22 80, 26 70 L 19 60 L 27 51 L 21 41 Z"
+          fill="url(#goldMuted)" stroke="#231a10" stroke-width="2.3"/>
+    <!-- Inner leather-backing fold peeking on top edge -->
+    <path d="M 35 35 C 46 28, 76 28, 90 36 C 78 44, 52 44, 35 35 Z"
+          fill="url(#goldDark)" stroke="#231a10" stroke-width="1.6"/>
+    <!-- Layered soft fur tuft strokes giving plush pelt texture -->
+    <path d="M 38 49 Q 44 58 40 66 M 52 46 Q 58 56 54 64 M 68 45 Q 72 56 67 65 M 82 48 Q 86 58 81 67"
+          stroke="#f3e0b5" stroke-width="1.7" opacity="0.82"/>
+    <path d="M 34 70 Q 41 79 38 89 M 48 68 Q 55 78 51 88 M 63 67 Q 69 78 65 89 M 78 69 Q 84 79 80 88"
+          stroke="#5c4526" stroke-width="1.6" opacity="0.78"/>
+    <path d="M 44 54 Q 49 62 46 70 M 60 52 Q 65 61 61 70 M 75 54 Q 80 62 76 70 M 56 76 Q 60 85 57 93 M 72 76 Q 76 84 73 91"
+          stroke="#ebd5a7" stroke-width="1.35" opacity="0.72"/>
+  </g>
+
+</svg>

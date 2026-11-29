@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>caçador</title>
+<path d="M36 16 C86 30 86 98 36 112" stroke="#e3e5e5" stroke-width="1.7"/>
+<path d="M36 16 L36 112" stroke="#b9bfc2" stroke-width="1.1"/>
+<path d="M16 64 H110 M100 56 L114 64 L100 72" stroke="#e3e5e5" stroke-width="1.4"/>
+<path d="M20 56 L30 64 L20 72 M28 56 L38 64 L28 72" stroke="#c0392b" stroke-width="1.5"/>
+<path d="M100 22 L108 16 M104 32 L116 30 M14 34 L22 40" stroke="#b9bfc2" stroke-width="1.25"/>
+</svg>

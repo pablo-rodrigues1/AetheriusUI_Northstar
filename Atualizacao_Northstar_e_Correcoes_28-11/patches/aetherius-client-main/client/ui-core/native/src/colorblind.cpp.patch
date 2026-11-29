@@ -1,0 +1,13 @@
+diff --git a/client/ui-core/native/src/colorblind.cpp b/client/ui-core/native/src/colorblind.cpp
+--- a/client/ui-core/native/src/colorblind.cpp
++++ b/client/ui-core/native/src/colorblind.cpp
+@@ -10,7 +10,7 @@
+ #pragma comment(lib, "d3dcompiler.lib")
+ 
+ // Aetherius (13/11): filtro de daltonismo. Fica no Present da swap chain porque:
+-// - pega a imagem final: mundo, ENB (perfil QUALIDADE) e a interface do Meridian, que compõe
++// - pega a imagem final: mundo, ENB (perfil QUALIDADE) e a interface do CEF, que compõe
+ //   antes do fim do quadro (BeforeRendererEnd);
+ // - funciona igual no perfil PERFORMANCE, que não tem ENB.
+ // Nenhuma referência ao backbuffer sobrevive ao quadro (ResizeBuffers exige isso).
+

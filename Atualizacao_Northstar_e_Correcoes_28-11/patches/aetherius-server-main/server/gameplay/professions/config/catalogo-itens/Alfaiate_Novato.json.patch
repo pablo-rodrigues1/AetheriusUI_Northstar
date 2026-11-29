@@ -1,0 +1,77 @@
+diff --git a/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json b/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json
+--- a/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json
++++ b/server/gameplay/professions/config/catalogo-itens/Alfaiate_Novato.json
+@@ -17,11 +17,11 @@
+     "masterGloballyBlocked": false
+   },
+   "counts": {
+-    "total": 149,
+-    "enabled": 149,
++    "total": 150,
++    "enabled": 150,
+     "disabled": 0,
+-    "withVanillaRecipe": 10,
+-    "withoutVanillaRecipe": 139
++    "withVanillaRecipe": 6,
++    "withoutVanillaRecipe": 144
+   },
+   "recipes": [
+     {
+@@ -9549,6 +9549,56 @@
+         "value": 13,
+         "armorRating": 2
+       }
++    },
++    {
++      "recipeId": "tailor.material.ruins-linen-pile",
++      "profession": "tailor",
++      "displayName": "Atadura de Linho",
++      "itemKind": "processing",
++      "slot": "material",
++      "family": null,
++      "theme": null,
++      "output": {
++        "stableFormKey": "Skyrim.esm|034CD6",
++        "editorId": "RuinsLinenPile01",
++        "type": "MiscItem",
++        "count": 2
++      },
++      "requiredRank": "novice",
++      "catalogTag": "tailor.common-clothes",
++      "station": {
++        "stableFormKey": "Skyrim.esm|07866A",
++        "editorId": "CraftingTanningRack"
++      },
++      "vanillaStation": null,
++      "recipeStatus": "no-vanilla-recipe",
++      "inputs": [
++        {
++          "itemKey": "Skyrim.esm|0DB5D2",
++          "editorId": "Leather01",
++          "name": "Couro",
++          "count": 1,
++          "preservationEligible": true
++        }
++      ],
++      "inputsSource": "decisao-northstar",
++      "requiredMemberships": [],
++      "enabled": true,
++      "disabledReason": null,
++      "classification": {
++        "rule": "DECISAO-DEV-29-11",
++        "criterion": 1,
++        "rationale": "Decisão do dev: 1 couro produz 2 ataduras no Alfaiate Novato.",
++        "confidence": "alta"
++      },
++      "source": {
++        "plugin": null,
++        "recipeFormKey": null,
++        "recipeEditorId": null,
++        "outputPlugin": "Skyrim.esm",
++        "alternateRecipes": []
++      },
++      "stats": {}
+     }
+   ]
+ }
+

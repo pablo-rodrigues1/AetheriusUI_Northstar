@@ -1,0 +1,13 @@
+diff --git a/client/meridian/SkyrimPlatform.ini b/client/meridian/SkyrimPlatform.ini
+--- a/client/meridian/SkyrimPlatform.ini
++++ b/client/meridian/SkyrimPlatform.ini
+@@ -3,6 +3,6 @@
+ PluginFolders=Data/Platform/Plugins
+ 
+ [Browser]
+-BackendName=meridian
++BackendName=tilted
+ 
+-; No remote origin, debug port or legacy CEF fallback in this distribution.
++; O navegador local do Skyrim Platform carrega Data/Platform/UI/index.html.
+

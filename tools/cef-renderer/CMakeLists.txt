@@ -1,0 +1,23 @@
+cmake_minimum_required(VERSION 3.20)
+project(NorthstarCefRenderer LANGUAGES CXX)
+
+set(NORTHSTAR_SERVER_SOURCE "" CACHE PATH "aetherius-server-main com o overlay aplicado")
+set(CEF_ROOT "" CACHE PATH "Distribuição binária CEF usada pelo Skyrim Platform")
+set(tilted "${NORTHSTAR_SERVER_SOURCE}/skyrim-platform/src/tilted")
+if(NOT EXISTS "${tilted}/ui_process/ProcessHandler.cpp" OR NOT EXISTS "${CEF_ROOT}/cmake/FindCEF.cmake")
+  message(FATAL_ERROR "Informe NORTHSTAR_SERVER_SOURCE e CEF_ROOT.")
+endif()
+
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
+list(APPEND CMAKE_MODULE_PATH "${CEF_ROOT}/cmake")
+find_package(CEF REQUIRED)
+add_subdirectory("${CEF_LIBCEF_DLL_WRAPPER_PATH}" libcef_dll_wrapper)
+ADD_LOGICAL_TARGET(cef_import "${CEF_LIB_DEBUG}" "${CEF_LIB_RELEASE}")
+
+file(GLOB renderer_sources CONFIGURE_DEPENDS "${tilted}/ui_process/*.cpp")
+add_executable(SkyrimPlatformCEF WIN32 ${renderer_sources} "${tilted}/core_library/Allocator.cpp")
+target_include_directories(SkyrimPlatformCEF PRIVATE "${tilted}/core_library" "${CEF_ROOT}")
+target_compile_features(SkyrimPlatformCEF PRIVATE cxx_std_20)
+target_compile_options(SkyrimPlatformCEF PRIVATE /utf-8 /Zc:__cplusplus)
+target_link_libraries(SkyrimPlatformCEF PRIVATE libcef_dll_wrapper cef_import ${CEF_STANDARD_LIBS})
+set_target_properties(SkyrimPlatformCEF PROPERTIES SUFFIX ".exe.hidden")

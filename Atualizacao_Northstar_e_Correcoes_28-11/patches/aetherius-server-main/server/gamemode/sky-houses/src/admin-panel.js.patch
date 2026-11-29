@@ -1,0 +1,23 @@
+diff --git a/server/gamemode/sky-houses/src/admin-panel.js b/server/gamemode/sky-houses/src/admin-panel.js
+--- a/server/gamemode/sky-houses/src/admin-panel.js
++++ b/server/gamemode/sky-houses/src/admin-panel.js
+@@ -24,6 +24,18 @@ exports.adminPanel=({houses,mp})=>Object.freeze({
+     let id;try{id=houses.recognize(profile,data);}finally{if(!existing)houses.admins.delete(profile);}
+     houses.refresh?.();return id;
+   },
++  async politicalFromStaff(actorId,command,data,{authorize,validateCurrent}){
++    const profile=mp.get(actorId,'profileId');
++    const online=()=>(mp.get(0,'onlinePlayers')||[]).includes(actorId);
++    if(!Number.isSafeInteger(profile)||profile<=0||!online())throw Error('Staff desconectada.');
++    if(await authorize()!==true||mp.get(actorId,'profileId')!==profile||!online())throw Error('Staff não autorizada.');
++    validateCurrent();
++    const existing=houses.admins.has(profile);
++    houses.admins.add(profile);
++    try{require('./political-map').staffAction(houses,profile,command,data);}
++    finally{if(!existing)houses.admins.delete(profile);}
++    houses.refresh?.();
++  },
+   assign(actorId,data){
+     if(!(mp.get(0,'onlinePlayers')||[]).includes(actorId))throw Error('Administrador desconectado.');
+     const profile=mp.get(actorId,'profileId');
+

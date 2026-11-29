@@ -1,0 +1,13 @@
+diff --git a/server/gamemode/skysocial/src/client.js b/server/gamemode/skysocial/src/client.js
+--- a/server/gamemode/skysocial/src/client.js
++++ b/server/gamemode/skysocial/src/client.js
+@@ -94,7 +94,7 @@ function input(ctx,render){
+     return {...entry,distance,screen};
+   };
+   // Aetherius (06/11): digitando num painel (F7, UI CORE), as letras chegavam aqui pelo teclado físico ("helmet" disparou atalhos). Ignora as teclas de ação enquanto outro painel tem o teclado.
+-  const uiTyping=()=>{try{if(sp.storage.skySocialFocused===true)return false;return sp.browser?.isFocused?.()===true||sp.Ui?.isMenuOpen?.('MeridianUI_FocusMenu')===true;}catch{return false;}};
++  const uiTyping=()=>{try{if(sp.storage.skySocialFocused===true)return false;return sp.browser?.isFocused?.()===true||sp.storage?.aetheriusUiFocused===true;}catch{return false;}};
+   const interact=()=>{
+     if(uiTyping())return;
+     if(!alive()||Date.now()-lastX<200||sp.Ui?.isMenuOpen?.('Console')||sp.Ui?.isMenuOpen?.('Loading Menu'))return;lastX=Date.now();
+

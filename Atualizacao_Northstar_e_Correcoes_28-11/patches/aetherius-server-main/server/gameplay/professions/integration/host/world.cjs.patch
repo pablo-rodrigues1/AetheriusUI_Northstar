@@ -1,0 +1,429 @@
+diff --git a/server/gameplay/professions/integration/host/world.cjs b/server/gameplay/professions/integration/host/world.cjs
+--- a/server/gameplay/professions/integration/host/world.cjs
++++ b/server/gameplay/professions/integration/host/world.cjs
+@@ -1,7 +1,7 @@
+ 'use strict';
+ const { randomUUID, randomInt } = require('node:crypto');
+ const { ProfessionJournal, digest, fail } = require('./journal.cjs');
+-const { createCatalog, ranks } = require('./catalog.cjs');
++const { createCatalog, ranks, stable } = require('./catalog.cjs');
+ const { count, planInventory, recipeCosts } = require('./inventory.cjs');
+ const { pickHerbalistBonusIngredient } = require('./item-catalog-adapter.cjs');
+ const engine = require('./workshop-engine.cjs');
+@@ -12,7 +12,7 @@ const random = () => randomInt(0, 0x100000000) / 0x100000000;
+ 
+ const RETRYABLE_GAME_ERRORS = new Set([
+   'FORGE_NOT_HEATED', 'FORGE_HAMMER_MISSED', 'FORGE_QUENCH_MISSED',
+-  'SEASON_MISSED', 'DISH_BURNT', 'DISH_NOT_READY',
++  'SEASON_MISSED', 'DISH_BURNT', 'DISH_NOT_READY', 'INVALID_MOLD_TRACE',
+   'LEATHER_STRETCH_MISSED', 'LEATHER_CARVE_MISSED', 'HEM_MISSED', 'POLISH_INCOMPLETE',
+ ]);
+ 
+@@ -65,6 +65,9 @@ async function createWorld({
+     TARGET_OUT_OF_RANGE: 'Aproxime-se do recurso.',
+     RESULT_UNKNOWN: 'A confirmação está pendente. Aguarde a recuperação do inventário.',
+     MATERIALS_MISSING: 'Faltam materiais comuns no inventário.',
++    TAILOR_PREPARATION_MISSING: 'Faltam 2 panos de linho para preparar o molde.',
++    ARTIFICER_PREPARATION_MISSING: 'Falta 1 bastão de carvão para preparar o projeto.',
++    TANNER_PREPARATION_MISSING: 'Faltam 2 tiras de couro para preparar o molde.',
+     CAREER_REQUIRED: 'Sua profissão atual não permite executar esta receita.',
+     RECIPE_UNAVAILABLE: 'Esta receita não está disponível nesta bancada.',
+     WORKSHOP_SESSION_EXPIRED: 'A sessão da oficina expirou. Interaja novamente com a bancada.',
+@@ -104,9 +107,11 @@ async function createWorld({
+     near(job.context.actorId, job.target, job.range);
+     if (job.death && (!mp.get(job.target, 'isDead') || mp.get(job.target, 'aetheriusProfessionDeath') !== job.death)) fail('CORPSE_CHANGED');
+     if (job.tools && !job.tools.some(id => count(journal.snapshot(job.context.actorId).inventory, id) > 0)) fail('TOOL_REQUIRED');
+-    // Bancada compartilhada (forja/curtume): vale para as receitas da profissão do jogador.
+-    if (job.recipe && !stationMatches(job.target, job.recipe.stationId)
+-      && !(job.stationBinding?.shared && SHARED_CRAFTERS.has(job.recipe.profession) && sharedPose(targetKeywords(job.target) || new Set()))) fail('WRONG_WORKSTATION');
++    if (job.recipe) {
++      const kws = targetKeywords(job.target);
++      const family = job.stationBinding?.shared && kws ? sharedPose(kws) : null;
++      if (!recipeMatchesStation(job.recipe, kws, family)) fail('WRONG_WORKSTATION');
++    }
+     if (base(job.target) !== job.baseId) fail('TARGET_CHANGED');
+   }
+ 
+@@ -122,11 +127,6 @@ async function createWorld({
+     return set;
+   }
+ 
+-  function stationMatches(target, keyword) {
+-    const kws = targetKeywords(target);
+-    return !!kws && kws.has(keyword);
+-  }
+-
+   async function recoverCharacter(actorId, characterId) {
+     if (recoveries.has(actorId)) return recoveries.get(actorId);
+     const c = context(actorId);
+@@ -163,7 +163,21 @@ async function createWorld({
+       const site = farmSiteOf(target);
+       if (site) return { ...site, ...catalog.farmCrops.get(id), baseId: id };
+     }
+-    if (catalog.plants.has(id)) return { ...catalog.plants.get(id), baseId: id };
++    if (catalog.plants.has(id)) {
++      const entry = catalog.plants.get(id);
++      // Acervo (coleta.md §2.2): a planta tem identidade de entrada, site e base.
++      // O canary atual lista formas-base, mas não lista REFRs de cada posicionamento;
++      // portanto cada referência colocada no mundo é um site independente, estável
++      // pelo descriptor do REFR, enquanto herbalEntryId/basePlantForm vêm do catálogo.
++      const basePlantForm = mp.getDescFromId(id);
++      return {
++        ...entry,
++        baseId: id,
++        herbalEntryId: entry.herbalEntryId || basePlantForm,
++        herbalSiteId: entry.herbalSiteId || mp.getDescFromId(target),
++        basePlantForm: entry.basePlantForm || basePlantForm,
++      };
++    }
+     if (catalog.species.has(id) && mp.get(target, 'isDead')) {
+       const death = mp.get(target, 'aetheriusProfessionDeath');
+       if (!death) return { blocked: 'CORPSE_GENERATION_UNAVAILABLE' };
+@@ -177,10 +191,20 @@ async function createWorld({
+ 
+   function siteFor(row, target) {
+     const p = row.policy, descriptor = mp.getDescFromId(target);
++    const herbalist = row.profession === 'herbalist';
++    const configuredCapacity = p.capacity;
++    if (herbalist && (!Number.isSafeInteger(configuredCapacity) || configuredCapacity < 1)) fail('INVALID_SITE_CATALOG');
++    const capacity = configuredCapacity ?? 500;
++    if (!Number.isSafeInteger(capacity) || capacity < 1) fail('INVALID_SITE_CATALOG');
+     return {
+-      key: `${row.profession}:${row.death || row.siteId || descriptor}`,
+-      signature: row.center ? digest({ policy: p, farmSite: row.siteId }) : digest({ policy: p, base: mp.getDescFromId(row.baseId), death: row.death }),
+-      capacity: p.capacity || 500,
++      key: `${row.profession}:${row.death || row.siteId || (herbalist ? row.herbalSiteId : null) || descriptor}`,
++      signature: row.center ? digest({ policy: p, farmSite: row.siteId }) : digest({
++        policy: p,
++        base: mp.getDescFromId(row.baseId),
++        death: row.death,
++        ...(herbalist ? { herbalEntryId: row.herbalEntryId, herbalSiteId: row.herbalSiteId, basePlantForm: row.basePlantForm } : {}),
++      }),
++      capacity,
+       maxWorkers: p.maxConcurrentWorkers || 1,
+       durationMs: (p.cycleDurationSeconds ?? p.activityDurationSeconds ?? 60) * 1000,
+       graceMs: (p.leaseGraceSeconds || 45) * 1000,
+@@ -341,31 +365,106 @@ async function createWorld({
+     }
+   }
+ 
+-  // Aetherius (23/11): Ferreiro, Artífice, Alfaiate e Curtidor dividem a forja e o curtume. Quem usa
+-  // uma dessas bancadas vê APENAS a oficina da própria profissão; as demais estações continuam
+-  // exclusivas da profissão dona das receitas. Sem a profissão certa a estação não abre.
++  // As profissões podem compartilhar estações da mesma família, como forja e Skyforge.
+   const SHARED_CRAFTERS = new Set(['blacksmith', 'artificer', 'tailor', 'tanner']);
+   const FORGE_STATIONS = new Set(['CraftingSmithingForge', 'CraftingSmithingSkyforge', 'DLC1CraftingDawnguard', 'DLC1LD_CraftingForgeAetherium']);
+   const TANNING_STATIONS = new Set(['CraftingTanningRack']);
+   const PROFESSION_LABELS = { alchemist: 'Alquimista', blacksmith: 'Ferreiro', cook: 'Cozinheiro', enchanter: 'Encantador', tanner: 'Curtidor', tailor: 'Alfaiate', artificer: 'Artífice', miner: 'Minerador', herbalist: 'Herbalista', farmer: 'Fazendeiro', hunter: 'Caçador' };
++  function stationFamily(id) {
++    const editorId = mp.lookupEspmRecordById(id)?.record?.editorId;
++    if (FORGE_STATIONS.has(editorId)) return 'forge';
++    if (TANNING_STATIONS.has(editorId)) return 'tanning';
++    return null;
++  }
++
+   function sharedPose(kws) {
+     for (const id of kws) {
+-      const editorId = mp.lookupEspmRecordById(id)?.record?.editorId;
+-      if (FORGE_STATIONS.has(editorId)) return 'forge';
+-      if (TANNING_STATIONS.has(editorId)) return 'tanning';
++      const family = stationFamily(id);
++      if (family) return family;
+     }
+     return null;
+   }
+ 
++  const recipeStationIds = new Set([...catalog.recipes.values()].map(r => r.stationId));
++  const recipeStationFamilies = new Map([...recipeStationIds].map(id => [id, stationFamily(id)]));
++
+   // Aetherius (24/11): a distância é medida até a ORIGEM da referência, não até a malha. Em estações
+   // grandes (forja de Riverwood) o lado da entrada fica a mais de 220 da origem mesmo encostado, e a
+   // forja só abria pelo outro lado. O alcance de ativação do jogo já limita o resto.
+   const STATION_RANGE = 450;
++  // Northstar (27/11): lista de receitas no menu de criação NATIVO (docs/PROFISSOES-PONTE.md). Para as
++  // profissões em nativeCraftingList (world-defaults.json) ou AETHERIUS_PROFESSIONS_NATIVE_LIST
++  // (lista separada por vírgula), a 1ª ativação abre a sessão da estação e manda ao cliente o catálogo
++  // da profissão até o grau do jogador; o cliente só reativa a estação após AetheriusProfessions.Ready.
++  // Essa 2ª ativação (até NATIVE_ALLOW_MS, mesma estação) passa para o jogo, que abre o Crafting Menu.
++  // A escolha no menu vira craftingWorkshopBegin na oficina CEF; o onCraft continua vetando a criação vanilla.
++  const NATIVE_LIST = new Set([
++    ...(Array.isArray(settings.nativeCraftingList) ? settings.nativeCraftingList : []),
++    ...String(process.env.AETHERIUS_PROFESSIONS_NATIVE_LIST || '').split(',').map(s => s.trim()).filter(Boolean),
++  ]);
++  const NATIVE_ALLOW_MS = 10000;
++  const NATIVE_PACKET_BYTES = 24000;
++  const nativeAllow = new Map(); // actorId -> { target, until }
++
++  function nativeRecipe(r) {
++    let cobj = null;
++    if (r.inputsSource === 'vanilla-cobj' && r.source?.recipeFormKey) {
++      try { cobj = stable(r.source.recipeFormKey); } catch { cobj = null; }
++    }
++    return { id: r.recipeId, rank: ranks.indexOf(r.requiredRank), name: r.displayName || r.output.editorId,
++      out: [r.output.key, r.output.count || 1], in: r.inputs.map(i => [i.key, i.count]), cobj };
++  }
++
++  function recipeMatchesStation(recipe, kws, family) {
++    if (!kws) return false;
++    if (kws.has(recipe.stationId)) return true;
++    return !!family && SHARED_CRAFTERS.has(recipe.profession) && recipeStationFamilies.get(recipe.stationId) === family;
++  }
++
++  function stationKeyFor(kws, rows, pose) {
++    const exact = rows.find(r => kws.has(r.stationId));
++    if (exact) return exact.stationKey;
++    if (!pose || !rows.length) return null;
++    const id = [...kws].find(keyword => stationFamily(keyword) === pose);
++    if (id === undefined) return null;
++    try {
++      const desc = /^([0-9a-f]{1,6}):(.+\.(?:esm|esp|esl))$/i.exec(mp.getDescFromId(id));
++      return desc ? stable(`${desc[2]}|${desc[1].padStart(6, '0')}`) : null;
++    } catch {
++      return null;
++    }
++  }
++
++  function sendNativeCatalog(c, profession, rank, rows, target, pose, station) {
++    if (!station) return false;
++    const rankIndex = Math.max(0, ranks.indexOf(rank));
++    const recipes = rows.filter(r => ranks.indexOf(r.requiredRank) <= rankIndex).map(nativeRecipe);
++    const header = { customPacketType: 'aetheriusProfessionNative', profession, rank: rankIndex, station, target, ...(pose ? { pose } : {}) };
++    const parts = [[]];
++    let used = Buffer.byteLength(JSON.stringify({ ...header, seq: 0, total: 0, recipes: [] }));
++    for (const entry of recipes) {
++      const size = Buffer.byteLength(JSON.stringify(entry)) + 1;
++      if (parts[parts.length - 1].length && used + size > NATIVE_PACKET_BYTES) { parts.push([]); used = Buffer.byteLength(JSON.stringify({ ...header, seq: 0, total: 0, recipes: [] })); }
++      parts[parts.length - 1].push(entry);
++      used += size;
++    }
++    nativeAllow.set(c.actorId, { target, until: now() + NATIVE_ALLOW_MS });
++    parts.forEach((part, seq) => mp.sendCustomPacket(c.userId, JSON.stringify({ ...header, seq, total: parts.length, recipes: part })));
++    return true;
++  }
++
+   function station(actorId, target) {
++    for (const [actor, entry] of nativeAllow) if (entry.until <= now()) nativeAllow.delete(actor);
++    const allow = nativeAllow.get(actorId);
++    if (allow) {
++      nativeAllow.delete(actorId);
++      // 2ª ativação do modo nativo: a sessão já existe; o jogo abre o Crafting Menu.
++      if (allow.target === target && allow.until > now() && stations.get(actorId)?.target === target) return false;
++    }
+     const kws = targetKeywords(target);
+     if (!kws) return false;
+-    const owners = [...new Set([...catalog.recipes.values()].filter(r => kws.has(r.stationId)).map(r => r.profession))];
+     const pose = sharedPose(kws);
++    const owners = [...new Set([...catalog.recipes.values()].filter(r => recipeMatchesStation(r, kws, pose)).map(r => r.profession))];
+     if (!owners.length && !pose) return false;
+     const c = context(actorId);
+     near(actorId, target, STATION_RANGE);
+@@ -373,15 +472,19 @@ async function createWorld({
+       if (!current(c)) return;
+       const mine = view.snapshot?.selectedProfession;
+       const shared = !!pose && SHARED_CRAFTERS.has(mine);
+-      if (!shared && !owners.includes(mine)) {
+-        const names = [...new Set(pose ? [...SHARED_CRAFTERS] : owners)].map(id => PROFESSION_LABELS[id] || id);
+-        notice(actorId, `Apenas ${names.join(', ')} pode usar esta estação.`);
++      if (!owners.includes(mine)) {
++        const names = owners.map(id => PROFESSION_LABELS[id] || id);
++        notice(actorId, names.length ? `Apenas ${names.join(', ')} pode usar esta estação.` : 'Nenhuma profissão pode usar esta estação.');
+         return;
+       }
+       stations.set(actorId, {
+         context: c, target, baseId: base(target), range: STATION_RANGE, options: [mine], shared, expiresAt: now() + 900000,
+         workshopId: randomUUID(), heated: false, workflow: null, rowsByProfession: new Map(),
+       });
++      if (NATIVE_LIST.has(mine)) {
++        const rows = stationRows(stations.get(actorId), mine);
++        if (sendNativeCatalog(c, mine, view.snapshot.rank, rows, target, pose, stationKeyFor(kws, rows, pose))) return;
++      }
+       mp.sendCustomPacket(c.userId, JSON.stringify({ customPacketType: 'aetheriusProfessionOpen', profession: mine, ...(pose ? { pose } : {}) }));
+     }).catch(() => {});
+     return true;
+@@ -511,6 +614,13 @@ async function createWorld({
+     return { ...(effects.length ? { effects } : {}), ...(survival ? { survival } : {}) };
+   }
+ 
++  // Só a receita autenticada que produz o mesmo item pode dispensar o preparo.
++  function producesTraceMaterial(recipe) {
++    const trace = engine.profiles[recipe.profession]?.traceMaterial;
++    if (!trace || !recipe.output?.key) return false;
++    return catalog.resolve(recipe.output.key).id === catalog.resolve(trace.itemKey).id;
++  }
++
+   function uiRecipe(r, ownedById, s) {
+     let hasIngredients = true;
+     const materials = [];
+@@ -555,6 +665,11 @@ async function createWorld({
+       ...(r.categoryLabel ? { categoryLabel: r.categoryLabel } : {}),
+       hasIngredients,
+       materials,
++      ...(engine.profiles[r.profession]?.traceMaterial ? { preparation: {
++        owned: ownedById.get(catalog.resolve(engine.profiles[r.profession].traceMaterial.itemKey).id) || 0,
++        count: engine.profiles[r.profession].traceMaterial.start,
++        exempt: producesTraceMaterial(r),
++      } } : {}),
+       output: { name: catalog.displayName(r.output.key, r.displayName), ...(r.output.editorId ? { editorId: r.output.editorId } : {}), count: r.output.count,
+         ...(r.profession === 'cook' ? foodInfo(r) : {}) },
+     };
+@@ -563,8 +678,8 @@ async function createWorld({
+   function stationRows(s, profession) {
+     if (!s.rowsByProfession.has(profession)) {
+       const kws = targetKeywords(s.target);
+-      // Bancada compartilhada (forja/curtume): todas as receitas da profissão do jogador.
+-      const list = [...catalog.recipes.values()].filter(r => r.profession === profession && (s.shared || kws?.has(r.stationId)));
++      const family = s.shared && kws ? sharedPose(kws) : null;
++      const list = [...catalog.recipes.values()].filter(r => r.profession === profession && recipeMatchesStation(r, kws, family));
+       s.rowsByProfession.set(profession, list);
+     }
+     return s.rowsByProfession.get(profession);
+@@ -575,7 +690,8 @@ async function createWorld({
+     const ownedById = plainCountMap(s.context.actorId);
+     const rank = view.snapshot.selectedProfession === profession ? view.snapshot.rank : 'novice';
+     const isForge = engine.profiles[profession]?.family === 'forge';
+-    const stationKeywordFormKey = rows[0]?.stationKey || null;
++    const kws = targetKeywords(s.target) || new Set();
++    const stationKeywordFormKey = stationKeyFor(kws, rows, sharedPose(kws));
+     const baseBody = {
+       ok: true,
+       workshopId: s.workshopId,
+@@ -619,9 +735,8 @@ async function createWorld({
+       if (payload.workshopId !== undefined && (typeof payload.workshopId !== 'string' || payload.workshopId.length > 64)) fail('INVALID_REQUEST');
+       return;
+     }
+-    if (action === 'tannerWorkshopBegin' || action === 'tannerWorkshopCraft' || action === 'workshopPreviewToken') {
+-      const expected = action === 'workshopPreviewToken' ? 'profession,recipeId' : 'recipeId';
+-      if (keys !== expected) fail('INVALID_REQUEST');
++    if (action === 'tannerWorkshopBegin' || action === 'tannerWorkshopCraft') {
++      if (keys !== 'recipeId') fail('INVALID_REQUEST');
+       return;
+     }
+     if (action === 'tannerWorkshopAdvance') { if (keys !== 'expectedStage') fail('INVALID_REQUEST'); return; }
+@@ -688,8 +803,13 @@ async function createWorld({
+     const prof = engine.profiles[recipe.profession];
+     // Preparação da mesa (traceMaterial.start): checagem própria, como no original. O engine
+     // não a consome; somá-la aos custos da receita recusava quem tinha os materiais exatos.
+-    if (beginning && prof?.traceMaterial?.start > 0)
+-      planInventory(before, [{ key: prof.traceMaterial.itemKey, count: prof.traceMaterial.start }], [], catalog.resolve);
++    if (beginning && prof?.traceMaterial?.start > 0 && !producesTraceMaterial(recipe)) {
++      try { planInventory(before, [{ key: prof.traceMaterial.itemKey, count: prof.traceMaterial.start }], [], catalog.resolve); }
++      catch (error) {
++        if (error.code === 'MATERIALS_MISSING') fail(`${recipe.profession.toUpperCase()}_PREPARATION_MISSING`);
++        throw error;
++      }
++    }
+     if (!s.heated && prof?.sessionFuel)
+       costs.push({ key: prof.sessionFuel.itemKey, count: prof.sessionFuel.count });
+     planInventory(before, costs, [], catalog.resolve);
+@@ -727,7 +847,7 @@ async function createWorld({
+         return {
+           ok: false,
+           code: error.code,
+-          message: explanation(error.code),
++          message: error.code === 'INVALID_MOLD_TRACE' && next.traceMaterialExempt ? 'Molde inválido. Tente novamente.' : explanation(error.code),
+           workflow: s.workflow,
+           ...(isForge ? { forge: engine.forgeView(s.workflow, now()) } : {}),
+         };
+@@ -740,7 +860,7 @@ async function createWorld({
+     const known = new Set([
+       'tannerWorkshopSnapshot', 'tannerWorkshopBegin', 'tannerWorkshopAdvance', 'tannerWorkshopInput', 'tannerWorkshopCraft',
+       'craftingWorkshopSnapshot', 'craftingWorkshopBegin', 'craftingWorkshopAdvance', 'craftingWorkshopInput', 'craftingWorkshopCraft',
+-      'forgeWorkshopAction', 'workshopPreviewToken',
++      'forgeWorkshopAction',
+     ]);
+     if (!known.has(action) || !eligible(contextArg.actorId)) fail('INVALID_REQUEST');
+     validateActionKeys(action, payload);
+@@ -769,7 +889,7 @@ async function createWorld({
+         if (!recipe) fail('RECIPE_UNAVAILABLE');
+         if (view.snapshot.selectedProfession !== recipe.profession) fail('CAREER_REQUIRED');
+         assertBeginReady(s, view, recipe);
+-        s.workflow = s.workflow || engine.begin(recipe, now(), s, engineSettings());
++        s.workflow = s.workflow || engine.begin(recipe, now(), s, { ...engineSettings(), traceMaterialExempt: producesTraceMaterial(recipe) });
+         return { ok: true, forge: engine.forgeView(s.workflow, now()) };
+       }
+ 
+@@ -798,8 +918,7 @@ async function createWorld({
+       return buildSnapshotPage(s, profession, view, payload.offset || 0);
+     }
+ 
+-    // A prévia tem a mesma visibilidade que o snapshot da bancada.
+-    if (action !== 'workshopPreviewToken' && view.snapshot.selectedProfession !== profession) fail('CAREER_REQUIRED');
++    if (view.snapshot.selectedProfession !== profession) fail('CAREER_REQUIRED');
+ 
+     if (action.endsWith('Advance') || action.endsWith('Input')) {
+       if (!s.workflow || catalog.recipes.get(s.workflow.recipeId)?.profession !== profession) fail('WRONG_WORKSHOP_PROJECT');
+@@ -817,18 +936,9 @@ async function createWorld({
+     const recipe = rows.find(r => r.recipeId === payload.recipeId);
+     if (!recipe) fail('RECIPE_UNAVAILABLE');
+ 
+-    if (action === 'workshopPreviewToken') {
+-      let previewToken = null;
+-      try {
+-        const id = catalog.resolve(recipe.output.key)?.id;
+-        if (Number.isInteger(id) && id > 0 && id <= 0xffffffff) previewToken = 'native-preview:' + id.toString(16).padStart(8, '0');
+-      } catch {} // Um output indisponível ainda permite visualizar a receita.
+-      return { ok: true, recipeId: recipe.recipeId, previewToken };
+-    }
+-
+     if (action.endsWith('Begin')) {
+       assertBeginReady(s, view, recipe);
+-      s.workflow = s.workflow || engine.begin(recipe, now(), s, engineSettings());
++      s.workflow = s.workflow || engine.begin(recipe, now(), s, { ...engineSettings(), traceMaterialExempt: producesTraceMaterial(recipe) });
+       return { ok: true, workflow: s.workflow };
+     }
+ 
+@@ -876,6 +986,15 @@ async function createWorld({
+       return hit && now() - hit.at < PROFESSION_CACHE_MS ? hit.profession : undefined;
+     };
+     const professionInvalidate = actorId => { professionCache.delete(actorId); };
++    // Northstar (27/11): profissão e grau para a ficha do Character Menu (gamemode/northstar/character-sheet.cjs).
++    const professionView = async actorId => {
++      const view = await snapshot(context(actorId));
++      if (view?.ok === false) throw Object.assign(new Error(view.code || 'PROFESSIONS_NOT_READY'), { code: view.code });
++      const profession = view?.snapshot?.selectedProfession || null;
++      return { profession, label: profession ? PROFESSION_LABELS[profession] || profession : null, rank: profession ? view.snapshot.rank || null : null };
++    };
++    globalThis.aetheriusProfessionView = professionView;
++    undos.push(() => { if (globalThis.aetheriusProfessionView === professionView) delete globalThis.aetheriusProfessionView; });
+     globalThis.aetheriusProfessionInvalidate = professionInvalidate;
+     undos.push(() => { if (globalThis.aetheriusProfessionInvalidate === professionInvalidate) delete globalThis.aetheriusProfessionInvalidate; });
+     globalThis.aetheriusProfessionOf = professionOf;
+@@ -907,6 +1026,9 @@ async function createWorld({
+       if (locked(actor)) return false;
+       if (!eligible(actor)) return old ? old(target, actor, item, ...args) : true;
+       try {
++        // Cancel the vanilla flora transfer too: onActivate is the cycle start,
++        // while this hook is the final guard against instant harvest/duplication.
++        if (catalog.plants.has(base(target))) return false;
+         const row = catalog.species.get(base(target));
+         if (row && Object.values(row.rewards).some(key => catalog.resolve(key).id === item)) return false;
+       } catch {}
+@@ -942,7 +1064,10 @@ async function createWorld({
+     },
+     bind(value) { bridge = value; },
+     attachHooks,
+-    handle: (...args) => track(handle(...args)),
++    handle: (...args) => track(handle(...args).catch(error => {
++      if (error?.code) error.publicMessage = explanation(error.code);
++      throw error;
++    })),
+     async settleExternalCraft(actorId, { professionId = 'alchemist', requiredRank = 'novice', operationId = randomUUID() } = {}) {
+       if (stopped || !bridge || !actorId) return { ok: false, code: 'PROFESSIONS_NOT_READY' };
+       const def = [...catalog.definitions.values()].find(d => d.profession === professionId && d.requiredRank === requiredRank && d.enabled)
+@@ -968,6 +1093,7 @@ async function createWorld({
+       if (job) { clearTimeout(job.timer); jobs.delete(actor); void journal.release(job.operationId).catch(() => {}); }
+       professionCache.delete(actor);
+       stations.delete(actor);
++      nativeAllow.delete(actor);
+       recoveries.delete(actor);
+     },
+     async stop() {
+@@ -977,6 +1103,7 @@ async function createWorld({
+       for (const undo of undos.reverse()) undo();
+       await Promise.allSettled([...recoveries.values(), ...inflight]);
+       stations.clear();
++      nativeAllow.clear();
+       professionCache.clear();
+       contexts.clear();
+     },
+

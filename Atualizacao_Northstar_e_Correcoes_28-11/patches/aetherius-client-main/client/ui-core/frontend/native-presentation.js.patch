@@ -1,0 +1,38 @@
+diff --git a/client/ui-core/frontend/native-presentation.js b/client/ui-core/frontend/native-presentation.js
+--- a/client/ui-core/frontend/native-presentation.js
++++ b/client/ui-core/frontend/native-presentation.js
+@@ -1,7 +1,7 @@
+ (function () {
+   'use strict';
+   const pending = new Map();
+-  let sequence = 0, previewGeneration = 0;
++  let sequence = 0;
+   function send(action, payload) {
+     if (typeof window.aetheriusUiVisual !== 'function') throw new Error('Apresentação nativa indisponível fora do Skyrim.');
+     window.aetheriusUiVisual(JSON.stringify(Object.assign({ action: action }, payload)));
+@@ -54,19 +54,10 @@
+     list: function () { return request('activeEffects', {}).then(function (value) { return Array.isArray(value.effects) ? value.effects : []; }); }
+   });
+   window.AetheriusInventoryPreview = Object.freeze({
+-    async show(token) {
+-      const generation = ++previewGeneration;
+-      let state = await request('previewShow', { token: token });
+-      for (let attempt = 0; state.status === 'loading' && attempt < 100; attempt++) {
+-        await new Promise(function (resolve) { setTimeout(resolve, 100); });
+-        if (generation !== previewGeneration) return { ready: false, reason: 'Seleção alterada.' };
+-        state = await request('previewStatus', { token: token });
+-      }
+-      return { ready: state.status === 'ready', reason: state.reason || (state.status === 'loading' ? 'Tempo de carregamento do modelo excedido.' : state.status === 'failed' ? 'Não foi possível renderizar este modelo.' : 'Modelo não suportado.') };
+-    },
+-    rect: function (rect) { send('previewRect', { rect: rect }); },
+-    camera: function (camera) { send('previewCamera', { camera: camera }); },
+-    hide: function () { previewGeneration++; if (typeof window.aetheriusUiVisual === 'function') send('previewHide', {}); },
+-    clear: function () { previewGeneration++; if (typeof window.aetheriusUiVisual === 'function') send('previewClear', {}); }
++    async show() { return { ready: false, reason: 'Prévia 3D indisponível no navegador CEF.' }; },
++    rect() {},
++    camera() {},
++    hide() {},
++    clear() {}
+   });
+ }());
+

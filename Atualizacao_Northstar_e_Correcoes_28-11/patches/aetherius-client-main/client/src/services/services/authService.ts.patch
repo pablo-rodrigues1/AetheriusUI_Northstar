@@ -1,0 +1,20 @@
+diff --git a/client/src/services/services/authService.ts b/client/src/services/services/authService.ts
+--- a/client/src/services/services/authService.ts
++++ b/client/src/services/services/authService.ts
+@@ -127,7 +127,14 @@ export class AuthService extends ClientListener {
+   private onAuthNeeded(e: AuthNeededEvent) {
+     const localSettings = this.sp.settings["skymp5-client"];
+     if (localSettings?.["aetherius-local-test"] === true && localSettings["server-ip"] === "127.0.0.1" && localSettings["server-port"] === 7777) {
+-      const profileId = (localSettings.gameData as { profileId?: number } | undefined)?.profileId;
++      const localGameData = localSettings.gameData as { profileId?: number; token?: string } | undefined;
++      // Northstar (28/11): o teste local também entra por token, como em produção (identidade oficial).
++      if (typeof localGameData?.token === 'string' && localGameData.token.length > 0 && localGameData.token.length <= 4096) {
++        this.launcherRequired = false;
++        this.controller.emitter.emit("authAttempt", { authGameData: { token: localGameData.token } });
++        return;
++      }
++      const profileId = localGameData?.profileId;
+       if (Number.isSafeInteger(profileId) && profileId! > 0) {
+         this.launcherRequired = false;
+         this.controller.emitter.emit("authAttempt", { authGameData: { local: { profileId: profileId! } } });
+

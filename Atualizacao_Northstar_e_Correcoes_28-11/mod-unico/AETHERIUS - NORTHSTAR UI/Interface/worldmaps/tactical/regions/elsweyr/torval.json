@@ -1,0 +1,9 @@
+{
+	"factionId":"dominion",
+	"survival": {
+		"1":"warm",
+		"2":"warm",
+		"3":"hot",
+		"4":"warm"
+	}
+}

@@ -1,0 +1,30 @@
+diff --git a/server/gamemode/sky-houses/src/runtime.js b/server/gamemode/sky-houses/src/runtime.js
+--- a/server/gamemode/sky-houses/src/runtime.js
++++ b/server/gamemode/sky-houses/src/runtime.js
+@@ -3,6 +3,8 @@ const {randomUUID}=require('node:crypto'),locations=require('./locations');
+ const ensure=(ok,message)=>{if(!ok)throw Error(message);};
+ function attach(mp,houses,{register=true,propertyName='skyHouses',eventName='_skyHousesAction',live=false,clock=Date.now}={}){
+  const client=require('./client'),banks=houses.banks,bankLocations=banks.locations;
++ const political=require('./political-map');
++ houses.politicalChanged=announcement=>political.broadcast(mp,houses,announcement);
+  const points=new (require('./bank-points').BankPoints)({houses,mp}),chest=new (require('./lord-chest').LordChest)({houses,mp});chest.migrate();
+  if(houses.panelRuntime)houses.panelRuntime.dispose();else clearInterval(houses.timer);
+  houses.lordChest?.dispose?.();houses.bankPoints=points;houses.lordChest=chest;chest.dispose=chest.install();
+@@ -42,7 +44,7 @@ function attach(mp,houses,{register=true,propertyName='skyHouses',eventName='_sk
+      const {names,...financial}=taxReport;
+      taxReport=financial;
+    }else if(core||open.has(actor))taxPages.delete(actor);
+-   const payload={...model,castle:castles.model(p),taxReport,memberNames,bankPoints:bankLocations.filter(available).map(b=>locations.publicPoint(mp,b)),chestPoints:chest.points(actor),bankManagement:points.model(actor,h),lordChestManagement:chest.management(actor,h),kingdomBank:h?.kind==='major'&&h.permissions.bank?banks.kingdom(p,h):null,bankSession,chestSession,open:open.has(actor),busy:busy(actor),notice:msg?.until>clock()?msg.text:null};
++   const payload={...model,political:core||open.has(actor)?political.snapshot(houses):undefined,castle:castles.model(p),taxReport,memberNames,bankPoints:bankLocations.filter(available).map(b=>locations.publicPoint(mp,b)),chestPoints:chest.points(actor),bankManagement:points.model(actor,h),lordChestManagement:chest.management(actor,h),kingdomBank:h?.kind==='major'&&h.permissions.bank?banks.kingdom(p,h):null,bankSession,chestSession,open:open.has(actor),busy:busy(actor),notice:msg?.until>clock()?msg.text:null};
+    if(core){
+      // The TAB module owns its own focus. Never open the Platform overlay here.
+      payload.open=true;
+@@ -77,6 +79,7 @@ function attach(mp,houses,{register=true,propertyName='skyHouses',eventName='_sk
+       const h=houses.member(p);ensure(h && houses.taxAccess(h,p) && Number.isSafeInteger(d.page) && d.page>=0,'Página de IPTU indisponível.');
+       taxPages.set(actor,{house:h.id,index:d.page});
+     }
++    else if(a==='war-declare')political.declareWar(houses,p,d);
+     else if(a==='castle-lock')castles.setLock(actor,d);
+     else if(a==='bank-point-place'||a==='bank-point-remove'){const {bank}=points.authority(actor,d.house);points[a==='bank-point-place'?'place':'remove'](actor,d);invalidate('bank',bank.id);}
+     else if(a==='lord-chest-place'||a==='lord-chest-remove'||a==='lord-chest-public'){chest[a==='lord-chest-place'?'place':a==='lord-chest-remove'?'remove':'setPublic'](actor,d);invalidate('chest',d.house);}
+

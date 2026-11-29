@@ -1,0 +1,10 @@
+{
+	"factionId":"empire",
+	"crime":"CYRCrimeFactionImperialIsle",
+	"survival": {
+		"1":"cold",
+		"2":"warm",
+		"3":"warm",
+		"4":"cold"
+	}
+}

@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" fill="none" stroke-linecap="round" stroke-linejoin="round"><title>alfaiate</title>
+<path d="M36 24 H80 V32 H36 Z M36 96 H80 V104 H36 Z M42 32 V96 M74 32 V96" stroke="#e3e5e5" stroke-width="1.7"/>
+<path d="M42 42 L74 48 M42 52 L74 58 M42 62 L74 68 M42 72 L74 78 M42 82 L74 88" stroke="#3fa7a0" stroke-width="1.4"/>
+<path d="M74 78 C98 78 104 96 92 110 C86 116 78 114 76 108" stroke="#3fa7a0" stroke-width="1.25"/>
+<path d="M100 14 L114 112 M98 14 C98 8 104 8 104 14 L105 22" stroke="#e3e5e5" stroke-width="1.25"/>
+<path d="M18 40 L26 44 M14 56 L24 56" stroke="#b9bfc2" stroke-width="1.1"/>
+</svg>

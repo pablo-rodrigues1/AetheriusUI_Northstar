@@ -1,0 +1,26 @@
+diff --git a/server/gamemode/professions/workshop-engine.cjs b/server/gamemode/professions/workshop-engine.cjs
+--- a/server/gamemode/professions/workshop-engine.cjs
++++ b/server/gamemode/professions/workshop-engine.cjs
+@@ -225,7 +225,7 @@ function begin(recipe, now, session = {}, settings = {}) {
+     stages: [...p.stages, 'FINAL_COMMIT'], stageIndex: 0, stage: p.stages[0], stageStartedAt: now, attempt: 1,
+     requiredBeats: recipe.tannerCraftingProfile === 'large' || recipe.craftingProfile === 'large' ? cfg.rhythmLarge : cfg.rhythmSmall,
+     completed: 0, errors: 0, misses: 0, lastInputAt: 0, challenge: null};
+-  if (p.family === 'precision') w.moldKind = moldKind(recipe);
++  if (p.family === 'precision') { w.moldKind = moldKind(recipe); w.traceMaterialExempt = settings.traceMaterialExempt === true; }
+   // A lit forge or fire skips the first stage for the rest of the station session.
+   if (p.family === 'forge' && session.heated) { w.stageIndex = 1; w.stage = w.stages[1]; }
+   setChallenge(w, now, cfg);
+@@ -460,10 +460,10 @@ function input(w, payload, now, settings = {}) {
+     const last = timeline(payload.path, 400, 'point');
+     if (last !== null && now - c.startedAt + cfg.latencyMs < last) fail('WORKSHOP_TOO_EARLY');
+     if (now - w.stageStartedAt < cfg.traceMinimumMs) fail('WORKSHOP_TOO_EARLY');
+-    if (w.retryCost) charges.push({itemKey: p.traceMaterial.itemKey, count: w.retryCost, reason: 'trace-retry'});
++    if (w.retryCost && !w.traceMaterialExempt) charges.push({itemKey: p.traceMaterial.itemKey, count: w.retryCost, reason: 'trace-retry'});
+     w.retryCost = 0;
+     if (last === null || !traceCovers(payload.path, c.target, c)) {
+-      charges.push({itemKey: p.traceMaterial.itemKey, count: p.traceMaterial.failure, reason: 'trace-failure'});
++      if (!w.traceMaterialExempt) charges.push({itemKey: p.traceMaterial.itemKey, count: p.traceMaterial.failure, reason: 'trace-failure'});
+       w.attempt++; w.stageStartedAt = now; w.retryCost = p.traceMaterial.retry; setChallenge(w, now, cfg);
+       fail('INVALID_MOLD_TRACE', {charges});
+     }
+

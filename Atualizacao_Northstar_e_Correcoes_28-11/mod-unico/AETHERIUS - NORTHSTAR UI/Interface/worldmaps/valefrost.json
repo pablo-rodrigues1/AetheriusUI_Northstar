@@ -1,0 +1,9 @@
+{
+	"worldName":"VALEFROST",
+	"worldID":"0x5901",
+	"mapRegion":"seaofghosts",
+	"plugin":"Valefrost.esm",
+	"description":"Far north of Solitude in the Sea of Ghosts, the Isle of Valefrost is a land steeped in ancient lore, perpetual fog, and bitter frost. The presence of vampires and frequent pirate raids make it a particularly dangerous place.",
+	"symbol":33,
+	"priority": 100
+}

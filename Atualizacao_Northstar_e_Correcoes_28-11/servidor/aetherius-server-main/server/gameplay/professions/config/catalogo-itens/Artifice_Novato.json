@@ -1,0 +1,1399 @@
+{
+  "schemaVersion": 1,
+  "catalogKind": "profession-item-catalog",
+  "profession": "artificer",
+  "professionLabel": "Artifice",
+  "rank": "novice",
+  "rankLabel": "Novato",
+  "generator": "scripts/build-item-catalog.mjs",
+  "loadOrder": {
+    "profile": "AETHERIUS - GRAFICO - QUALIDADE",
+    "epoch": "e2-4d841fab471f3612",
+    "exportedAt": "2026-11-22T23:11:09Z",
+    "cobjRecords": 5858
+  },
+  "tierRule": "Lanternas, tochas, bolsas/satchels, máscaras/bandanas, varas de pesca comuns. (docs)",
+  "tierGate": {
+    "masterGloballyBlocked": false
+  },
+  "counts": {
+    "total": 24,
+    "enabled": 24,
+    "disabled": 0,
+    "withVanillaRecipe": 17,
+    "withoutVanillaRecipe": 7
+  },
+  "recipes": [
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-black",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Black)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|00083F",
+        "editorId": "ChitinFaceMask_NoScarf_BLACK",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000846",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_BLACK",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-blue",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Blue)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000840",
+        "editorId": "ChitinFaceMask_NoScarf_BLUE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000847",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_BLUE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-brown",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Brown)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000855",
+        "editorId": "ChitinFaceMask_NoScarf_BROWN",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000857",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_BROWN",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-green",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Green)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000841",
+        "editorId": "ChitinFaceMask_NoScarf_GREEN",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000848",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_GREEN",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-purple",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Purple)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000842",
+        "editorId": "ChitinFaceMask_NoScarf_PURPLE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000849",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_PURPLE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-red",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Red)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000829",
+        "editorId": "ChitinFaceMask_NoScarf_RED",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000845",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_RED",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-white",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - White)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000843",
+        "editorId": "ChitinFaceMask_NoScarf_WHITE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|00084A",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_WHITE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-no-scarf-yellow",
+      "profession": "artificer",
+      "displayName": "Face Mask (No Scarf - Yellow)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000844",
+        "editorId": "ChitinFaceMask_NoScarf_YELLOW",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|00084B",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_NoScarf_YELLOW",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-yellow",
+      "profession": "artificer",
+      "displayName": "Máscara facial (amarelo)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000822",
+        "editorId": "ChitinFaceMask_YELLOW",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000823",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_YELLOW",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-blue",
+      "profession": "artificer",
+      "displayName": "Máscara facial (azul)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000827",
+        "editorId": "ChitinFaceMask_BLUE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000828",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_BLUE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-white",
+      "profession": "artificer",
+      "displayName": "Máscara facial (Branco)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|00081D",
+        "editorId": "ChitinFaceMask_WHITE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|00081E",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_WHITE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-brown",
+      "profession": "artificer",
+      "displayName": "Máscara facial (Marrom)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000854",
+        "editorId": "ChitinFaceMask_BROWN",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000856",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_BROWN",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-black",
+      "profession": "artificer",
+      "displayName": "Máscara facial (preto)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|00080E",
+        "editorId": "ChitinFaceMask_BLACK",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|00080F",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_BLACK",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-purple",
+      "profession": "artificer",
+      "displayName": "Máscara facial (Purple)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000818",
+        "editorId": "ChitinFaceMask_PURPLE",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000819",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_PURPLE",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-green",
+      "profession": "artificer",
+      "displayName": "Máscara facial (verde)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000813",
+        "editorId": "ChitinFaceMask_GREEN",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000814",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_GREEN",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.mask-bandana.chitin-face-mask-red",
+      "profession": "artificer",
+      "displayName": "Máscara facial (Vermelho)",
+      "itemKind": "mask-bandana",
+      "slot": "mask-bandana",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "FaceMasksOfSkyrim.esp|000803",
+        "editorId": "ChitinFaceMask_RED",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.mask-bandana",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|07866A",
+        "editorId": "CraftingTanningRack"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|034CD6",
+          "editorId": "RuinsLinenPile01",
+          "name": "Atadura de Linho",
+          "count": 2,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:mask-bandana",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Bandanas/Máscaras.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "FaceMasksOfSkyrim.esp",
+        "recipeFormKey": "FaceMasksOfSkyrim.esp|000804",
+        "recipeEditorId": "RecipeArmorChitinFaceMask_RED",
+        "outputPlugin": "FaceMasksOfSkyrim.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 15,
+        "armorRating": 3
+      }
+    },
+    {
+      "recipeId": "artificer.tool.cc-bgssse001-fishing-rod-imperial-weap",
+      "profession": "artificer",
+      "displayName": "Vara de pesca",
+      "itemKind": "tool",
+      "slot": "fishing-rod",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "ccBGSSSE001-Fish.esm|00084F",
+        "editorId": "ccBGSSSE001_FishingRodImperialWeap",
+        "type": "Weapon",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.tool",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "recipeStatus": "vanilla-cobj",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|05ACE4",
+          "editorId": "IngotIron",
+          "name": "Lingote de Ferro",
+          "count": 1,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "vanilla-cobj",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE-TOOL",
+        "criterion": 1,
+        "rationale": "Ferramenta utilitária (docs: Artífice Novato).",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "ccBGSSSE001-Fish.esm",
+        "recipeFormKey": "ccBGSSSE001-Fish.esm|000E96",
+        "recipeEditorId": "ccBGSSSE001_RecipeWeaponImperialFishingRod",
+        "outputPlugin": "unofficial skyrim special edition patch.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 10,
+        "damage": 3
+      }
+    },
+    {
+      "recipeId": "artificer.torch.dlc1-torch",
+      "profession": "artificer",
+      "displayName": "Tocha Brilhante",
+      "itemKind": "torch",
+      "slot": "torch",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Dawnguard.esm|015374",
+        "editorId": "DLC1Torch",
+        "type": "Light",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.torch",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|0800E4",
+          "editorId": "LeatherStrips",
+          "name": "Tiras de Couro",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar:lenha-e-couro",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:torch",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Lanternas/Tochas.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "Shadows.esp",
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "Shadows.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 4
+      }
+    },
+    {
+      "recipeId": "artificer.torch.torch01",
+      "profession": "artificer",
+      "displayName": "Tocha",
+      "itemKind": "torch",
+      "slot": "torch",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Skyrim.esm|01D4EC",
+        "editorId": "Torch01",
+        "type": "Light",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.torch",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|0800E4",
+          "editorId": "LeatherStrips",
+          "name": "Tiras de Couro",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar:lenha-e-couro",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "R-DOC-ARTIFICE:torch",
+        "criterion": 1,
+        "rationale": "Docs: Artífice Novato = Lanternas/Tochas.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "AETHERIUS - ITEM BALANCE.esp",
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "AETHERIUS - ITEM BALANCE.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 5
+      }
+    },
+    {
+      "recipeId": "artificer.iron.pickaxe",
+      "profession": "artificer",
+      "displayName": "Picareta",
+      "itemKind": "tool",
+      "slot": "pickaxe",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Skyrim.esm|0E3C16",
+        "editorId": "weapPickaxe",
+        "type": "Weapon",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.hoes",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|05ACE4",
+          "editorId": "IngotIron",
+          "name": "Iron Ingot",
+          "count": 2,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Firewood",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar:receita-compartilhada",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "DECISAO-DEV-PICARETAS-COMPARTILHADAS",
+        "criterion": 1,
+        "rationale": "Decisão do dev: Artífice e Ferreiro Novato podem criar picaretas.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "GlassMaking&Recycling.esp",
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 7,
+        "damage": 5
+      }
+    },
+    {
+      "recipeId": "artificer.tool.ssdrocksplinter-pickaxe",
+      "profession": "artificer",
+      "displayName": "Quebra-Pedra",
+      "itemKind": "tool",
+      "slot": "pickaxe",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Skyrim.esm|06A707",
+        "editorId": "SSDRocksplinterPickaxe",
+        "type": "Weapon",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.hoes",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|05ACE4",
+          "editorId": "IngotIron",
+          "name": "Lingote de Ferro",
+          "count": 2,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar:receita-compartilhada",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "DECISAO-DEV-PICARETAS-COMPARTILHADAS",
+        "criterion": 1,
+        "rationale": "Decisão do dev: Artífice e Ferreiro Novato podem criar picaretas.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "weapons armor clothing & clutter fixes.esp",
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "weapons armor clothing & clutter fixes.esp",
+        "alternateRecipes": []
+      },
+      "stats": {
+        "value": 7,
+        "damage": 5
+      }
+    },
+    {
+      "recipeId": "artificer.tool.pitchfork001",
+      "profession": "artificer",
+      "displayName": "Forcado 1",
+      "itemKind": "tool",
+      "slot": "hoe",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Skyrim.esm|0F5D07",
+        "editorId": "Pitchfork001",
+        "type": "MiscItem",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.tool",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|05ACE4",
+          "editorId": "IngotIron",
+          "name": "Lingote de Ferro",
+          "count": 2,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "DECISAO-DEV-29-11",
+        "criterion": 1,
+        "rationale": "Ferramenta de coleta disponível no grau inicial.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": null,
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "Skyrim.esm",
+        "alternateRecipes": []
+      },
+      "stats": {}
+    },
+    {
+      "recipeId": "artificer.tool.pitchfork002",
+      "profession": "artificer",
+      "displayName": "Forcado 2",
+      "itemKind": "tool",
+      "slot": "hoe",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Skyrim.esm|0F5D08",
+        "editorId": "Pitchfork002",
+        "type": "MiscItem",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.tool",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|05ACE4",
+          "editorId": "IngotIron",
+          "name": "Lingote de Ferro",
+          "count": 2,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|06F993",
+          "editorId": "Firewood01",
+          "name": "Lenha",
+          "count": 1,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "DECISAO-DEV-29-11",
+        "criterion": 1,
+        "rationale": "Ferramenta de coleta disponível no grau inicial.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": null,
+        "recipeFormKey": null,
+        "recipeEditorId": null,
+        "outputPlugin": "Skyrim.esm",
+        "alternateRecipes": []
+      },
+      "stats": {}
+    },
+    {
+      "recipeId": "artificer.bag.alchemist-satchel",
+      "profession": "artificer",
+      "displayName": "Bolsa de Alquimista",
+      "itemKind": "bag",
+      "slot": "bag",
+      "family": null,
+      "theme": null,
+      "output": {
+        "stableFormKey": "Alchemist Outfit Variations.esp|000861",
+        "editorId": "ARMOAlchSatchelLight",
+        "type": "Armor",
+        "count": 1
+      },
+      "requiredRank": "novice",
+      "catalogTag": "artificer.bag",
+      "station": {
+        "stableFormKey": "Skyrim.esm|088105",
+        "editorId": "CraftingSmithingForge"
+      },
+      "vanillaStation": null,
+      "recipeStatus": "no-vanilla-recipe",
+      "inputs": [
+        {
+          "itemKey": "Skyrim.esm|0DB5D2",
+          "editorId": "Leather01",
+          "name": "Couro",
+          "count": 1,
+          "preservationEligible": true
+        },
+        {
+          "itemKey": "Skyrim.esm|0800E4",
+          "editorId": "LeatherStrips",
+          "name": "Tiras de Couro",
+          "count": 4,
+          "preservationEligible": true
+        }
+      ],
+      "inputsSource": "decisao-northstar:ingredientes-cobj-estacao-alterada",
+      "requiredMemberships": [],
+      "enabled": true,
+      "disabledReason": null,
+      "classification": {
+        "rule": "DECISAO-DEV-29-11",
+        "criterion": 1,
+        "rationale": "Ferramenta de coleta disponível no grau inicial.",
+        "confidence": "alta"
+      },
+      "source": {
+        "plugin": "Alchemist Outfit Variations.esp",
+        "recipeFormKey": "Alchemist Outfit Variations.esp|000860",
+        "recipeEditorId": "COBJAlchSatchelLight",
+        "outputPlugin": "Alchemist Outfit Variations.esp",
+        "alternateRecipes": []
+      },
+      "stats": {}
+    }
+  ]
+}

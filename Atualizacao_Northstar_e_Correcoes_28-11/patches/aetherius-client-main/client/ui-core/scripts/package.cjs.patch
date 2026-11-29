@@ -1,0 +1,90 @@
+diff --git a/client/ui-core/scripts/package.cjs b/client/ui-core/scripts/package.cjs
+--- a/client/ui-core/scripts/package.cjs
++++ b/client/ui-core/scripts/package.cjs
+@@ -1,26 +1,7 @@
+ #!/usr/bin/env node
+-/**
+- * ui-core/scripts/package.cjs — monta o mod do MO2 com o Aetherius UI Core
+- *
+- *   node ui-core/scripts/package.cjs --bridge <AetheriusUIBridge.dll>
+- *        --meridian <pasta Data do build Release do Meridian>
+- *        [--client-js <skymp5-client.js>] [--calendar <AetheriusCalendar.dll>] [--out <pasta do mod>]
+- *        [--sign-certificate <thumbprint CurrentUser/My> | --allow-unsigned-development]
+- * Por padrão exige EXEs/DLLs assinados; assina somente o staging antes dos hashes.
+- *
+- * Saída (padrão build/dist/ui-core-mod), na raiz do mod, como o MO2 espera:
+- *   SKSE/Plugins/AetheriusUIBridge.dll       bridge SKSE (radial, foco, mapa)
+- *   SKSE/Plugins/MeridianUIPlugin.dll + MeridianUI/  Meridian 1.5.0 modificado (CEF completo)
+- *   MeridianUI/aetheriusui/                  shell + módulos + modules-config.js
+- *   Platform/Plugins/skymp5-client.js        bundle do cliente com o AetheriusUiService
+- *   ui-core-manifest.json                    tamanho e SHA-256 de cada arquivo
+- *
+- * No MO2 este mod tem que ficar ACIMA do "Meridian UI" e do "AETHERIUS - MERIDIAN -
+- * COMPATIBILIDADE": ele substitui a DLL do Meridian e o skymp5-client.js deles.
+- * PDBs vão para <out>/../ui-core-symbols, fora do mod.
+- *
+- * Adaptado de scripts/package-local-test.cjs do AetheriusUI_Core (Mercurius).
+- */
++// Monta o mod da UI Core para o CEF do Skyrim Platform.
++// node ui-core/scripts/package.cjs --bridge <dll> --cef-renderer <exe.hidden> [--client-js <js>] [--calendar <dll>]
++//      [--out <ui-core-mod>] [--sign-certificate <thumbprint> | --allow-unsigned-development]
+ 'use strict';
+ const fs = require('fs'), path = require('path'), crypto = require('crypto');
+ const { execFileSync } = require('child_process');
+@@ -30,7 +11,7 @@ const arg = (name, fallback) => { const i = args.indexOf(name); return i >= 0 ?
+ const uiCore = path.resolve(__dirname, '..');
+ const client = path.resolve(uiCore, '..');
+ const bridge = arg('--bridge');
+-const meridian = arg('--meridian');
++const engineRenderer = arg('--cef-renderer');
+ const clientJs = path.resolve(arg('--client-js', path.join(client, '..', 'build', 'dist', 'client', 'Data', 'Platform', 'Plugins', 'skymp5-client.js')));
+ const out = path.resolve(arg('--out', path.join(client, '..', 'build', 'dist', 'ui-core-mod')));
+ const symbols = path.join(path.dirname(out), 'ui-core-symbols');
+@@ -40,10 +21,9 @@ if (developmentUnsigned && signCertificate) throw new Error('Escolha assinatura
+ if (!developmentUnsigned && process.platform !== 'win32') throw new Error('Pacote de release exige verificação Authenticode no Windows');
+ 
+ if (!bridge || !fs.existsSync(bridge)) throw new Error('--bridge: AetheriusUIBridge.dll não encontrado');
+-if (!meridian) throw new Error('--meridian: informe a pasta Data do build Release do Meridian');
+-// Árvore Release completa do Meridian: nunca misturar CEF de versões diferentes.
+-for (const asset of ['SKSE/Plugins/MeridianUIPlugin.dll', 'MeridianUI/MeridianUI.dll', 'MeridianUI/libcef.dll', 'MeridianUI/MeridianCEFSubProcess.exe'])
+-  if (!fs.existsSync(path.join(meridian, asset))) throw new Error('Meridian incompleto: falta ' + asset);
++if (!engineRenderer || !fs.statSync(engineRenderer, { throwIfNoEntry: false })?.isFile()) {
++  throw new Error('--cef-renderer: SkyrimPlatformCEF.exe.hidden não encontrado');
++}
+ if (!fs.existsSync(clientJs)) throw new Error('--client-js: bundle do cliente não encontrado (rode npm run build)');
+ 
+ // Recria só a pasta do mod: arquivo removido do pacote não pode sobreviver.
+@@ -51,12 +31,22 @@ if (path.basename(out) !== 'ui-core-mod' && !args.includes('--force-out')) throw
+ fs.rmSync(out, { recursive: true, force: true });
+ const copy = (from, to) => { fs.mkdirSync(path.dirname(to), { recursive: true }); fs.cpSync(from, to, { recursive: true }); };
+ 
+-copy(meridian, out);
+ copy(bridge, path.join(out, 'SKSE', 'Plugins', 'AetheriusUIBridge.dll'));
++copy(path.join(uiCore, 'native', 'AetheriusUIBridge.ini'), path.join(out, 'SKSE', 'Plugins', 'AetheriusUIBridge.ini'));
+ const pdb = bridge.replace(/\.dll$/i, '.pdb');
+ if (fs.existsSync(pdb)) copy(pdb, path.join(symbols, 'AetheriusUIBridge.pdb'));
+ 
+-const frontend = path.join(out, 'MeridianUI', 'aetheriusui');
++const platformUi = path.join(out, 'Platform', 'UI');
++for (const file of ['index.html', 'bootstrap.js', 'aetherius-host.js', 'page-theme.css'])
++  copy(path.join(client, file), path.join(platformUi, file));
++copy(path.join(client, 'meridian', 'widgets.js'), path.join(platformUi, 'widgets.js'));
++for (const dir of ['admin-panel', 'residences', 'fonts', 'loaders'])
++  copy(path.join(client, dir), path.join(platformUi, dir));
++copy(path.join(uiCore, 'modules', 'supernatural'), path.join(platformUi, 'ui-core', 'modules', 'supernatural'));
++copy(path.join(client, 'meridian', 'SkyrimPlatform.ini'), path.join(out, 'SKSE', 'Plugins', 'SkyrimPlatform.ini'));
++copy(path.join(uiCore, 'tweenoptions'), path.join(out, 'Interface', 'tweenoptions'));
++
++const frontend = path.join(platformUi, 'aetheriusui');
+ copy(path.join(uiCore, 'frontend'), frontend);
+ for (const id of fs.readdirSync(path.join(uiCore, 'modules'))) copy(path.join(uiCore, 'modules', id), path.join(frontend, 'modules', id));
+ 
+@@ -69,6 +59,7 @@ for (const entry of modules.modules) for (const asset of [...entry.styles, ...en
+ fs.writeFileSync(path.join(frontend, 'modules-config.js'), 'window.AetheriusUIInstalledModules=Object.freeze(' + JSON.stringify(modules) + ');\n');
+ 
+ copy(clientJs, path.join(out, 'Platform', 'Plugins', 'skymp5-client.js'));
++copy(engineRenderer, path.join(out, 'Platform', 'Distribution', 'RuntimeDependencies', 'SkyrimPlatformCEF.exe.hidden'));
+ // Calendário nativo do AetheriusWeatherSystem (calendar-native/, build-calendar.sh): opcional.
+ const calendar = arg('--calendar');
+ if (calendar) {
+

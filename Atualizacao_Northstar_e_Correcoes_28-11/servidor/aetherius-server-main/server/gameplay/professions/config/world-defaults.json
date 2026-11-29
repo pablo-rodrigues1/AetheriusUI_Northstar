@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "nativeCraftingList": ["blacksmith", "artificer", "tanner", "tailor", "cook"],
+  "forgeStageDurationMs": 2000,
+  "tannerMoldFailureStrips": 1,
+  "tannerMoldRetryStrips": 2,
+  "farmerTool": {"key":"Skyrim.esm|0F5D07","editorId":"Pitchfork001"},
+  "farmerToolAlternates": [{"key":"Skyrim.esm|0F5D08","editorId":"Pitchfork002"}],
+  "herbalistBonusPool": [
+    "Skyrim.esm|04DA00", "Skyrim.esm|04DA20", "Skyrim.esm|04DA22",
+    "Skyrim.esm|07E8B7", "Skyrim.esm|07E8C1", "Skyrim.esm|07EE01",
+    "Skyrim.esm|0B2183", "Skyrim.esm|0EC870", "Dawnguard.esm|00B097",
+    "Dragonborn.esm|017008", "Dragonborn.esm|01CD74",
+    "ccbgssse067-daedinv.esm|024C13", "ccbgssse067-daedinv.esm|024C15",
+    "Skyrim.esm|03F7F8", "Skyrim.esm|045C28", "_ResourcePack.esl|0000D0",
+    "ccbgssse040-advobgobs.esl|000832"
+  ]
+}

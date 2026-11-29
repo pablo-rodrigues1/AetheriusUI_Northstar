@@ -1,0 +1,1 @@
+.veil-terror-blackout{position:fixed;inset:0;z-index:2147483647;background:#000;opacity:1;pointer-events:none;transition:opacity 1.2s ease}.veil-terror-blackout.is-returning{opacity:0}@media(prefers-reduced-motion:reduce){.veil-terror-blackout{transition:none}}
